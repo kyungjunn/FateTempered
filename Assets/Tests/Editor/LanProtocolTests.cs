@@ -1,4 +1,6 @@
 using System;
+using System.Net;
+using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
@@ -12,7 +14,8 @@ public static class LanProtocolTests
         TestQuery();
         TestAdvertisement();
         TestMalformedPackets();
-        Debug.Log("LAN_PROTOCOL_TESTS_PASSED: names, query, advertisement, bounds and malformed packets");
+        TestRoomDeduplication();
+        Debug.Log("LAN_PROTOCOL_TESTS_PASSED: names, query, advertisement, bounds, malformed packets and multi-address room deduplication");
     }
 
     public static void RunBatch()
@@ -101,6 +104,66 @@ public static class LanProtocolTests
             Require(!LanDiscoveryProtocol.TryDecodeQuery(buffer, 0, count, out _), "Reject malformed query.");
             Require(!LanDiscoveryProtocol.TryDecodeAdvertisement(buffer, 0, count, out _, out _), "Reject malformed response.");
         }
+    }
+
+    private static void TestRoomDeduplication()
+    {
+        var owner = new GameObject("LanDiscoveryRegression");
+        try
+        {
+            var discovery = owner.AddComponent<LanRoomDiscovery>();
+            Guid roomId = Guid.NewGuid();
+            IPAddress lanAddress = IPAddress.Parse("192.168.1.20");
+            IPAddress secondAddress = IPAddress.Parse("192.168.2.20");
+
+            ReceiveRoom(discovery, roomId, IPAddress.Loopback, 1, 7777, "Room", 1, true);
+            ReceiveRoom(discovery, roomId, lanAddress, 2, 7777, "Room", 1, true);
+            ReceiveRoom(discovery, roomId, secondAddress, 3, 7777, "Room", 1, true);
+            Require(discovery.Rooms.Count == 1, "Loopback and multiple LAN addresses produce one room row.");
+            Require(discovery.Rooms[0].Address.Equals(secondAddress), "Newest response provides the connection address.");
+
+            ReceiveRoom(discovery, roomId, lanAddress, 4, 8888, "Updated Room", 2, false);
+            LanDiscoveredRoom current = discovery.Rooms[0];
+            Require(discovery.Rooms.Count == 1 && current.RoomName == "Updated Room" &&
+                current.Endpoint.Equals(new IPEndPoint(lanAddress, 8888)) &&
+                current.Occupancy == 2 && !current.IsJoinable,
+                "A new endpoint updates the existing row and full-room state.");
+
+            ReceiveRoom(discovery, roomId, IPAddress.Loopback, 3, 7777, "Stale Room", 1, true);
+            ReceiveRoom(discovery, roomId, secondAddress, 4, 7777, "Duplicate Room", 1, true);
+            Require(discovery.Rooms.Count == 1 && ReferenceEquals(discovery.Rooms[0], current),
+                "Stale and repeated sequences on other addresses cannot duplicate or regress room state.");
+
+            Guid otherRoomId = Guid.NewGuid();
+            ReceiveRoom(discovery, otherRoomId, lanAddress, 1, 8888, "Updated Room", 1, true);
+            Require(discovery.Rooms.Count == 2, "Distinct room IDs remain separate despite matching names and endpoints.");
+
+            typeof(LanRoomDiscovery).GetMethod("ExpireRooms", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(discovery, new object[] { System.Diagnostics.Stopwatch.GetTimestamp() +
+                    4L * System.Diagnostics.Stopwatch.Frequency });
+            Require(discovery.Rooms.Count == 0, "Merged rooms still expire when advertisements stop.");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(owner);
+        }
+    }
+
+    private static void ReceiveRoom(LanRoomDiscovery discovery, Guid roomId, IPAddress address,
+        uint sequence, ushort port, string name, byte occupancy, bool accepting)
+    {
+        byte[] buffer = new byte[LanDiscoveryProtocol.MaxDatagramBytes];
+        Require(LanDiscoveryProtocol.TryEncodeAdvertisement(42, roomId, sequence, port, name,
+            occupancy, 2, accepting, buffer, out int length), "Encode discovery regression advertisement.");
+        Require(LanDiscoveryProtocol.TryDecodeAdvertisement(buffer, 0, length, out _, out var advertisement),
+            "Decode discovery regression advertisement.");
+        Type discoveryType = typeof(LanRoomDiscovery);
+        Type messageType = discoveryType.GetNestedType("WorkerMessage", BindingFlags.NonPublic);
+        Type kindType = discoveryType.GetNestedType("WorkerMessageKind", BindingFlags.NonPublic);
+        object message = Activator.CreateInstance(messageType,
+            new object[] { 0, Enum.Parse(kindType, "Room"), address, advertisement });
+        discoveryType.GetMethod("AcceptRoom", BindingFlags.Instance | BindingFlags.NonPublic)
+            .Invoke(discovery, new[] { message });
     }
 
     private static void Require(bool condition, string message)

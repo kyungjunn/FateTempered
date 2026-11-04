@@ -130,7 +130,7 @@ public sealed class LanRoomDiscovery : MonoBehaviour
     // 스레드 공유 큐만 잠금 보호, 방 사전·UI 상태는 메인 스레드 전용
     private readonly object _messageLock = new object();
     private readonly LinkedList<WorkerMessage> _messages = new LinkedList<WorkerMessage>();
-    private readonly Dictionary<RoomKey, LanDiscoveredRoom> _rooms = new Dictionary<RoomKey, LanDiscoveredRoom>();
+    private readonly Dictionary<Guid, LanDiscoveredRoom> _rooms = new Dictionary<Guid, LanDiscoveredRoom>();
 
     // 공개 스냅샷·현재 작업자·교체 시작 요청·호스트 광고 참조
     private LanRoomDiscoveryStatus _status = new LanRoomDiscoveryStatus(LanRoomDiscoveryState.Idle, "LAN discovery is idle.");
@@ -921,11 +921,11 @@ public sealed class LanRoomDiscovery : MonoBehaviour
         }
     }
 
-    // 새 순번 광고만 반영·만료 및 목록 상한 정리·탐색 안내 복원
+    // 방 ID로 여러 접속 경로의 광고 병합·최신 순번의 주소와 상태 반영
     private void AcceptRoom(WorkerMessage message)
     {
         LanDiscoveryProtocol.Advertisement advertisement = message.Advertisement;
-        RoomKey key = new RoomKey(advertisement.RoomInstanceId, message.SourceAddress, advertisement.GamePort);
+        Guid key = advertisement.RoomInstanceId;
         LanDiscoveredRoom oldRoom;
         if (_rooms.TryGetValue(key, out oldRoom) && !IsNewerSequence(advertisement.Sequence, oldRoom.AdvertisementSequence))
         {
@@ -967,14 +967,14 @@ public sealed class LanRoomDiscovery : MonoBehaviour
             return;
         }
 
-        List<RoomKey> expired = null;
-        foreach (KeyValuePair<RoomKey, LanDiscoveredRoom> pair in _rooms)
+        List<Guid> expired = null;
+        foreach (KeyValuePair<Guid, LanDiscoveredRoom> pair in _rooms)
         {
             if (ElapsedSeconds(pair.Value.LastSeenTimestamp, now) >= RoomExpirySeconds)
             {
                 if (expired == null)
                 {
-                    expired = new List<RoomKey>();
+                    expired = new List<Guid>();
                 }
 
                 expired.Add(pair.Key);
@@ -998,9 +998,9 @@ public sealed class LanRoomDiscovery : MonoBehaviour
     private void EvictOldestRoom()
     {
         bool found = false;
-        RoomKey oldestKey = default(RoomKey);
+        Guid oldestKey = Guid.Empty;
         long oldestTimestamp = long.MaxValue;
-        foreach (KeyValuePair<RoomKey, LanDiscoveredRoom> pair in _rooms)
+        foreach (KeyValuePair<Guid, LanDiscoveredRoom> pair in _rooms)
         {
             if (!found || pair.Value.LastSeenTimestamp < oldestTimestamp)
             {
@@ -1413,46 +1413,6 @@ public sealed class LanRoomDiscovery : MonoBehaviour
         {
             Nonce = nonce;
             Timestamp = timestamp;
-        }
-    }
-
-    // 방 ID·송신 주소·게임 포트 복합 키 — 같은 ID의 다른 접속 경로 구분
-    private struct RoomKey : IEquatable<RoomKey>
-    {
-        private readonly Guid _roomInstanceId;
-        private readonly IPAddress _address;
-        private readonly ushort _gamePort;
-
-        // 방 목록 식별 키 구성
-        public RoomKey(Guid roomInstanceId, IPAddress address, ushort gamePort)
-        {
-            _roomInstanceId = roomInstanceId;
-            _address = address;
-            _gamePort = gamePort;
-        }
-
-        // 복합 키의 세 식별 요소 값 비교
-        public bool Equals(RoomKey other)
-        {
-            return _roomInstanceId == other._roomInstanceId && _gamePort == other._gamePort &&
-                   Equals(_address, other._address);
-        }
-
-        // 객체 비교의 타입 확인·형식화 비교 위임
-        public override bool Equals(object obj)
-        {
-            return obj is RoomKey && Equals((RoomKey)obj);
-        }
-
-        // 사전 조회용 복합 해시
-        public override int GetHashCode()
-        {
-            unchecked
-            {
-                int hash = _roomInstanceId.GetHashCode();
-                hash = (hash * 397) ^ (_address == null ? 0 : _address.GetHashCode());
-                return (hash * 397) ^ _gamePort.GetHashCode();
-            }
         }
     }
 

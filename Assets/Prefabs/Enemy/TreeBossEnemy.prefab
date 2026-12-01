@@ -272,12 +272,9 @@ MonoBehaviour:
   topOffset: 36
   barWidth: 600
   barHeight: 30
-  fillSpeed: 3
-  damageLagSpeed: 0.45
   deathVisibleDuration: 1.25
   frameColor: {r: 0.03, g: 0.025, b: 0.02, a: 0.96}
   backgroundColor: {r: 0.08, g: 0.07, b: 0.06, a: 0.94}
-  damageColor: {r: 0.84, g: 0.64, b: 0.28, a: 0.95}
   fillColor: {r: 0.48, g: 0.045, b: 0.035, a: 0.98}
 --- !u!114 &8302015375107000009
 MonoBehaviour:

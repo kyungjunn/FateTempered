@@ -147,16 +147,16 @@ MonoBehaviour:
   spawnAllEnemyPointsOnStart: 1
   initialEnemyCount: 0
   enableEnemyAutoSpawn: 1
-  enemySpawnInterval: 4.5
-  enemiesPerSpawn: 1
-  maxAliveEnemies: 14
+  enemySpawnInterval: 5
+  enemiesPerSpawn: 2
+  maxAliveEnemies: 16
   enableDynamicDifficulty: 1
   difficultyStepDuration: 60
   spawnIntervalDecreasePerStep: 0.4
-  minimumSpawnInterval: 2.2
+  minimumSpawnInterval: 2.5
   extraEnemyEverySteps: 3
   maxEnemiesIncreasePerStep: 2
-  maximumAliveEnemies: 28
+  maximumAliveEnemies: 24
   minSpawnDistanceFromPlayer: 8
   maxSpawnDistanceFromPlayer: 60
   spawnPointPickAttempts: 12

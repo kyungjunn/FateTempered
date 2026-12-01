@@ -226,6 +226,8 @@ public static class LevelOneEnemyValidation
                 yield return null;
                 continue;
             }
+            // 추적 확인은 사거리 밖·탐지 범위 안에서 한다 (Bat 사거리 8 > 근접 적).
+            player.transform.position = Vector3.forward * Mathf.Max(6f, attack.AttackRange + 2f);
             float until = Time.time + 0.6f;
             while (Time.time < until) yield return null;
             Require(agent.isOnNavMesh && enemy.transform.position.z > 0.1f && ai.CurrentState == EnemyAI.EnemyState.Chase,
@@ -322,6 +324,12 @@ public static class LevelOneEnemyValidation
         var questSpawn = new GameObject("RabbitQuestSpawn");
         questSpawn.tag = "EnemySpawnPoint";
         questSpawn.transform.position = Vector3.right * 8;
+        // QuestManager는 활성 전투 세션이 있어야 퀘스트를 진행한다. 비활성 GameManager로 세션만 흉내 낸다.
+        var sessionHost = new GameObject("ValidationSession");
+        sessionHost.SetActive(false);
+        var session = sessionHost.AddComponent<GameManager>();
+        GameManager.Instance = session;
+        typeof(GameManager).GetProperty("SessionId").SetValue(session, 999);
         var spawnManager = new GameObject("SpawnManager").AddComponent<SpawnManager>();
         var questManager = new GameObject("QuestManager").AddComponent<QuestManager>();
         var rabbitQuest = Object.Instantiate(AssetDatabase.LoadAssetAtPath<QuestSO>("Assets/Prefabs/Quest/Data/HuntRabbit.asset"));
@@ -401,6 +409,8 @@ public static class LevelOneEnemyValidation
         Object.Destroy(rewardPool);
         Object.Destroy(healReward);
         Object.Destroy(player);
+        GameManager.Instance = null;
+        Object.Destroy(sessionHost);
     }
 
     private static void Require(bool condition, string message)

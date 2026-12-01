@@ -24,8 +24,8 @@ public class SpawnManager : MonoBehaviour
     [Header("Enemy Auto Spawn")]
     [SerializeField] private bool enableEnemyAutoSpawn = true;
     [SerializeField] private float enemySpawnInterval = 5f;
-    [SerializeField] private int enemiesPerSpawn = 1;
-    [SerializeField] private int maxAliveEnemies = 12;
+    [SerializeField] private int enemiesPerSpawn = 2;
+    [SerializeField] private int maxAliveEnemies = 16;
 
     [Header("Dynamic Difficulty")]
     [SerializeField] private bool enableDynamicDifficulty = true;
@@ -38,9 +38,9 @@ public class SpawnManager : MonoBehaviour
 
     [Header("Co-op Scaling (2 players)")]
     // 협동 전투의 적 수·주기·동시 생성·체력 배율
-    [SerializeField] private float coopMaxAliveMultiplier = 1.6f;
-    [SerializeField] private float coopSpawnIntervalMultiplier = 0.75f;
-    [SerializeField] private int coopExtraEnemiesPerSpawn = 1;
+    [SerializeField] private float coopMaxAliveMultiplier = 1f;
+    [SerializeField] private float coopSpawnIntervalMultiplier = 1f;
+    [SerializeField] private int coopExtraEnemiesPerSpawn = 0;
     [SerializeField] private float coopEnemyHealthMultiplier = 1.4f;
 
     [Header("Spawn Distance")]
@@ -821,50 +821,16 @@ public class SpawnManager : MonoBehaviour
     }
 
     // 시간은 스폰 빈도와 수에만 반영하고, 적 종류의 해금은 기존 레벨 조건을 사용
-    private int GetDifficultyStep()
-    {
-        if (!enableDynamicDifficulty || difficultyStepDuration <= 0f)
-        {
-            return 0;
-        }
+    private int DifficultyStep => SpawnDifficulty.Step(enableDynamicDifficulty, Time.time - spawnStartTime, difficultyStepDuration);
 
-        return Mathf.FloorToInt(Mathf.Max(0f, Time.time - spawnStartTime) / difficultyStepDuration);
-    }
+    private float GetCurrentSpawnInterval() => SpawnDifficulty.Interval(enableDynamicDifficulty, DifficultyStep,
+        enemySpawnInterval, spawnIntervalDecreasePerStep, minimumSpawnInterval, IsCoop ? coopSpawnIntervalMultiplier : 1f);
 
-    private float GetCurrentSpawnInterval()
-    {
-        if (!enableDynamicDifficulty)
-        {
-            return IsCoop ? enemySpawnInterval * coopSpawnIntervalMultiplier : enemySpawnInterval;
-        }
+    private int GetCurrentEnemiesPerSpawn() => SpawnDifficulty.Count(DifficultyStep, enemiesPerSpawn,
+        extraEnemyEverySteps, IsCoop ? coopExtraEnemiesPerSpawn : 0);
 
-        float interval = enemySpawnInterval - GetDifficultyStep() * spawnIntervalDecreasePerStep;
-        interval = Mathf.Max(minimumSpawnInterval, interval);
-        return IsCoop ? interval * coopSpawnIntervalMultiplier : interval;
-    }
-
-    private int GetCurrentEnemiesPerSpawn()
-    {
-        int coopExtra = IsCoop ? coopExtraEnemiesPerSpawn : 0;
-        if (!enableDynamicDifficulty || extraEnemyEverySteps <= 0)
-        {
-            return enemiesPerSpawn + coopExtra;
-        }
-
-        return enemiesPerSpawn + coopExtra + GetDifficultyStep() / extraEnemyEverySteps;
-    }
-
-    private int GetCurrentMaxAliveEnemies()
-    {
-        float multiplier = IsCoop ? coopMaxAliveMultiplier : 1f;
-        if (!enableDynamicDifficulty)
-        {
-            return Mathf.RoundToInt(maxAliveEnemies * multiplier);
-        }
-
-        int currentMaximum = maxAliveEnemies + GetDifficultyStep() * maxEnemiesIncreasePerStep;
-        return Mathf.RoundToInt(Mathf.Min(maximumAliveEnemies, currentMaximum) * multiplier);
-    }
+    private int GetCurrentMaxAliveEnemies() => SpawnDifficulty.Cap(enableDynamicDifficulty, DifficultyStep,
+        maxAliveEnemies, maxEnemiesIncreasePerStep, maximumAliveEnemies, IsCoop ? coopMaxAliveMultiplier : 1f);
 
     private bool HasAnyEnemyPrefab()
     {

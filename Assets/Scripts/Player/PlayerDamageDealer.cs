@@ -28,25 +28,17 @@ public class PlayerDamageDealer : MonoBehaviour
             return 0;
         }
 
-        int previousHealth = enemy.CurrentHealth;
         enemy.RecordDamageSource(this);
         Vector3 hitPosition = enemy.transform.position;
         IDirectionalDamageable directionalTarget = enemy.GetComponent<IDirectionalDamageable>();
 
-        if (directionalTarget != null)
-        {
-            directionalTarget.TakeDamage(damage, attackSourcePosition ?? transform.position);
-        }
-        else
-        {
-            enemy.TakeDamage(damage);
-        }
-
-        // 약점 배율과 남은 체력을 반영한 실제 피해만 흡혈과 궁극기 게이지에 전달
-        int actualDamage = Mathf.Max(0, previousHealth - enemy.CurrentHealth);
+        int actualDamage = directionalTarget != null
+            ? directionalTarget.TakeDamage(damage, attackSourcePosition ?? transform.position)
+            : enemy.ApplyDamage(damage).actualDamage;
 
         if (actualDamage > 0)
         {
+            NetworkPlayerCombat.ReportDamage(gameObject, actualDamage, hitPosition + Vector3.up * 1.1f, false);
             OnDamageDealt?.Invoke(actualDamage, damageType);
             OnTargetDamaged?.Invoke(enemy, hitPosition, actualDamage, damageType);
         }

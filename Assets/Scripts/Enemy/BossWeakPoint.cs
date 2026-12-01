@@ -25,18 +25,18 @@ public class BossWeakPoint : MonoBehaviour, IDirectionalDamageable
         }
     }
 
-    public void TakeDamage(int damage, Vector3 attackSourcePosition)
+    public int TakeDamage(int damage, Vector3 attackSourcePosition)
     {
         if (enemyHealth == null || enemyHealth.IsDead || damage <= 0)
         {
-            return;
+            return 0;
         }
 
         int finalDamage = IsRearAttack(attackSourcePosition)
             ? Mathf.Max(1, Mathf.RoundToInt(damage * RearDamageMultiplier))
             : damage;
 
-        enemyHealth.TakeDamage(finalDamage);
+        return enemyHealth.ApplyDamage(finalDamage).actualDamage;
     }
 
     private bool IsRearAttack(Vector3 attackSourcePosition)

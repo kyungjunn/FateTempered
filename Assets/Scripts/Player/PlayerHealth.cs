@@ -8,17 +8,10 @@ public class PlayerHealth : LivingEntity, MatchFlow.IMember
     [SerializeField] private int maxHealth = 100;
     [SerializeField] private bool disableControlsOnDeath;
 
-    // 복제본 최대 체력: 로컬 능력치 대신 서버 스냅샷 우선
-    private bool hasReplicatedHealthSnapshot;
-    private int replicatedMaxHealth;
     private float invulnerableUntil = float.NegativeInfinity;
     private float upperBodyLayerWeight = 1f;
 
-    public int MaxHealth => hasReplicatedHealthSnapshot
-        ? replicatedMaxHealth
-        : stats != null ? Mathf.RoundToInt(stats.HP) : maxHealth;
-    public int CurrentHealth { get; private set; }
-    public bool IsDead { get; private set; }
+    protected override int LocalMaxHealth => stats != null ? Mathf.RoundToInt(stats.HP) : maxHealth;
     // 부활 직후 무적. 피해 판정은 서버/오프라인만 하므로 클라이언트에는 복제하지 않는다.
     public bool IsInvulnerable => Time.time < invulnerableUntil;
     public Action onHealthChanged;
@@ -70,22 +63,18 @@ public class PlayerHealth : LivingEntity, MatchFlow.IMember
     }
 
     // 서버·오프라인 전용 피해 확정 및 사망 판정
-    public override void TakeDamage(int damage)
+    protected override int ResolveDamage(int damage) => IsInvulnerable ? 0 : Mathf.Max(1, damage - Defense);
+
+    protected override void OnDamageApplied(int actualDamage, bool lethal)
     {
-        if (!NetworkAuthority.CanSimulate(gameObject) || IsDead || IsInvulnerable || damage <= 0)
-        {
-            return;
-        }
+        NetworkPlayerCombat.ReportDamage(gameObject, actualDamage, transform.position + Vector3.up * 1.25f, true);
+        if (lethal) ApplyDeathPresentation();
+    }
 
-        // 방어력을 적용하되 최소 1 피해는 보장
-        int finalDamage = Mathf.Max(1, damage - Defense);
-        CurrentHealth = Mathf.Max(CurrentHealth - finalDamage, 0);
+    protected override void NotifyHealthChanged()
+    {
+        base.NotifyHealthChanged();
         onHealthChanged?.Invoke();
-
-        if (CurrentHealth == 0)
-        {
-            Die();
-        }
     }
 
     // 서버·오프라인 전용 회복량 확정
@@ -98,25 +87,13 @@ public class PlayerHealth : LivingEntity, MatchFlow.IMember
 
         int previousHealth = CurrentHealth;
         CurrentHealth = Mathf.Min(CurrentHealth + amount, MaxHealth);
-        onHealthChanged?.Invoke();
+        NotifyHealthChanged();
         return CurrentHealth - previousHealth;
     }
 
     // 클라이언트 복제본 체력 적용 및 사망·부활 연출 전환
-    public void ApplyReplicatedHealth(int currentHealth, int maxHealth)
+    protected override void OnSnapshotApplied(bool wasDead, bool hit)
     {
-        if (NetworkAuthority.CanSimulate(gameObject))
-        {
-            return;
-        }
-
-        bool wasDead = IsDead;
-        hasReplicatedHealthSnapshot = true;
-        replicatedMaxHealth = Mathf.Max(0, maxHealth);
-        CurrentHealth = Mathf.Clamp(currentHealth, 0, replicatedMaxHealth);
-        IsDead = CurrentHealth == 0;
-        onHealthChanged?.Invoke();
-
         if (!wasDead && IsDead)
         {
             ApplyDeathPresentation();
@@ -139,7 +116,7 @@ public class PlayerHealth : LivingEntity, MatchFlow.IMember
         CurrentHealth = Mathf.Clamp(Mathf.RoundToInt(MaxHealth * Mathf.Clamp01(healthRatio)), 1, MaxHealth);
         invulnerableUntil = Time.time + Mathf.Max(0f, invulnerableSeconds);
         ApplyRevivePresentation();
-        onHealthChanged?.Invoke();
+        NotifyHealthChanged();
         return true;
     }
 
@@ -155,7 +132,7 @@ public class PlayerHealth : LivingEntity, MatchFlow.IMember
 
         int newMaxHealth = MaxHealth;
         CurrentHealth = Mathf.Clamp(CurrentHealth, 0, newMaxHealth);
-        onHealthChanged?.Invoke();
+        NotifyHealthChanged();
 
         if (CurrentHealth == 0)
         {

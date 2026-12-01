@@ -55,119 +55,41 @@ public sealed class NetworkHealth : NetworkBehaviour
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server);
 
-    // 체력 원본·적용 대상 참조, 플레이어 우선 연결
-    private PlayerHealth playerHealth;
-    private EnemyHealth enemyHealth;
+    private LivingEntity health;
 
-    // 체력 이벤트 연결 후 서버 초기 게시·클라이언트 초기 적용
     public override void OnNetworkSpawn()
     {
-        healthSnapshot.OnValueChanged += HandleHealthSnapshotChanged;
-        BindHealthOnSpawn();
+        health = GetComponent<LivingEntity>();
+        if (health == null) return;
 
         if (IsServer)
         {
-            PublishHealthSnapshot();
+            health.OnHealthChanged += PublishHealthSnapshot;
+            PublishHealthSnapshot(health.CurrentHealth, health.MaxHealth);
         }
         else
         {
-            ApplyHealthSnapshot(healthSnapshot.Value);
+            healthSnapshot.OnValueChanged += HandleHealthSnapshotChanged;
+            var snapshot = healthSnapshot.Value;
+            health.ApplyReplicatedHealth(snapshot.CurrentHealth, snapshot.MaxHealth);
         }
     }
 
-    // 복제·원본 체력 이벤트 구독 해제
     public override void OnNetworkDespawn()
     {
         healthSnapshot.OnValueChanged -= HandleHealthSnapshotChanged;
-        UnbindHealth();
+        if (health != null) health.OnHealthChanged -= PublishHealthSnapshot;
+        health = null;
     }
 
-
-    // 스폰 시 체력 컴포넌트 탐색 및 변경 이벤트 연결
-    private void BindHealthOnSpawn()
+    private void PublishHealthSnapshot(int currentHealth, int maxHealth)
     {
-        // 일부 프리팹의 PlayerController.Awake에서 추가되는 PlayerHealth 대응
-        playerHealth = GetComponent<PlayerHealth>();
-        if (playerHealth != null)
-        {
-            playerHealth.onHealthChanged += HandleHealthChanged;
-            return;
-        }
-
-        enemyHealth = GetComponent<EnemyHealth>();
-        if (enemyHealth != null)
-        {
-            enemyHealth.OnHealthChanged += HandleHealthChanged;
-        }
+        if (IsSpawned && IsServer)
+            healthSnapshot.Value = new HealthSnapshot(currentHealth, maxHealth);
     }
 
-    // 체력 이벤트 해제 및 참조 정리
-    private void UnbindHealth()
+    private void HandleHealthSnapshotChanged(HealthSnapshot previous, HealthSnapshot current)
     {
-        if (playerHealth != null)
-        {
-            playerHealth.onHealthChanged -= HandleHealthChanged;
-            playerHealth = null;
-        }
-
-        if (enemyHealth != null)
-        {
-            enemyHealth.OnHealthChanged -= HandleHealthChanged;
-            enemyHealth = null;
-        }
-    }
-
-    // 플레이어 체력 변경 시 서버 스냅샷 갱신 요청
-    private void HandleHealthChanged()
-    {
-        PublishHealthSnapshot();
-    }
-
-    // 적 체력 변경 시 컴포넌트의 최신 값으로 갱신 요청
-    private void HandleHealthChanged(int currentHealth, int maxHealth)
-    {
-        PublishHealthSnapshot();
-    }
-
-    // 스폰된 서버만 원본 체력 읽기·복제 상태 기록
-    private void PublishHealthSnapshot()
-    {
-        if (!IsSpawned || !IsServer)
-        {
-            return;
-        }
-
-        if (playerHealth != null)
-        {
-            healthSnapshot.Value = new HealthSnapshot(playerHealth.CurrentHealth, playerHealth.MaxHealth);
-        }
-        else if (enemyHealth != null)
-        {
-            healthSnapshot.Value = new HealthSnapshot(enemyHealth.CurrentHealth, enemyHealth.MaxHealth);
-        }
-    }
-
-    // 서버 → 클라이언트 체력 변경 수신, 서버 자기 적용 제외
-    private void HandleHealthSnapshotChanged(HealthSnapshot previousValue, HealthSnapshot currentValue)
-    {
-        if (IsServer)
-        {
-            return;
-        }
-
-        ApplyHealthSnapshot(currentValue);
-    }
-
-    // 복제 체력을 로컬 플레이어·적 체력 컴포넌트에 반영
-    private void ApplyHealthSnapshot(HealthSnapshot snapshot)
-    {
-        if (playerHealth != null)
-        {
-            playerHealth.ApplyReplicatedHealth(snapshot.CurrentHealth, snapshot.MaxHealth);
-        }
-        else if (enemyHealth != null)
-        {
-            enemyHealth.ApplyReplicatedHealth(snapshot.CurrentHealth, snapshot.MaxHealth);
-        }
+        health.ApplyReplicatedHealth(current.CurrentHealth, current.MaxHealth);
     }
 }

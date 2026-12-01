@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 // 적의 체력, 사망 처리, 경험치 지급을 관리
-public class EnemyHealth : MonoBehaviour, IDamageable
+public class EnemyHealth : LivingEntity
 {
     // 퀘스트 처치 알림
     public static event Action<EnemyHealth> OnEnemyKilled;
@@ -14,21 +14,12 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     [SerializeField] private int expReward = 1000;
     [SerializeField] private float destroyDelay = 2f;
 
-    // 클라이언트 복제 체력 수신 여부·최대 체력
-    private bool hasReplicatedHealthSnapshot;
-    private int replicatedMaxHealth;
     // 서버 생성 전 협동 난이도 배율
     private float healthMultiplier = 1f;
 
-    public int MaxHealth => hasReplicatedHealthSnapshot
-        ? replicatedMaxHealth
-        : Mathf.Max(1, Mathf.RoundToInt((stats != null ? stats.MaxHealth : maxHealth) * healthMultiplier));
+    protected override int LocalMaxHealth => Mathf.Max(1, Mathf.RoundToInt((stats != null ? stats.MaxHealth : maxHealth) * healthMultiplier));
     public int ExpReward => stats != null ? stats.ExpReward : expReward;
-    public int CurrentHealth { get; private set; }
-    public bool IsDead { get; private set; }
     public float HealthPercent => MaxHealth > 0 ? (float)CurrentHealth / MaxHealth : 0f;
-
-    public event Action<int, int> OnHealthChanged;
 
     private EnemyAnimator enemyAnimator;
     private EnemyHitFeedback hitFeedback;
@@ -48,7 +39,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         if (!NetworkAuthority.CanSimulate(gameObject) || IsDead) return;
         healthMultiplier = Mathf.Max(0.1f, multiplier);
         CurrentHealth = MaxHealth;
-        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+        NotifyHealthChanged();
     }
 
     private void Awake()
@@ -67,16 +58,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     }
 
     // 플레이어 공격 등 외부 피해를 받을 때 호출
-    public void TakeDamage(int damage)
+    protected override void OnDamageApplied(int actualDamage, bool lethal)
     {
-        // 서버·오프라인 피해 확정 권한
-        if (!NetworkAuthority.CanSimulate(gameObject) || IsDead || damage <= 0)
-        {
-            return;
-        }
-
-        CurrentHealth = Mathf.Max(CurrentHealth - damage, 0);
-        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
         hitFeedback?.Play();
 
         if (AudioManager.Instance != null)
@@ -84,7 +67,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             AudioManager.Instance.PlayEnemyHit();
         }
 
-        if (CurrentHealth == 0)
+        if (lethal)
         {
             Die();
             return;
@@ -94,22 +77,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     }
 
     // 클라이언트 체력 스냅샷·사망 연출 반영
-    public void ApplyReplicatedHealth(int currentHealth, int maxHealth)
+    protected override void OnSnapshotApplied(bool wasDead, bool hit)
     {
-        // 권한 보유 원본의 복제값 덮어쓰기 방지
-        if (NetworkAuthority.CanSimulate(gameObject))
-        {
-            return;
-        }
-
-        bool wasDead = IsDead;
-        bool hit = hasReplicatedHealthSnapshot && currentHealth < CurrentHealth;
-        hasReplicatedHealthSnapshot = true;
-        replicatedMaxHealth = Mathf.Max(0, maxHealth);
-        CurrentHealth = Mathf.Clamp(currentHealth, 0, replicatedMaxHealth);
-        IsDead = CurrentHealth == 0;
-        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
-
         if (!wasDead && IsDead)
         {
             ApplyDeathPresentation();
@@ -131,7 +100,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         }
 
         deathHandled = true;
-        IsDead = true;
         CreditKill();
         AwardExpOnce();
         OnEnemyKilled?.Invoke(this);

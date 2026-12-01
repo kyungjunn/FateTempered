@@ -17,6 +17,7 @@ public class LifeStealSkill : AugmentSkill
 
     protected override void OnApply()
     {
+        if (!NetworkAuthority.CanSimulate(Player)) return;
         damageDealer = Player.GetComponent<PlayerDamageDealer>();
         playerHealth = Player.GetComponent<PlayerHealth>();
 

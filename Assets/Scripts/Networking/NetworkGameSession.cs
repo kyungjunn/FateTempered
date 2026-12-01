@@ -112,7 +112,7 @@ public sealed class NetworkGameSession : MonoBehaviour
     private readonly HashSet<ulong> frozenClientIds = new HashSet<ulong>();
     private readonly HashSet<ulong> completedSceneClients = new HashSet<ulong>();
     private readonly HashSet<ulong> completedUnloadClients = new HashSet<ulong>();
-    private readonly Dictionary<ulong, PendingAdmission> pendingAdmissions = new Dictionary<ulong, PendingAdmission>(1);
+    private readonly RoomAdmissions pendingAdmissions = new RoomAdmissions();
     // 로컬 소유 씬만 정리; 세션 이전 씬 보호.
     private readonly Dictionary<int, string> ownedScenes = new Dictionary<int, string>();
     private readonly HashSet<int> scenesPresentBeforeSession = new HashSet<int>();
@@ -274,6 +274,7 @@ public sealed class NetworkGameSession : MonoBehaviour
     {
         if (instance != this) return;
 
+        StopTeamQuest();
         SceneManager.sceneLoaded -= HandleLocalSceneLoaded;
         SceneManager.sceneUnloaded -= HandleLocalSceneUnloaded;
         if (discovery != null)
@@ -667,6 +668,7 @@ public sealed class NetworkGameSession : MonoBehaviour
             return;
         }
 
+        PlayerProjectilePool.Register(manager);
         if (start == PendingStart.Client && state != NetworkGameSessionState.Stopping)
         {
             localSynchronizationPending = true;
@@ -1015,10 +1017,7 @@ public sealed class NetworkGameSession : MonoBehaviour
 
         if (manager.IsServer)
         {
-            if (!pendingAdmissions.TryGetValue(clientId, out PendingAdmission pending))
-                return;
-            pending.Synchronized = true;
-            pendingAdmissions[clientId] = pending;
+            if (!pendingAdmissions.MarkSynchronized(clientId)) return;
             TryCommitPendingAdmission(clientId);
             return;
         }
@@ -1097,25 +1096,13 @@ public sealed class NetworkGameSession : MonoBehaviour
             return;
         }
 
-        if (pendingAdmissions.TryGetValue(request.ClientNetworkId, out PendingAdmission existing))
+        if (!pendingAdmissions.Reserve(request.ClientNetworkId, remoteDisplayName, lobby.Snapshot.MemberCount,
+            Time.unscaledTimeAsDouble + LobbySynchronizationTimeout, out string reason))
         {
-            if (!string.Equals(existing.DisplayName, remoteDisplayName, StringComparison.Ordinal))
-            {
-                response.Reason = "A different admission is already pending for this client.";
-                return;
-            }
+            response.Reason = reason;
+            return;
         }
-        else
-        {
-            if (lobby.Snapshot.MemberCount + pendingAdmissions.Count >= 2)
-            {
-                response.Reason = "The room is full.";
-                return;
-            }
-            pendingAdmissions.Add(request.ClientNetworkId,
-                new PendingAdmission(remoteDisplayName, Time.unscaledTimeAsDouble + LobbySynchronizationTimeout));
-            UpdateHostAdvertisement();
-        }
+        UpdateHostAdvertisement();
 
         response.Approved = true;
         response.CreatePlayerObject = false;
@@ -1145,23 +1132,20 @@ public sealed class NetworkGameSession : MonoBehaviour
         }
         if (clientId == NetworkManager.ServerClientId)
             return;
-        if (!pendingAdmissions.TryGetValue(clientId, out PendingAdmission pending))
+        if (!pendingAdmissions.MarkConnected(clientId))
         {
             if (admissionLocked || state != NetworkGameSessionState.Lobby)
                 manager.DisconnectClient(clientId, "The room is no longer accepting players.");
             return;
         }
 
-        pending.Connected = true;
-        pendingAdmissions[clientId] = pending;
         TryCommitPendingAdmission(clientId);
     }
 
     // 연결·씬 동기화가 모두 완료된 참가자만 서버 명단에 추가.
     private void TryCommitPendingAdmission(ulong clientId)
     {
-        if (!pendingAdmissions.TryGetValue(clientId, out PendingAdmission pending) ||
-            !pending.Connected || !pending.Synchronized)
+        if (!pendingAdmissions.TryGetReadyName(clientId, out string pendingName))
         {
             return;
         }
@@ -1173,7 +1157,7 @@ public sealed class NetworkGameSession : MonoBehaviour
             return;
         }
 
-        if (!lobby.AddSynchronizedMember(clientId, pending.DisplayName))
+        if (!lobby.AddSynchronizedMember(clientId, pendingName))
         {
             pendingAdmissions.Remove(clientId);
             manager.DisconnectClient(clientId, "The server could not commit this lobby membership.");
@@ -1182,7 +1166,7 @@ public sealed class NetworkGameSession : MonoBehaviour
 
         pendingAdmissions.Remove(clientId);
         UpdateHostAdvertisement();
-        SetState(NetworkGameSessionState.Lobby, pending.DisplayName + " joined the room.", null);
+        SetState(NetworkGameSessionState.Lobby, pendingName + " joined the room.", null);
     }
 
     // 이탈 처리: 로드·복귀 중단, 전투 중 명단 유지.
@@ -1262,16 +1246,7 @@ public sealed class NetworkGameSession : MonoBehaviour
         if (!manager.IsServer || pendingAdmissions.Count == 0 || state == NetworkGameSessionState.Stopping)
             return;
 
-        List<ulong> expired = null;
-        foreach (KeyValuePair<ulong, PendingAdmission> entry in pendingAdmissions)
-        {
-            if (now >= entry.Value.Deadline)
-            {
-                if (expired == null) expired = new List<ulong>(entry.Value.Connected ? 1 : 1);
-                expired.Add(entry.Key);
-            }
-        }
-
+        List<ulong> expired = pendingAdmissions.Expired(now);
         if (expired == null) return;
         for (int i = 0; i < expired.Count; i++)
         {
@@ -1418,6 +1393,17 @@ public sealed class NetworkGameSession : MonoBehaviour
     public MatchFlow MatchFlow => matchFlow;
 
     // 서버: 판 시작 시 명단 전원을 등록한다.
+    [SerializeField, Min(1)] private int teamQuestKillGoal = 8;
+    [SerializeField, Min(1)] private int teamQuestExperience = 50;
+    [SerializeField, Min(1f)] private float teamQuestDuration = 45f;
+    private NetworkTeamQuest teamQuest;
+
+    private void StopTeamQuest()
+    {
+        teamQuest?.Dispose();
+        teamQuest = null;
+    }
+
     private void StartMatchFlow()
     {
         matchFlow = new MatchFlow(reviveDelay, reviveHealthRatio, reviveInvulnerableSeconds);
@@ -1426,6 +1412,8 @@ public sealed class NetworkGameSession : MonoBehaviour
             if (pair.Value != null && pair.Value.TryGetComponent(out PlayerHealth health))
                 matchFlow.Add(pair.Key, health);
         matchFlow.MatchEnded += HandleMatchEnded;
+        teamQuest = new NetworkTeamQuest(lobby, spawnedPlayers, SceneManager.GetSceneByName(MapSceneName),
+            teamQuestKillGoal, teamQuestExperience, teamQuestDuration);
     }
 
     // Running 서버에서만 판 규칙 진행·부활 상태 복제.
@@ -1489,6 +1477,7 @@ public sealed class NetworkGameSession : MonoBehaviour
             Debug.LogException(exception, this);
         }
 
+        StopTeamQuest();
         MatchResult result = CaptureMatchResult(seconds);
         if (lobby == null || !lobby.PublishEnded(result))
         {
@@ -2157,6 +2146,7 @@ public sealed class NetworkGameSession : MonoBehaviour
         if (teardownStarted)
             return;
 
+        StopTeamQuest();
         teardownStarted = true;
         pendingStart = PendingStart.None;
         pendingBrowserStart = false;
@@ -2573,21 +2563,4 @@ public sealed class NetworkGameSession : MonoBehaviour
         return sceneName == LobbySceneName || sceneName == InGameSceneName || sceneName == MapSceneName;
     }
 
-    // 서버 승인 후 연결·씬 동기화를 각각 기다리는 임시 입장 기록.
-    private struct PendingAdmission
-    {
-        public readonly string DisplayName;
-        public readonly double Deadline;
-        public bool Connected;
-        public bool Synchronized;
-
-        // 표시 이름·로컬 제한 시간 고정 및 완료 조건 초기화.
-        public PendingAdmission(string displayName, double deadline)
-        {
-            DisplayName = displayName;
-            Deadline = deadline;
-            Connected = false;
-            Synchronized = false;
-        }
-    }
 }

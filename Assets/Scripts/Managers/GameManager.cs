@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     private const string OfflineMenuSceneName = "NetworkEntry";
 
     public static GameManager Instance;
+    public event Action<int> OnCombatSessionEnding;
     public static event Action<GameObject> OnLocalPlayerChanged;
     private static int nextSessionId = 1;
     private AugmentResourceLoader resourceLoader;
@@ -129,11 +130,13 @@ public class GameManager : MonoBehaviour
     {
         if (!BelongsToSession(expectedSessionId)) return;
         SessionId = 0; // 이전 비동기 요청 무효
+        OnCombatSessionEnding?.Invoke(expectedSessionId);
         GameObject player = currentPlayer;
         try
         {
             RunSessionCleanup(() => SpawnManager.Instance?.EndSession());
             RunSessionCleanup(() => QuestManager.Instance?.ClearSession());
+            if (player != null && player.TryGetComponent(out PlayerLevelSystem levels)) levels.Choices.Clear();
             RunSessionCleanup(() => UIManager.Instance?.ClearSession(false));
             RunSessionCleanup(() => DisablePlayerControls(player));
             RunSessionCleanup(() =>

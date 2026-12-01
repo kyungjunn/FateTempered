@@ -344,6 +344,27 @@ public sealed class NetworkLobbyState : NetworkBehaviour
     private const int MaxRequestsPerWindow = 6;
 
     // 서버 권위 상태·부활 예약·알림 목록; 모든 피어 읽기 허용.
+    public struct TeamQuestSnapshot : INetworkSerializeByMemcpy, IEquatable<TeamQuestSnapshot>
+    {
+        public int Kills;
+        public int Goal;
+        public int Experience;
+        public double Deadline;
+
+        public bool Equals(TeamQuestSnapshot other) => Kills == other.Kills && Goal == other.Goal &&
+            Experience == other.Experience && Deadline == other.Deadline;
+    }
+
+    private readonly NetworkVariable<TeamQuestSnapshot> teamQuest = new();
+    public TeamQuestSnapshot TeamQuest => teamQuest.Value;
+    internal void PublishTeamQuest(TeamQuestRun run, int experience)
+    {
+        teamQuest.Value = new TeamQuestSnapshot
+        {
+            Kills = run.Kills, Goal = run.Goal, Deadline = run.Deadline, Experience = experience
+        };
+    }
+
     private readonly NetworkVariable<NetworkLobbySnapshot> snapshot = new NetworkVariable<NetworkLobbySnapshot>(
         default,
         NetworkVariableReadPermission.Everyone,

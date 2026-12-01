@@ -13,6 +13,28 @@ public sealed class NetworkPlayerCombat : NetworkBehaviour
     // 기존 공격 구현 재진입 시 네트워크 중계 우회 표식
     private bool executingAuthoritativeAttack;
 
+    internal static void ReportDamage(GameObject player, int amount, Vector3 position, bool received)
+    {
+        var combat = player.GetComponent<NetworkPlayerCombat>();
+        if (combat != null && combat.IsSpawned)
+        {
+            if (combat.IsServer) combat.ShowDamageRpc(amount, position, received);
+            return;
+        }
+        ShowNumber(player, amount, position, received);
+    }
+
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
+    private void ShowDamageRpc(int amount, Vector3 position, bool received) =>
+        ShowNumber(gameObject, amount, position, received);
+
+    private static void ShowNumber(GameObject player, int amount, Vector3 position, bool received)
+    {
+        if (!player.TryGetComponent(out CombatDamageNumbers numbers))
+            numbers = player.AddComponent<CombatDamageNumbers>();
+        numbers.ShowDamage(amount, position, received);
+    }
+
     // 공격 실행 의존성 캐시
     private void Awake()
     {

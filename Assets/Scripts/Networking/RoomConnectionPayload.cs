@@ -5,7 +5,7 @@ using System.Text;
 public static class RoomConnectionPayload
 {
     // 패킷: 버전 1바이트 + 방 GUID 16바이트 + 이름 길이 1바이트 + UTF-8 이름
-    public const byte ProtocolVersion = 1;
+    public const byte ProtocolVersion = 4;
     public const int MaximumNameBytes = 64;
     public const int HeaderLength = 18;
     public const int MaximumPayloadBytes = HeaderLength + MaximumNameBytes;

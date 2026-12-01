@@ -20,8 +20,8 @@ public struct AugmentResult : INetworkSerializable
     public float Value;
     // 고정 64바이트 문자열 형식의 스킬 에셋 이름
     public FixedString64Bytes SkillId;
-    // 스킬 중첩 수: 캡처 시 0~255 제한
-    public byte Stacks;
+    // 종료 시점의 스킬 중첩 수
+    public int Stacks;
 
     // 송수신 고정 순서: 종류 → 스탯 종류 → 값 → 스킬 식별자 → 중첩
     public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
@@ -102,7 +102,7 @@ public struct PlayerResult : INetworkSerializable
                 {
                     Kind = AugmentResultKind.Skill,
                     SkillId = new FixedString64Bytes(skill.name),
-                    Stacks = (byte)Mathf.Clamp(owned.GetSkillStackCount(skill), 0, byte.MaxValue)
+                    Stacks = owned.GetSkillStackCount(skill)
                 });
             }
         }

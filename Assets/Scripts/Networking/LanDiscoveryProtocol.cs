@@ -8,7 +8,7 @@ public static class LanDiscoveryProtocol
     public const int MaxDatagramBytes = 512;
     public const int DiscoveryPort = 47777;
     public const ushort DefaultGamePort = 7777;
-    public const byte ProtocolVersion = 1;
+    public const byte ProtocolVersion = RoomConnectionPayload.ProtocolVersion;
     public const byte RoomCapacity = 2;
 
     // 공통 헤더 14바이트: 식별자 4 + 버전 1 + 종류 1 + 요청 난수 8

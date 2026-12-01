@@ -8,8 +8,8 @@ using UnityEngine.UI;
 public sealed class TeamLobbyUI : MonoBehaviour
 {
     // 로컬 캐릭터 선택 표시 색상
-    private static readonly Color SelectedChampionColor = new Color(0.12f, 0.35f, 0.58f, 1f);
-    private static readonly Color UnselectedChampionColor = new Color(0.08f, 0.42f, 0.49f, 1f);
+    private static readonly Color SelectedChampionColor = new Color32(241, 171, 99, 255);
+    private static readonly Color UnselectedChampionColor = new Color32(113, 72, 49, 255);
 
     // 로비·로딩 패널과 참가자·캐릭터·조작 요소 참조
     [SerializeField] private GameObject lobbyPanel;
@@ -409,6 +409,8 @@ public sealed class TeamLobbyUI : MonoBehaviour
             return;
 
         SetButtonLabel(button, selected ? label + " · 선택" : label);
+        var caption = button.GetComponentInChildren<TMP_Text>(true);
+        if (caption != null) caption.color = selected ? new Color32(32, 28, 27, 255) : new Color32(255, 241, 218, 255);
         SetInteractable(button, interactable);
 
         ColorBlock colors = button.colors;

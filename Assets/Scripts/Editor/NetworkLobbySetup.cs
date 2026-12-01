@@ -19,9 +19,9 @@ public static class NetworkLobbySetup
     public const string EntryPath = "Assets/Scenes/NetworkEntry.unity";
     public const string LobbyPath = "Assets/Scenes/TeamLobby.unity";
     // 공용 UI 색상·한글 폰트
-    private static readonly Color Background = new Color(0.035f, 0.055f, 0.09f, 1f);
-    private static readonly Color Surface = new Color(0.075f, 0.11f, 0.16f, 1f);
-    private static readonly Color Accent = new Color(0.08f, 0.42f, 0.49f, 1f);
+    private static readonly Color Background = new Color32(32, 28, 27, 255);
+    private static readonly Color Surface = new Color32(53, 43, 38, 255);
+    private static readonly Color Accent = new Color32(113, 72, 49, 255);
     private static TMP_FontAsset font;
 
     // 누락 씬 생성·빌드 목록 활성화·기존 씬 배치 복원
@@ -105,9 +105,12 @@ public static class NetworkLobbySetup
         Bind(fields, "entryEventSystemRoot", events);
 
         var start = Panel(canvas, "StartPanel", Background);
+        var backdrop = start.GetComponent<Image>();
+        backdrop.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Images/EmberTitle.png");
+        backdrop.color = Color.white;
         Bind(fields, "startPanel", start.gameObject);
-        Label(start, "Title", "FATE TEMPERED", 110, 130, 1060, 80, 52);
-        Label(start, "Subtitle", "같은 LAN에서 함께 시작하는 전투", 110, 225, 1060, 48, 25);
+        Label(start, "Title", PlayerSettings.productName, 110, 85, 760, 140, 64).overflowMode = TextOverflowModes.Overflow;
+        Label(start, "Subtitle", "3D 로그라이크 액션 디펜스", 110, 225, 1060, 48, 25);
         Bind(fields, "gameStartButton", Button(start, "GameStartButton", "게임 시작", 110, 330, 320, 64));
         Label(start, "Scope", "2인 협동 · 로컬 프로필 · 로그인 없이 LAN 연결", 110, 420, 1060, 50, 21);
 
@@ -157,7 +160,7 @@ public static class NetworkLobbySetup
         Bind(fields, "leaveCancelButton", Button(leaveCard, "LeaveCancelButton", "계속하기", 315, 135, 275, 60));
         Bind(fields, "statusText", Label(canvas, "Status", "", 70, 630, 1140, 30, 18));
         var errorLabel = Label(canvas, "Error", "", 70, 665, 1140, 38, 18);
-        errorLabel.color = new Color(1f, 0.5f, 0.42f);
+        errorLabel.color = new Color32(239, 113, 102, 255);
         Bind(fields, "errorText", errorLabel);
         fields.ApplyModifiedPropertiesWithoutUndo();
         browser.gameObject.SetActive(false);
@@ -204,10 +207,10 @@ public static class NetworkLobbySetup
         var canvas = Canvas("TeamLobbyCanvas", 10);
         var view = canvas.gameObject.AddComponent<TeamLobbyUI>();
         var fields = new SerializedObject(view);
-        var panel = Panel(canvas, "LobbyPanel", new Color(0.24f, 0.32f, 0.43f));
+        var panel = Panel(canvas, "LobbyPanel", new Color32(32, 28, 27, 255));
         Bind(fields, "lobbyPanel", panel.gameObject);
-        var left = Box(panel, "TeamPanel", 55, 95, 715, 525, new Color(0.13f, 0.19f, 0.25f, 0.82f));
-        var right = Box(panel, "ChampionPanel", 815, 95, 410, 525, new Color(0.13f, 0.19f, 0.25f, 0.82f));
+        var left = Box(panel, "TeamPanel", 55, 95, 715, 525, new Color32(72, 55, 44, 235));
+        var right = Box(panel, "ChampionPanel", 815, 95, 410, 525, new Color32(72, 55, 44, 235));
         Bind(fields, "roomTitleText", Label(left, "RoomTitle", "팀 로비", 25, 14, 665, 45, 30));
         Bind(fields, "member0Portrait", Portrait(left, "HostPortrait", null, 60, 65, 220));
         Bind(fields, "member1Portrait", Portrait(left, "TeammatePortrait", null, 425, 65, 220));
@@ -262,7 +265,7 @@ public static class NetworkLobbySetup
         var scaler = go.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1280, 720);
-        scaler.matchWidthOrHeight = 0.5f;
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
         return (RectTransform)go.transform;
     }
 
@@ -299,7 +302,7 @@ public static class NetworkLobbySetup
         text.font = font;
         text.text = value;
         text.fontSize = size;
-        text.color = new Color(0.9f, 0.94f, 0.97f);
+        text.color = new Color32(255, 241, 218, 255);
         text.richText = false;
         text.raycastTarget = false;
         text.alignment = TextAlignmentOptions.MidlineLeft;
@@ -314,6 +317,11 @@ public static class NetworkLobbySetup
         var button = rect.gameObject.AddComponent<Button>();
         button.targetGraphic = rect.GetComponent<Image>();
         var label = Label(rect, "Label", caption, 12, 0, width - 24, height, 22);
+        if (name == "GameStartButton")
+        {
+            rect.GetComponent<Image>().color = new Color32(241, 171, 99, 255);
+            label.color = new Color32(32, 28, 27, 255);
+        }
         label.alignment = TextAlignmentOptions.Center;
         return button;
     }
@@ -328,7 +336,7 @@ public static class NetworkLobbySetup
         Place(viewport, 12, 4, width - 24, height - 8);
         var text = (TextMeshProUGUI)Label(viewport, "Text", "", 0, 0, width - 24, height - 8, 22);
         var placeholder = Label(viewport, "Placeholder", hint, 0, 0, width - 24, height - 8, 22);
-        placeholder.color = new Color(0.5f, 0.61f, 0.69f);
+        placeholder.color = new Color32(209, 185, 165, 255);
         input.textViewport = viewport;
         input.textComponent = text;
         input.placeholder = placeholder;

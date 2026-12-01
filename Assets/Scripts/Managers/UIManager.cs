@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// 선택권 큐·패널. 세션 종료 없음.
+// 로컬 플레이어의 선택 상태를 패널에 표시한다.
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance;
@@ -10,10 +10,23 @@ public class UIManager : MonoBehaviour
     public StatsPanelUI statsPanelUI;
     public LoadingPanelUI loadingPanelUI;
 
-    private int pendingTickets;
-    private bool isAugmentPanelOpen;
-    private int nextTicketId = 1;
-    private int currentTicketId;
+    private PlayerAugmentChoices choices;
+
+    private void OnEnable()
+    {
+        GameManager.OnLocalPlayerChanged += Bind;
+        Bind(GameManager.Instance?.CurrentPlayer);
+    }
+
+    private void Bind(GameObject player)
+    {
+        if (choices != null) choices.Changed -= ShowNextTicket;
+        choices = player != null && !NetworkGameSession.IsNetworkSessionActive
+            ? player.GetComponent<PlayerLevelSystem>()?.Choices : null;
+        if (choices == null) return;
+        choices.Changed += ShowNextTicket;
+        if (choices.Ticket != 0) ShowNextTicket();
+    }
 
     private void Awake()
     {
@@ -37,6 +50,8 @@ public class UIManager : MonoBehaviour
     private void OnDisable()
     {
         if (Instance != this) return;
+        GameManager.OnLocalPlayerChanged -= Bind;
+        Bind(null);
         bool resume = GameManager.Instance != null && GameManager.Instance.IsActiveSession;
         ClearSession(resume);
     }
@@ -59,43 +74,10 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void RequestAugmentChoice()
-    {
-        // 네트워크 증강 선택의 오프라인 티켓 큐 진입 차단
-        if (NetworkGameSession.IsNetworkSessionActive) return;
-        // 비활성 세션: 티켓 거부
-        if (GameManager.Instance == null || !GameManager.Instance.IsActiveSession) return;
-        pendingTickets++;
-        if (!isAugmentPanelOpen)
-        {
-            ShowNextTicket();
-        }
-    }
-
-    public void CompleteCurrentTicket()
-    {
-        if (!HasActiveSession() || pendingTickets <= 0) return;
-
-        if (pendingTickets > 0)
-        {
-            pendingTickets--;
-        }
-
-        if (pendingTickets > 0)
-        {
-            ShowNextTicket();
-            return;
-        }
-
-        ClosePanelAndResume();
-    }
-
-    // 선택권·패널 무효
+    // 화면과 비동기 표시만 정리한다. 선택권 수명은 플레이어가 관리한다.
     public void ClearSession(bool resume)
     {
-        pendingTickets = 0;
-        currentTicketId = 0;
-        isAugmentPanelOpen = false;
+
         ShowLoadingUI(false);
 
         if (augmentPanelUI != null)
@@ -118,16 +100,15 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        if (augmentPanelUI == null || AugmentManager.Instance == null)
+        if (choices == null || choices.Ticket == 0 || augmentPanelUI == null || AugmentManager.Instance == null)
         {
             ClosePanelAndResume();
             return;
         }
 
-        isAugmentPanelOpen = true;
-        currentTicketId = nextTicketId++;
+        int currentTicketId = choices.Ticket;
         int sessionId = GameManager.Instance?.SessionId ?? 0;
-        var options = AugmentManager.Instance.GetRandomAugments();
+        var options = choices.Options;
         augmentPanelUI.gameObject.SetActive(true);
 
         if (options.Count == 0)
@@ -147,8 +128,6 @@ public class UIManager : MonoBehaviour
 
     private void ClosePanelAndResume()
     {
-        isAugmentPanelOpen = false;
-        currentTicketId = 0;
 
         if (augmentPanelUI != null)
         {

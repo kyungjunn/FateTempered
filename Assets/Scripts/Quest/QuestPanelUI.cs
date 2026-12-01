@@ -23,8 +23,8 @@ public class QuestPanelUI : MonoBehaviour
     public TextMeshProUGUI resultMessageText;
 
     [Header("Colors")]
-    public Color successColor = new Color(0.08f, 0.28f, 0.16f, 0.92f);
-    public Color failureColor = new Color(0.33f, 0.07f, 0.11f, 0.94f);
+    public Color successColor = new Color32(81, 64, 42, 242);
+    public Color failureColor = new Color32(89, 45, 41, 245);
 
     [SerializeField] private float resultDuration = 2.5f;
 
@@ -182,6 +182,7 @@ public class QuestPanelUI : MonoBehaviour
 
         if (resultTitleText != null)
         {
+            resultTitleText.color = success ? new Color32(241, 171, 99, 255) : new Color32(239, 113, 102, 255);
             resultTitleText.text = title;
         }
 

@@ -211,8 +211,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4289262220
-  m_fontColor: {r: 0.55, g: 0.95, b: 0.66, a: 1}
+    rgba: 4284722161
+  m_fontColor: {r: 0.945098, g: 0.6705882, b: 0.3882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -334,7 +334,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.17, g: 0.07, b: 0.08, a: 0.88}
+  m_Color: {r: 0.2862745, g: 0.1490196, b: 0.1411765, a: 0.9372549}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -422,7 +422,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.15, g: 0.19, b: 0.23, a: 1}
+  m_Color: {r: 0.2078431, g: 0.1686275, b: 0.1490196, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -514,8 +514,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292268543
-  m_fontColor: {r: 1, g: 0.82, b: 0.84, a: 1}
+    rgba: 4284903919
+  m_fontColor: {r: 0.9372549, g: 0.4431373, b: 0.4, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -636,7 +636,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.96, g: 0.78, b: 0.29, a: 1}
+  m_Color: {r: 0.945098, g: 0.6705882, b: 0.3882353, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -865,8 +865,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4293459934
-  m_fontColor: {r: 0.87, g: 1, b: 0.91, a: 1}
+    rgba: 4292538879
+  m_fontColor: {r: 1, g: 0.945098, b: 0.854902, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -993,7 +993,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.047, g: 0.063, b: 0.086, a: 0.88}
+  m_Color: {r: 0.1254902, g: 0.1098039, b: 0.1058824, a: 0.9372549}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1080,7 +1080,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.55, b: 0.24, a: 1}
+  m_Color: {r: 0.945098, g: 0.6705882, b: 0.3882353, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1171,8 +1171,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4285914879
-  m_fontColor: {r: 1, g: 0.87, b: 0.46, a: 1}
+    rgba: 4284722161
+  m_fontColor: {r: 0.945098, g: 0.6705882, b: 0.3882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1308,8 +1308,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4293451478
-  m_fontColor: {r: 0.84, g: 0.87, b: 0.91, a: 1}
+    rgba: 4289051089
+  m_fontColor: {r: 0.8196078, g: 0.7254902, b: 0.6470588, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1432,7 +1432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.06, g: 0.16, b: 0.09, a: 0.92}
+  m_Color: {r: 0.3176471, g: 0.2509804, b: 0.1647059, a: 0.9490196}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1524,8 +1524,8 @@ MonoBehaviour:
   resultBackgroundImage: {fileID: 9207473535871289774}
   resultTitleText: {fileID: 7950223810386100769}
   resultMessageText: {fileID: 1028345267628928742}
-  successColor: {r: 0.08, g: 0.28, b: 0.16, a: 0.92}
-  failureColor: {r: 0.33, g: 0.07, b: 0.11, a: 0.94}
+  successColor: {r: 0.3176471, g: 0.2509804, b: 0.1647059, a: 0.9490196}
+  failureColor: {r: 0.3490196, g: 0.1764706, b: 0.1607843, a: 0.9607843}
   resultDuration: 2.5
 --- !u!1 &9214328294866547506
 GameObject:

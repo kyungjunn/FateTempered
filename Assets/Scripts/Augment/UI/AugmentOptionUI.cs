@@ -80,16 +80,16 @@ public class AugmentOptionUI : MonoBehaviour
         switch (rarity)
         {
             case RarityType.Common:
-                backgroundImage.color = Color.white;
+                backgroundImage.color = new Color32(116, 101, 86, 255);
                 break;
             case RarityType.Rare:
-                backgroundImage.color = Color.blue;
+                backgroundImage.color = new Color32(119, 145, 156, 255);
                 break;
             case RarityType.Epic:
-                backgroundImage.color = new Color(0.6f, 0f, 1f);
+                backgroundImage.color = new Color32(176, 153, 188, 255);
                 break;
             case RarityType.Legendary:
-                backgroundImage.color = new Color(1f, 0.5f, 0f);
+                backgroundImage.color = new Color32(241, 171, 99, 255);
                 break;
         }
     }

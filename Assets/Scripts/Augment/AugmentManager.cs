@@ -102,7 +102,7 @@ public class AugmentManager : MonoBehaviour
     }
 
     // 기존 선택지 유지 추첨
-    public List<AugmentSO> GetRandomAugments(IReadOnlyCollection<AugmentSO> keepVisible)
+    public List<AugmentSO> GetRandomAugments(IReadOnlyCollection<AugmentSO> keepVisible, AugmentSO excluded = null)
     {
         List<AugmentSO> result = new List<AugmentSO>();
         // 네트워크 전투: 증강 선택지 없음.
@@ -117,7 +117,7 @@ public class AugmentManager : MonoBehaviour
         List<AugmentSO> pool = new List<AugmentSO>();
         foreach (AugmentSO augment in host.Catalog)
         {
-            if (augment == null || failedDefinitions.Contains(augment) ||
+            if (augment == null || augment == excluded || failedDefinitions.Contains(augment) ||
                 !augment.IsAvailableFor(playerStats.gameObject)) continue;
             if (augment is SkillAugmentSO skill && playerAugments != null && playerAugments.IsAtMaxStacks(skill))
                 continue;
@@ -135,38 +135,42 @@ public class AugmentManager : MonoBehaviour
             }
         }
 
-        while (result.Count < optionCount && pool.Count > 0)
-        {
-            AugmentSO selected = GetWeightedRandom(pool);
-            result.Add(selected);
-            pool.Remove(selected);
-        }
-
-        return result;
+        return AugmentDraw.Fill(pool, result, optionCount, Random.Range);
     }
 
-    // 가중치 추첨
-    private AugmentSO GetWeightedRandom(List<AugmentSO> pool)
+    private static bool IsCurrentChoice(GameObject player, int ticket, AugmentSO card)
     {
-        int totalWeight = pool.Sum(x => x.weight);
-        if (totalWeight <= 0)
+        var choices = player.GetComponent<PlayerLevelSystem>()?.Choices;
+        return choices != null && choices.Ticket == ticket && ticket != 0 && choices.Options.Contains(card);
+    }
+
+    // 실패한 요청이 아직 같은 플레이어의 같은 선택권일 때만 후보를 갱신한다.
+    public IEnumerator SelectOffline(AugmentSO card, int sessionId, int ticketId,
+        System.Action<List<AugmentSO>, string> showRetry)
+    {
+        var session = GameManager.Instance;
+        var player = session != null ? session.CurrentPlayer : null;
+        yield return ApplyAugmentRoutine(card, sessionId, ticketId, (status, message) =>
         {
-            return pool[0];
-        }
+            if (status == AugmentApplyStatus.Applied || status == AugmentApplyStatus.Stacked ||
+                status == AugmentApplyStatus.Stale || session == null || !session.BelongsToSession(sessionId) ||
+                player == null || session.CurrentPlayer != player || !IsCurrentChoice(player, ticketId, card)) return;
 
-        int random = Random.Range(0, totalWeight);
-        int current = 0;
+            var choices = player.GetComponent<PlayerLevelSystem>().Choices;
+            var excluded = status == AugmentApplyStatus.Failed ? card : null;
+            var next = GetRandomAugments(choices.Options, excluded);
+            choices.Refresh(ticketId, next);
+            showRetry?.Invoke(next, message);
+        });
+    }
 
-        foreach (AugmentSO augment in pool)
-        {
-            current += augment.weight;
-            if (random < current)
-            {
-                return augment;
-            }
-        }
-
-        return pool[0];
+    public bool SkipExhausted(int sessionId, int ticketId)
+    {
+        var session = GameManager.Instance;
+        if (NetworkGameSession.IsNetworkSessionActive || session == null || !session.BelongsToSession(sessionId))
+            return false;
+        var choices = session.CurrentPlayer?.GetComponent<PlayerLevelSystem>()?.Choices;
+        return choices != null && choices.Options.Count == 0 && choices.Consume(ticketId);
     }
 
     // 증강 적용
@@ -183,7 +187,8 @@ public class AugmentManager : MonoBehaviour
         GameManager session = GameManager.Instance;
         PlayerAugments targetAugments = playerAugments;
         if (host == null || session == null || !session.BelongsToSession(sessionId) ||
-            playerStats == null || session.CurrentPlayer != playerStats.gameObject)
+            playerStats == null || session.CurrentPlayer != playerStats.gameObject ||
+            !IsCurrentChoice(session.CurrentPlayer, ticketId, augment))
         {
             completed?.Invoke(AugmentApplyStatus.Stale, null);
             yield break;
@@ -193,6 +198,19 @@ public class AugmentManager : MonoBehaviour
         {
             completed?.Invoke(AugmentApplyStatus.Invalid, "현재 캐릭터에게 적용할 수 없는 증강입니다.");
             yield break;
+        }
+
+        var choices = session.CurrentPlayer.GetComponent<PlayerLevelSystem>().Choices;
+
+        SkillAcquireStatus Acquire(SkillAugmentSO definition, GameObject loadedPrefab)
+        {
+            SkillAcquireStatus result = SkillAcquireStatus.Invalid;
+            choices.TryApply(ticketId, definition, () =>
+            {
+                result = targetAugments.TryAcquireLoadedSkill(definition, loadedPrefab);
+                return result != SkillAcquireStatus.Invalid && result != SkillAcquireStatus.AlreadyMax;
+            });
+            return result;
         }
 
         switch (augment)
@@ -205,8 +223,12 @@ public class AugmentManager : MonoBehaviour
                     yield break;
                 }
 
-                playerStats.ApplyStat(stat.type, stat.value);
-                completed?.Invoke(AugmentApplyStatus.Applied, null);
+                bool applied = choices.TryApply(ticketId, stat, () =>
+                {
+                    playerStats.ApplyStat(stat.type, stat.value);
+                    return true;
+                });
+                completed?.Invoke(applied ? AugmentApplyStatus.Applied : AugmentApplyStatus.Stale, null);
                 yield break;
 
             // 스킬 증강 적용
@@ -227,7 +249,7 @@ public class AugmentManager : MonoBehaviour
                 // 이미 보유중인 스킬이라면 => 스택 증가
                 if (playerAugments.HasSkill(skill))
                 {
-                    SkillAcquireStatus stacked = playerAugments.TryAcquireLoadedSkill(skill, null);
+                    SkillAcquireStatus stacked = Acquire(skill, null);
                     completed?.Invoke(stacked == SkillAcquireStatus.Stacked ? AugmentApplyStatus.Stacked : AugmentApplyStatus.AlreadyMax, null);
                     yield break;
                 }
@@ -245,7 +267,7 @@ public class AugmentManager : MonoBehaviour
                 // 로딩 후 세션과 플레이어 다시 확인
                 if (session == null || !session.BelongsToSession(sessionId) ||
                     targetAugments == null || playerAugments != targetAugments ||
-                    session.CurrentPlayer != targetAugments.gameObject)
+                    session.CurrentPlayer != targetAugments.gameObject || !IsCurrentChoice(session.CurrentPlayer, ticketId, augment))
                 {
                     completed?.Invoke(AugmentApplyStatus.Stale, null);
                     yield break;
@@ -260,7 +282,7 @@ public class AugmentManager : MonoBehaviour
                 }
 
                 // 정상적 로드됐으면 플레이어 자식으로 생성
-                SkillAcquireStatus status = playerAugments.TryAcquireLoadedSkill(skill, prefab);
+                SkillAcquireStatus status = Acquire(skill, prefab);
                 if (status == SkillAcquireStatus.Invalid)
                 {
                     failedDefinitions.Add(skill);

@@ -9,6 +9,25 @@ public class PlayerLevelSystem : MonoBehaviour
     public int requiredExp = 100;
     public float levelUpExp = 1.2f;
 
+    public PlayerAugmentChoices Choices { get; } = new PlayerAugmentChoices();
+
+    public void GrantChoices(int count)
+    {
+        if (count <= 0 || !NetworkAuthority.CanSimulate(gameObject)) return;
+        if (NetworkGameSession.IsNetworkSessionActive && !NetworkGameSession.IsCombatRunning) return;
+        if (!NetworkGameSession.IsNetworkSessionActive && (GameManager.Instance == null ||
+            !GameManager.Instance.IsActiveSession || GameManager.Instance.CurrentPlayer != gameObject ||
+            AugmentManager.Instance == null)) return;
+        Choices.Grant(count, DrawChoices);
+    }
+
+    private System.Collections.Generic.List<AugmentSO> DrawChoices()
+    {
+        if (NetworkGameSession.IsNetworkSessionActive)
+            return GetComponent<NetworkPlayerProgress>().DrawChoicesForOwner();
+        return AugmentManager.Instance.GetRandomAugments();
+    }
+
     public Action onExpChanged;
     public Action onLevelUp;
 
@@ -33,19 +52,8 @@ public class PlayerLevelSystem : MonoBehaviour
         requiredExp = Mathf.RoundToInt(requiredExp * levelUpExp);
         onLevelUp?.Invoke();
 
-        // 네트워크 증강 선택은 아직 지원하지 않는다. 레벨만 오른다.
-        if (NetworkGameSession.IsNetworkSessionActive) return;
-
-        if (UIManager.Instance != null)
-        {
-            UIManager.Instance.RequestAugmentChoice();
-        }
-        else
-        {
-            Debug.LogError("UIManager 인스턴스 찾을 수 없음!");
-        }
-
-        Debug.Log($"레벨업! 다음 레벨 요구 경험치: {requiredExp}");
+        if (NetworkGameSession.IsNetworkSessionActive || AugmentManager.Instance != null)
+            GrantChoices(1);
     }
 
     // 클라이언트 전용 성장 스냅샷 적용 및 변경 알림

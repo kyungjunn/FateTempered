@@ -40,6 +40,12 @@ public class PlayerStats : MonoBehaviour
         onStatsChanged?.Invoke();
     }
 
+    internal void SetNetworkAugmentBonus(AugmentType type, float total)
+    {
+        augmentBonus[type] = total;
+        onStatsChanged?.Invoke();
+    }
+
     // 증강 누적분을 비율만큼 감소시키고 실제 감소량을 반환.
     // 누적치 × ratio만 빼므로 결과가 0 밑으로 갈 수 없고 base 스탯은 건드리지 않는다.
     public float ReduceStatByRatio(AugmentType type, float ratio)

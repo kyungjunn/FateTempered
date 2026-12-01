@@ -27,11 +27,15 @@ public class FireAuraSkill : AugmentSkill
 
     private PlayerStats playerStats;
     private PlayerDamageDealer damageDealer;
+    private bool simulatesDamage;
+    private PlayerHealth health;
     private float orbitAngle;
     private float damageTimer;
 
     protected override void OnApply()
     {
+        simulatesDamage = NetworkAuthority.CanSimulate(Player);
+        health = Player.GetComponent<PlayerHealth>();
         playerStats = Player.GetComponent<PlayerStats>();
         damageDealer = Player.GetComponent<PlayerDamageDealer>();
         SyncEffectCount();
@@ -57,14 +61,17 @@ public class FireAuraSkill : AugmentSkill
 
     private void Update()
     {
-        if (Time.timeScale <= 0f)
+        if (Time.timeScale <= 0f || IsReleased)
         {
             return;
         }
 
-        orbitAngle = Mathf.Repeat(orbitAngle + orbitSpeed * Time.deltaTime, 360f);
+        orbitAngle = NetworkGameSession.IsNetworkSessionActive
+            ? (float)((Unity.Netcode.NetworkManager.Singleton.ServerTime.Time * orbitSpeed) % 360d)
+            : Mathf.Repeat(orbitAngle + orbitSpeed * Time.deltaTime, 360f);
         UpdateEffectPositions();
 
+        if (!simulatesDamage || !NetworkAuthority.IsCombatReady || (health != null && health.IsDead)) return;
         damageTimer -= Time.deltaTime;
         if (damageTimer <= 0f)
         {
@@ -106,6 +113,8 @@ public class FireAuraSkill : AugmentSkill
     private Transform CreateEffect(int index)
     {
         GameObject effect = Instantiate(fireEffectPrefab, transform);
+        if (!simulatesDamage)
+            foreach (var collider in effect.GetComponentsInChildren<Collider>(true)) collider.enabled = false;
         effect.name = $"FireAuraEffect_{index + 1}";
         effect.transform.localScale = Vector3.one * effectScale;
         return effect.transform;

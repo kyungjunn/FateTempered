@@ -93,55 +93,15 @@ public class AugmentPanelUI : MonoBehaviour
             AudioManager.Instance.PlayLevelUp();
         }
 
-        applyRoutine = StartCoroutine(ApplySelected(augment));
+        applyRoutine = StartCoroutine(AugmentManager.Instance.SelectOffline(augment, sessionId, ticketId, ShowRetry));
     }
 
-    // 선택 증강 적용
-    private IEnumerator ApplySelected(AugmentSO augment)
+    private void ShowRetry(List<AugmentSO> next, string error)
     {
-        AugmentApplyStatus status = AugmentApplyStatus.Failed;
-        string error = "적용에 실패했습니다.";
-        int expectedSession = sessionId;
-        int expectedTicket = ticketId;
-
-        yield return AugmentManager.Instance.ApplyAugmentRoutine(augment, expectedSession, expectedTicket, (result, message) =>
-        {
-            status = result;
-            error = message;
-        });
-
-        if (sessionId != expectedSession || ticketId != expectedTicket)
-        {
-            yield break;
-        }
-
-        if (status == AugmentApplyStatus.Applied || status == AugmentApplyStatus.Stacked)
-        {
-            consumed = true;
-            UIManager.Instance?.CompleteCurrentTicket();
-            yield break;
-        }
-
-        if (status == AugmentApplyStatus.Stale)
-        {
-            yield break;
-        }
-
-        List<AugmentSO> keep = new List<AugmentSO>();
-        if (status != AugmentApplyStatus.Failed)
-        {
-            CollectVisible(keep);
-        }
-        else
-        {
-            CollectVisibleExcept(keep, augment);
-        }
-
-        List<AugmentSO> next = AugmentManager.Instance.GetRandomAugments(keep);
         if (next.Count == 0)
         {
             ShowExhausted("선택할 증강이 없습니다. 이번 선택을 건너뛰려면 확인하세요.", sessionId, ticketId);
-            yield break;
+            return;
         }
 
         state = PanelState.Failure;
@@ -158,8 +118,7 @@ public class AugmentPanelUI : MonoBehaviour
             return;
         }
 
-        consumed = true;
-        UIManager.Instance?.CompleteCurrentTicket();
+        AugmentManager.Instance?.SkipExhausted(sessionId, ticketId);
     }
 
     // 패널 상태 무효화
@@ -208,29 +167,6 @@ public class AugmentPanelUI : MonoBehaviour
             optionUIs[i].gameObject.SetActive(true);
             optionUIs[i].Setup(augments[i]);
             optionUIs[i].SetInteractable(false);
-        }
-    }
-
-    private void CollectVisible(List<AugmentSO> results)
-    {
-        for (int i = 0; i < optionUIs.Count; i++)
-        {
-            if (optionUIs[i].gameObject.activeSelf && optionUIs[i].CurrentAugment != null)
-            {
-                results.Add(optionUIs[i].CurrentAugment);
-            }
-        }
-    }
-
-    private void CollectVisibleExcept(List<AugmentSO> results, AugmentSO excluded)
-    {
-        for (int i = 0; i < optionUIs.Count; i++)
-        {
-            AugmentSO current = optionUIs[i].CurrentAugment;
-            if (optionUIs[i].gameObject.activeSelf && current != null && current != excluded)
-            {
-                results.Add(current);
-            }
         }
     }
 

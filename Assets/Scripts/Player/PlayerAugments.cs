@@ -50,8 +50,16 @@ public class PlayerAugments : MonoBehaviour
     // 획득 또는 중첩
     public SkillAcquireStatus TryAcquireLoadedSkill(SkillAugmentSO so, GameObject prefab)
     {
-        // 네트워크 전투: 스킬 증강 획득 금지.
+        // LAN 선택은 서버가 검증한 뒤 AcquireSkillCard로 적용한다.
         if (NetworkGameSession.IsNetworkSessionActive) return SkillAcquireStatus.Invalid;
+        return Acquire(so, prefab);
+    }
+
+    internal SkillAcquireStatus AcquireSkillCard(SkillAugmentSO card) =>
+        Acquire(card, Resources.Load<GameObject>(card.SkillResourcePath));
+
+    private SkillAcquireStatus Acquire(SkillAugmentSO so, GameObject prefab)
+    {
         // 데이터 검사
         if (so == null)
         {

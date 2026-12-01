@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71d2c4f6a8b0493e9c1d5e7f2a6b8c04, type: 3}
+  m_Name: NinjaEmbers_Data
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCombatAugmentSO
+  augmentName: 잔불
+  description: 화둔 적중 후 3초간 매초 공격력의 25% 피해. 다시 맞히면 지속시간 갱신.
+  icon: {fileID: 21300000, guid: b1429b848032b43068776687c7c978ee, type: 3}
+  rarity: 1
+  weight: 30
+  skillResourcePath: Augments/Skills/PlayerCombatAugment
+  maxStacks: 1
+  requiredCharacter: 1
+  effect: 16
+  targetSkill: {fileID: 11400000, guid: c9e6a31d4f0b508c1e3d7f5a9b2c4e6d, type: 2}
+  value: 0.25
+  spreadDegrees: 0

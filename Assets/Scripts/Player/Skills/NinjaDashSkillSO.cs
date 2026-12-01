@@ -37,6 +37,9 @@ public sealed class NinjaDashSkillSO : PlayerSkillSO
     {
         // 스킬 피해 확정, 이미 맞은 적 기록.
         int damage = Mathf.Max(1, Mathf.RoundToInt(owner.Stats.AttackDamage * effectiveDamageMultiplier));
+        var augments = owner.GetComponent<PlayerAugments>();
+        float cleave = augments != null ? augments.GetCombatAugmentValue(PlayerCombatAugmentEffect.NinjaFlameCleave, this) : 0f;
+        int bonus = Mathf.RoundToInt(owner.Stats.AttackDamage * cleave);
         var hitEnemies = new HashSet<EnemyHealth>();
         Vector3 direction = owner.transform.forward;
         direction.y = 0f;
@@ -59,7 +62,10 @@ public sealed class NinjaDashSkillSO : PlayerSkillSO
                     {
                         EnemyHealth enemy = hit.GetComponentInParent<EnemyHealth>();
                         if (enemy != null && hitEnemies.Add(enemy))
-                            owner.DamageDealer.DealDamage(enemy, damage, damageType);
+                        {
+                            bool marked = cleave > 0f && NinjaFlameMark.Consume(enemy, owner);
+                            owner.DamageDealer.DealDamage(enemy, marked ? damage + bonus : damage, damageType);
+                        }
                     }
                 },
                 () => GameManager.Instance != null && GameManager.Instance.IsPaused,

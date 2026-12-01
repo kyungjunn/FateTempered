@@ -15,6 +15,8 @@ public sealed class NinjaHwaDunChannel : MonoBehaviour
     private float endTime;
     private float nextTickTime;
     private int damage;
+    private int burnDamage;
+    private bool marksForDash;
     private bool stopped;
 
     public void Initialize(
@@ -31,6 +33,12 @@ public sealed class NinjaHwaDunChannel : MonoBehaviour
         skill = channelSkill;
         damageDealer = skillOwner != null ? skillOwner.DamageDealer : null;
         damage = Mathf.Max(1, tickDamage);
+        if (owner != null && owner.TryGetComponent(out PlayerAugments augments))
+        {
+            float burn = augments.GetCombatAugmentValue(PlayerCombatAugmentEffect.NinjaEmbers, channelSkill);
+            if (burn > 0f) burnDamage = Mathf.Max(1, Mathf.RoundToInt(owner.Stats.AttackDamage * burn));
+            marksForDash = augments.GetCombatAugmentValue(PlayerCombatAugmentEffect.NinjaFlameCleave, owner.SkillE) > 0f;
+        }
         tickInterval = Mathf.Max(0.05f, interval);
         endTime = Time.time + Mathf.Max(0.05f, channelDuration);
         nextTickTime = Time.time;
@@ -136,8 +144,8 @@ public sealed class NinjaHwaDunChannel : MonoBehaviour
         for (int i = 0; i < hitEnemies.Count; i++)
         {
             EnemyHealth enemy = hitEnemies[i];
-            if (enemy != null)
-                damageDealer.DealDamage(enemy, damage, PlayerDamageType.Skill);
+            if (enemy != null && damageDealer.DealDamage(enemy, damage, PlayerDamageType.Skill) > 0)
+                NinjaFlameMark.Refresh(enemy, owner, burnDamage, marksForDash);
         }
     }
 }

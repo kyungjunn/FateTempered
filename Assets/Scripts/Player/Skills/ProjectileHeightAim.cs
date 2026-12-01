@@ -39,9 +39,11 @@ public sealed class ProjectileHeightAim
             if (along <= 0.01f || offset.sqrMagnitude > range * range) continue;
             float alignment = Vector3.Dot(planar.normalized, forward);
             if (alignment < minimumAlignment) continue;
-            if (Mathf.Abs(Mathf.Atan2(offset.y, along) * Mathf.Rad2Deg) > verticalAngle) continue;
+            // A short enemy's centre can lie below the pitch limit while its upper body is hittable.
+            float maxHeight = along * Mathf.Tan(verticalAngle * Mathf.Deg2Rad);
+            float aimHeight = Mathf.Clamp(offset.y, -maxHeight, maxHeight);
 
-            Vector3 corrected = (forward * along + Vector3.up * offset.y).normalized;
+            Vector3 corrected = (forward * along + Vector3.up * aimHeight).normalized;
             // 좌우 방향을 바꾸지 않고 실제로 피격 영역을 통과할 수 있는 적만 선택한다.
             if (!collider.Raycast(new Ray(origin, corrected), out RaycastHit targetHit, range)) continue;
             if (alignment < bestAlignment ||

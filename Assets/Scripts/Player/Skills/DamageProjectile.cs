@@ -33,10 +33,193 @@ public sealed class DamageProjectile : MonoBehaviour
     private readonly HashSet<EnemyHealth> directHits = new HashSet<EnemyHealth>();
     private readonly SkillAreaQuery explosionQuery = new SkillAreaQuery();
 
+    private struct ParticleSnapshot
+    {
+        public ParticleSystem Particle;
+        public ParticleSystemScalingMode ScalingMode;
+        public bool Loop;
+        public bool PlayOnAwake;
+        public ParticleSystem.MinMaxCurve StartLifetime;
+        public float StartLifetimeMultiplier;
+        public ParticleSystem.MinMaxCurve StartSpeed;
+        public ParticleSystem.MinMaxCurve StartSize;
+        public float StartSizeMultiplier;
+        public int MaxParticles;
+        public ParticleSystem.MinMaxGradient StartColor;
+        public bool ColorOverLifetimeEnabled;
+        public ParticleSystem.MinMaxGradient ColorOverLifetime;
+        public bool EmissionEnabled;
+        public ParticleSystem.MinMaxCurve RateOverTime;
+        public float RateOverTimeMultiplier;
+
+        public static ParticleSnapshot Capture(ParticleSystem particle)
+        {
+            ParticleSystem.MainModule main = particle.main;
+            ParticleSystem.ColorOverLifetimeModule color = particle.colorOverLifetime;
+            ParticleSystem.EmissionModule emission = particle.emission;
+            return new ParticleSnapshot
+            {
+                Particle = particle,
+                ScalingMode = main.scalingMode,
+                Loop = main.loop,
+                PlayOnAwake = main.playOnAwake,
+                StartLifetime = CopyCurve(main.startLifetime),
+                StartLifetimeMultiplier = main.startLifetimeMultiplier,
+                StartSpeed = CopyCurve(main.startSpeed),
+                StartSize = CopyCurve(main.startSize),
+                StartSizeMultiplier = main.startSizeMultiplier,
+                MaxParticles = main.maxParticles,
+                StartColor = CopyGradient(main.startColor),
+                ColorOverLifetimeEnabled = color.enabled,
+                ColorOverLifetime = CopyGradient(color.color),
+                EmissionEnabled = emission.enabled,
+                RateOverTime = CopyCurve(emission.rateOverTime),
+                RateOverTimeMultiplier = emission.rateOverTimeMultiplier
+            };
+        }
+
+        public void Restore(bool suppressPlayOnAwake)
+        {
+            if (Particle == null)
+                return;
+
+            ParticleSystem.MainModule main = Particle.main;
+            main.scalingMode = ScalingMode;
+            main.loop = Loop;
+            main.playOnAwake = suppressPlayOnAwake ? false : PlayOnAwake;
+            main.startLifetime = StartLifetime;
+            main.startLifetimeMultiplier = StartLifetimeMultiplier;
+            main.startSpeed = StartSpeed;
+            main.startSize = StartSize;
+            main.startSizeMultiplier = StartSizeMultiplier;
+            main.maxParticles = MaxParticles;
+            main.startColor = StartColor;
+
+            ParticleSystem.ColorOverLifetimeModule color = Particle.colorOverLifetime;
+            color.enabled = ColorOverLifetimeEnabled;
+            color.color = ColorOverLifetime;
+
+            ParticleSystem.EmissionModule emission = Particle.emission;
+            emission.enabled = EmissionEnabled;
+            emission.rateOverTime = RateOverTime;
+            emission.rateOverTimeMultiplier = RateOverTimeMultiplier;
+        }
+    }
+
+    // Unity getters expose native-backed curves/gradients; a struct copy is not an immutable baseline.
+    private static ParticleSystem.MinMaxCurve CopyCurve(ParticleSystem.MinMaxCurve value)
+    {
+        if (value.curveMin != null)
+            value.curveMin = CopyAnimationCurve(value.curveMin);
+        if (value.curveMax != null)
+            value.curveMax = CopyAnimationCurve(value.curveMax);
+        return value;
+    }
+
+    private static AnimationCurve CopyAnimationCurve(AnimationCurve value)
+    {
+        return new AnimationCurve(value.keys) { preWrapMode = value.preWrapMode, postWrapMode = value.postWrapMode };
+    }
+
+    private static ParticleSystem.MinMaxGradient CopyGradient(ParticleSystem.MinMaxGradient value)
+    {
+        if (value.gradientMin != null)
+            value.gradientMin = CopyColorGradient(value.gradientMin);
+        if (value.gradientMax != null)
+            value.gradientMax = CopyColorGradient(value.gradientMax);
+        return value;
+    }
+
+    private static Gradient CopyColorGradient(Gradient value)
+    {
+        var copy = new Gradient { mode = value.mode };
+        copy.SetKeys(value.colorKeys, value.alphaKeys);
+        return copy;
+    }
+
+    private PlayerProjectilePool.Bucket bucket;
+    private Transform[] children;
+    private Vector3[] scales;
+    private Collider[] colliders;
+    private bool[] colliderStates;
+    private ParticleSnapshot[] particleDefaults;
+    private uint rentalVersion;
+    internal bool Rented => bucket != null;
+
+    internal void BeginRental(PlayerProjectilePool.Bucket source, Vector3 position, Quaternion rotation)
+    {
+        rentalVersion++;
+        bucket = source;
+        if (children == null)
+        {
+            children = new Transform[transform.childCount];
+            scales = new Vector3[children.Length];
+            for (int i = 0; i < children.Length; i++)
+            {
+                children[i] = transform.GetChild(i);
+                scales[i] = children[i].localScale;
+            }
+            colliders = GetComponentsInChildren<Collider>(true);
+            colliderStates = Array.ConvertAll(colliders, c => c.enabled);
+            particleDefaults = Array.ConvertAll(GetComponentsInChildren<ParticleSystem>(true), ParticleSnapshot.Capture);
+        }
+        transform.SetPositionAndRotation(position, rotation);
+        body = GetComponent<Rigidbody>();
+        body.position = position;
+        body.rotation = rotation;
+        for (int i = 0; i < children.Length; i++) children[i].localScale = scales[i];
+        for (int i = 0; i < colliders.Length; i++) colliders[i].enabled = colliderStates[i];
+        foreach (var snapshot in particleDefaults)
+        {
+            snapshot.Particle.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+            snapshot.Restore(false);
+        }
+        gameObject.SetActive(true);
+        foreach (var snapshot in particleDefaults)
+            if (snapshot.PlayOnAwake) snapshot.Particle.Play(false);
+    }
+
+    internal void EndRental()
+    {
+        CancelInvoke();
+        if (skillOwner != null) skillOwner.ActiveSkillsCancelled -= CancelEndedSession;
+        initialized = false;
+        skillOwner = null;
+        damageDealer = null;
+        particles = null;
+        rentalVersion++;
+        bucket = null;
+        explosionQuery.ClearResults();
+        directHits.Clear();
+        wizardProjectileVisual?.ResetForPool();
+        gameObject.SetActive(false);
+    }
+
+    private void Release()
+    {
+        if (bucket != null) bucket.Return(this);
+        else Destroy(gameObject);
+    }
+
+    private void ConfigureWizard(bool enabledVisual, bool empowered)
+    {
+        wizardProjectileVisual = GetComponent<WizardProjectileVisual>();
+        if (!enabledVisual && wizardProjectileVisual == null) return;
+        if (wizardProjectileVisual == null) wizardProjectileVisual = gameObject.AddComponent<WizardProjectileVisual>();
+        wizardProjectileVisual.CacheSourceParticles(GetComponentsInChildren<ParticleSystem>(true));
+        var mode = !enabledVisual ? ProjectileVisualMode.None :
+            empowered ? ProjectileVisualMode.Empowered : ProjectileVisualMode.Basic;
+        wizardProjectileVisual.PrepareLease(mode);
+        wizardProjectileVisual.PlayForLaunch(mode);
+    }
+
+    internal Vector3 ResolveAim(Vector3 origin, Vector3 direction, float range, Transform owner) =>
+        HeightAim.Resolve(origin, direction, range, owner, horizontalAimAngle, verticalAimAngle);
+
     // 발사 설정
     public void Initialize(PlayerDamageDealer dealer, PlayerDamageType type, int value,
         float speed, float distance, Vector3 direction, float blastRadius = 0f, float visualScale = 1f,
-        int additionalPierces = 0, bool empoweredWizardAttack = false)
+        int additionalPierces = 0, bool empoweredWizardAttack = false, bool hasWizardVisual = false, Vector3? resolvedDirection = null)
     {
         NetworkObject dealerNetworkObject = dealer != null ? dealer.GetComponentInParent<NetworkObject>() : null;
         bool dealerIsNetworkSpawned = dealerNetworkObject != null && dealerNetworkObject.IsSpawned;
@@ -78,17 +261,15 @@ public sealed class DamageProjectile : MonoBehaviour
         damage = Mathf.Max(1, value);
         maxDistance = Mathf.Max(0.1f, distance);
         moveSpeed = Mathf.Max(0f, speed);
-        moveDirection = HeightAim.Resolve(transform.position, direction, maxDistance,
-            dealer != null ? dealer.transform : null, horizontalAimAngle, verticalAimAngle);
+        moveDirection = resolvedDirection ?? ResolveAim(transform.position, direction, maxDistance,
+            dealer != null ? dealer.transform : null);
         if (direction.sqrMagnitude > 0.001f)
             transform.rotation = Quaternion.FromToRotation(direction.normalized, moveDirection) * transform.rotation;
         spawnPosition = transform.position;
         explosionRadius = Mathf.Max(0f, blastRadius);
         remainingPierces = Mathf.Max(0, additionalPierces);
         directHits.Clear();
-        wizardProjectileVisual = GetComponent<WizardProjectileVisual>();
-        if (networkedShot)
-            wizardProjectileVisual?.Configure(empoweredWizardAttack);
+        ConfigureWizard(hasWizardVisual, empoweredWizardAttack);
         // 대형 궁극기 조기 적중 방지용 시각 요소 전용 크기 조정
         ApplyVisualScale(visualScale);
         if (explosionRadius > 0f || !Mathf.Approximately(visualScale, 1f))
@@ -99,6 +280,7 @@ public sealed class DamageProjectile : MonoBehaviour
         initialized = true;
 
         body = GetComponent<Rigidbody>();
+        body.detectCollisions = true;
         body.useGravity = false;
         body.isKinematic = true;
         body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
@@ -109,7 +291,7 @@ public sealed class DamageProjectile : MonoBehaviour
             try
             {
                 networkProjectile.PrepareForSpawn(networkManager, visualScale,
-                    wizardProjectileVisual != null, empoweredWizardAttack, explosionRadius > 0f);
+                    hasWizardVisual, empoweredWizardAttack, explosionRadius > 0f);
                 projectileNetworkObject.Spawn(true);
             }
             catch (Exception exception)
@@ -142,7 +324,7 @@ public sealed class DamageProjectile : MonoBehaviour
         if (networkObject != null && networkObject.IsSpawned)
             networkProjectile.Despawn();
         else
-            Destroy(gameObject);
+            Release();
     }
 
     private void OnDestroy()
@@ -183,8 +365,10 @@ public sealed class DamageProjectile : MonoBehaviour
 
         if (explosionRadius <= 0f && remainingPierces > 0)
         {
+            uint version = rentalVersion;
             remainingPierces--;
             damageDealer.DealDamage(enemy, damage, damageType, spawnPosition);
+            if (version != rentalVersion || !initialized) return;
             Vector3 hitPosition = other.ClosestPoint(transform.position);
             wizardProjectileVisual?.OnSuccessfulHit(hitPosition);
             if (networkObject != null && networkObject.IsSpawned)
@@ -205,26 +389,36 @@ public sealed class DamageProjectile : MonoBehaviour
             return;
 
         initialized = false;
+        uint version = rentalVersion;
         bool networkedProjectile = networkObject != null && networkObject.IsSpawned;
         if (explosionRadius <= 0f)
         {
             if (directTarget != null && damageDealer != null)
             {
                 damageDealer.DealDamage(directTarget, damage, damageType, spawnPosition);
+                if (version != rentalVersion) return;
                 wizardProjectileVisual?.OnSuccessfulHit(hitPosition, true);
                 if (networkedProjectile)
                     networkProjectile.SendFinishVisual(hitPosition, true, false);
             }
 
+            if (directTarget != null && wizardProjectileVisual != null)
+            {
+                StopWizardFlight();
+                if (networkedProjectile) networkProjectile.DespawnAfter(0.2f);
+                else Invoke(nameof(Release), 0.2f);
+                return;
+            }
             if (networkedProjectile)
                 networkProjectile.Despawn();
             else
-                Destroy(gameObject);
+                Release();
             return;
         }
 
         explosionQuery.DealDamage(damageDealer, body.position, explosionRadius, damage,
             damageType, spawnPosition, directTarget);
+        if (version != rentalVersion) return;
         if (directTarget != null)
             wizardProjectileVisual?.OnSuccessfulHit(hitPosition, true);
 
@@ -236,7 +430,7 @@ public sealed class DamageProjectile : MonoBehaviour
         }
         else
         {
-            Destroy(gameObject, 0.6f);
+            Invoke(nameof(Release), 0.6f);
         }
     }
 
@@ -247,13 +441,7 @@ public sealed class DamageProjectile : MonoBehaviour
         networkObject = GetComponent<NetworkObject>();
         networkProjectile = GetComponent<NetworkProjectile>();
 
-        if (hasWizardVisual)
-        {
-            wizardProjectileVisual = GetComponent<WizardProjectileVisual>();
-            if (wizardProjectileVisual == null)
-                wizardProjectileVisual = gameObject.AddComponent<WizardProjectileVisual>();
-            wizardProjectileVisual.Configure(empoweredWizardAttack);
-        }
+        ConfigureWizard(hasWizardVisual, empoweredWizardAttack);
 
         ApplyVisualScale(replicatedVisualScale);
         if (hasExplosion || !Mathf.Approximately(replicatedVisualScale, 1f))
@@ -278,6 +466,16 @@ public sealed class DamageProjectile : MonoBehaviour
 
         if (explodes)
             PlayExplosionBurst();
+        else if (projectileFinishes && wizardProjectileVisual != null)
+            StopWizardFlight();
+    }
+
+    private void StopWizardFlight()
+    {
+        if (particleDefaults != null)
+            foreach (var snapshot in particleDefaults)
+                snapshot.Particle.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+        wizardProjectileVisual.StopFlightKeepingHitSpark();
     }
 
     private void PlayExplosionBurst()

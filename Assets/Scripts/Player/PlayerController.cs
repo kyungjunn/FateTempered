@@ -11,7 +11,7 @@ public class PlayerController : MonoBehaviour
     private Animator anim;
     private PlayerStateManager stateManager;
     private PlayerSkillController skillController;
-    private WizardSkillTargeting skillTargeting;
+    private PlayerSkillInput skillInput;
     private PlayerStats playerStats;
     private bool basicAttackActive;
     private bool attackSpeedSubscribed;
@@ -88,7 +88,7 @@ public class PlayerController : MonoBehaviour
             anim.SetFloat("LegSpeed", isGrounded ? 1f : 0f);
         }
 
-        if (skillTargeting != null && skillTargeting.ShouldSuppressBasicAttack)
+        if (skillInput != null && skillInput.ShouldSuppressBasicAttack)
             input.AttackTriggered = false;
 
         if (input.AttackTriggered)
@@ -126,7 +126,7 @@ public class PlayerController : MonoBehaviour
         motor.SubmitInput(blocked ? Vector2.zero : input.MoveInput,
             look != null ? look.InputYaw : transform.eulerAngles.y, !blocked && input.JumpTriggered);
         if (!blocked && input.AttackTriggered &&
-            (skillTargeting == null || !skillTargeting.ShouldSuppressBasicAttack))
+            (skillInput == null || !skillInput.ShouldSuppressBasicAttack))
         {
             // 호스트 포함 공격 승인·연출 담당: NetworkPlayerCombat
             playerAttack?.TryAttack();
@@ -157,7 +157,7 @@ public class PlayerController : MonoBehaviour
         if (anim == null) anim = GetComponentInChildren<Animator>();
         if (stateManager == null) stateManager = GetComponent<PlayerStateManager>();
         if (skillController == null) skillController = GetComponent<PlayerSkillController>();
-        if (skillTargeting == null) skillTargeting = GetComponent<WizardSkillTargeting>();
+        if (skillInput == null) skillInput = GetComponent<PlayerSkillInput>();
         if (playerStats == null) playerStats = GetComponent<PlayerStats>();
         if (motor == null) motor = GetComponent<NetworkPlayerMotor>();
         if (look == null) look = GetComponent<PlayerLook>();

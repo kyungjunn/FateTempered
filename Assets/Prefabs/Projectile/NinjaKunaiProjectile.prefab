@@ -155,7 +155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageProjectile
   horizontalAimAngle: 8
-  verticalAimAngle: 35
+  verticalAimAngle: 60
 --- !u!114 &5597255519433421226
 MonoBehaviour:
   m_ObjectHideFlags: 0

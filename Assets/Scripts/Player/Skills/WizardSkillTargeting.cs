@@ -233,7 +233,7 @@ public sealed class WizardSkillTargeting : MonoBehaviour
             return;
         }
 
-        preview.HasGroundTarget = combat.TryFindGroundCandidate(preview.Skill.ResonanceFieldRange,
+        preview.HasGroundTarget = combat.TryFindGroundCandidate(preview.Skill,
             out Vector3 position, out Vector3 normal, out bool withinRange);
         if (preview.HasGroundTarget)
         {
@@ -287,7 +287,7 @@ public sealed class WizardSkillTargeting : MonoBehaviour
         if (preview.LineMaterial == null)
             return false;
 
-        preview.VisualRoot = new GameObject("WizardResonancePreview");
+        preview.VisualRoot = new GameObject("WizardResonancePreview") { layer = LayerMask.NameToLayer("SkillVFX") };
         preview.VisualRoot.transform.SetParent(transform, false);
         preview.RangeRenderer = CreatePreviewLine(preview.VisualRoot.transform,
             "WizardResonancePreviewRange", preview.LineMaterial, 0.05f);
@@ -326,10 +326,11 @@ public sealed class WizardSkillTargeting : MonoBehaviour
         preview.FillMesh.triangles = triangles;
         preview.FillMesh.RecalculateNormals();
         preview.FillMesh.RecalculateBounds();
-        GameObject fill = new GameObject("WizardResonancePreviewFill");
+        GameObject fill = new GameObject("WizardResonancePreviewFill") { layer = preview.VisualRoot.layer };
         fill.transform.SetParent(preview.VisualRoot.transform, false);
         fill.AddComponent<MeshFilter>().sharedMesh = preview.FillMesh;
         preview.FillRenderer = fill.AddComponent<MeshRenderer>();
+        preview.FillRenderer.allowOcclusionWhenDynamic = false;
         preview.FillRenderer.sharedMaterial = preview.LineMaterial;
         preview.FillRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         preview.FillRenderer.receiveShadows = false;
@@ -340,9 +341,10 @@ public sealed class WizardSkillTargeting : MonoBehaviour
     private static LineRenderer CreatePreviewLine(Transform parent, string objectName, Material material,
         float width)
     {
-        GameObject lineObject = new GameObject(objectName);
+        GameObject lineObject = new GameObject(objectName) { layer = parent.gameObject.layer };
         lineObject.transform.SetParent(parent, false);
         LineRenderer line = lineObject.AddComponent<LineRenderer>();
+        line.allowOcclusionWhenDynamic = false;
         line.useWorldSpace = true;
         line.loop = true;
         line.positionCount = 64;

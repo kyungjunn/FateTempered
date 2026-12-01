@@ -23,7 +23,7 @@ public sealed class ProjectileSkillSO : PlayerSkillSO
             !NetworkAuthority.CanSimulate(owner.gameObject))
             return false;
 
-        DamageProjectile projectile = Instantiate(
+        DamageProjectile projectile = PlayerProjectilePool.GetOrCreate(owner.DamageDealer).Rent(
             projectilePrefab,
             owner.SkillOrigin.position,
             owner.SkillOrigin.rotation);

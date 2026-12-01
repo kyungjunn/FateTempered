@@ -7,6 +7,8 @@ public sealed class PlayerSkillInput : MonoBehaviour
     private WizardSkillTargeting targeting;
     private NetworkPlayerSkills networkSkills;
 
+    internal bool ShouldSuppressBasicAttack => targeting != null && targeting.ShouldSuppressBasicAttack;
+
     internal bool CanReadInput
     {
         get

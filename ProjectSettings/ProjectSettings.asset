@@ -13,7 +13,7 @@ PlayerSettings:
   useOnDemandResources: 0
   accelerometerFrequency: 60
   companyName: DefaultCompany
-  productName: SurvivalinDY
+  productName: FateTempered
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
@@ -846,14 +846,14 @@ PlayerSettings:
   editorAssembliesCompatibilityLevel: 1
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: SurvivalinDY
+  metroPackageName: FateTempered
   metroPackageVersion: 
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
   metroCertificateIssuer: 
   metroCertificateNotAfter: 0000000000000000
-  metroApplicationDescription: SurvivalinDY
+  metroApplicationDescription: FateTempered
   wsaImages: {}
   metroTileShortName: 
   metroTileShowName: 0
@@ -927,7 +927,7 @@ PlayerSettings:
   cloudProjectId: 0eb8847f-b2c8-44a9-9a80-81455a4b195e
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: SurvivalinDY
+  projectName: FateTempered
   organizationId: unity_1124kyungjun
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0

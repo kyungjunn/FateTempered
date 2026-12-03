@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine.InputSystem;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -43,21 +42,20 @@ public sealed class NetworkPlayerProgress : NetworkBehaviour
     // 로컬 성장 시스템 연결
     private PlayerLevelSystem levelSystem;
 
-    // Each PlayerObject owns its pending levels. Only its owner receives the offer.
-    // Ticket and all three slots travel in one owner-only state update.
+    // 팀에 현재 카드를 복제한다. 선택권 소비는 소유자 요청으로만 처리한다.
     private struct Offer : INetworkSerializeByMemcpy, IEquatable<Offer>
     {
         public Vector3Int Slots;
         public int Ticket;
-        public bool Equals(Offer other) => Slots == other.Slots && Ticket == other.Ticket;
+        public int Revision;
+        public bool Equals(Offer other) => Slots == other.Slots && Ticket == other.Ticket && Revision == other.Revision;
     }
 
-    private readonly NetworkVariable<Offer> offer = new(default, NetworkVariableReadPermission.Owner);
+    private readonly NetworkVariable<Offer> offer = new();
     private PlayerAugments augments;
     private AugmentSO[] catalog;
     private PlayerStats stats;
     private PlayerHealth health;
-    private PlayerInput input;
     private NetworkGrowthHUD hud;
 
     private void PublishOffer()
@@ -66,7 +64,8 @@ public sealed class NetworkPlayerProgress : NetworkBehaviour
         Vector3Int slots = new(-1, -1, -1);
         for (int i = 0; i < state.Options.Count; i++)
             slots[i] = Array.IndexOf(catalog, state.Options[i]);
-        offer.Value = new Offer { Slots = slots, Ticket = state.Ticket };
+        offer.Value = new Offer { Slots = slots, Ticket = state.Ticket, Revision = offer.Value.Revision + 1 };
+        NetworkGameSession.Instance?.RefreshAugmentPause();
     }
 
     internal List<AugmentSO> DrawChoicesForOwner()
@@ -79,25 +78,37 @@ public sealed class NetworkPlayerProgress : NetworkBehaviour
 
     public AugmentSO GetChoice(int slot)
     {
-        if (!IsSpawned || !IsOwner || offer.Value.Ticket == 0 || slot < 0 || slot >= 3) return null;
+        if (!IsSpawned || offer.Value.Ticket == 0 || slot < 0 || slot >= 3) return null;
         int id = offer.Value.Slots[slot];
         return id >= 0 && id < catalog.Length ? catalog[id] : null;
     }
 
-    internal bool CanChoose => IsSpawned && IsOwner && offer.Value.Ticket != 0 &&
-        NetworkGameSession.IsCombatRunning && health != null && !health.IsDead && input != null && input.enabled;
+    private bool HasLivingOffer => IsSpawned && offer.Value.Ticket != 0 &&
+        health != null && !health.IsDead;
 
-    public void SelectChoice(int slot)
+    internal bool HasLivingServerOffer => IsServer && HasLivingOffer;
+
+    internal bool CanChoose => IsOwner && NetworkGameSession.IsCombatRunning && HasLivingOffer;
+
+    internal int AvailableOfferRevision => HasLivingOffer ? offer.Value.Revision : 0;
+
+    public void SelectChoice(int slot) => TrySelectChoice(offer.Value.Revision, slot);
+
+    internal bool TrySelectChoice(int revision, int slot)
     {
-        if (CanChoose && (GetChoice(slot) != null || (slot == 0 && offer.Value.Slots.x < 0))) SelectChoiceRpc(offer.Value.Ticket, slot);
+        var current = offer.Value;
+        if (!CanChoose || revision != current.Revision ||
+            (GetChoice(slot) == null && (slot != 0 || current.Slots.x >= 0))) return false;
+        SelectChoiceRpc(current.Ticket, revision, slot);
+        return true;
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
-    private void SelectChoiceRpc(int expectedTicket, int slot, RpcParams rpc = default)
+    private void SelectChoiceRpc(int expectedTicket, int revision, int slot, RpcParams rpc = default)
     {
         if (rpc.Receive.SenderClientId != OwnerClientId || !NetworkGameSession.IsCombatRunning ||
             health.IsDead || expectedTicket == 0 || expectedTicket != offer.Value.Ticket ||
-            slot < 0 || slot >= 3) return;
+            revision != offer.Value.Revision || slot < 0 || slot >= 3) return;
         int id = offer.Value.Slots[slot];
         if (slot == 0 && id < 0 && levelSystem.Choices.Options.Count == 0)
         {
@@ -106,7 +117,8 @@ public sealed class NetworkPlayerProgress : NetworkBehaviour
         }
         if (id < 0 || id >= catalog.Length) return;
         AugmentSO selected = catalog[id];
-        levelSystem.Choices.TryApply(expectedTicket, selected, () =>
+        var choices = levelSystem.Choices;
+        bool applied = choices.TryApply(expectedTicket, selected, () =>
         {
             if (selected is SkillAugmentSO skill)
             {
@@ -120,6 +132,13 @@ public sealed class NetworkPlayerProgress : NetworkBehaviour
             SyncBonusRpc(card.type, total);
             return true;
         });
+        if (!applied && choices.Ticket == expectedTicket && choices.Options.Contains(selected))
+        {
+            var remaining = new List<AugmentSO>(choices.Options);
+            remaining.Remove(selected);
+            choices.Refresh(expectedTicket, remaining);
+            PublishOffer();
+        }
     }
 
     [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
@@ -143,7 +162,6 @@ public sealed class NetworkPlayerProgress : NetworkBehaviour
         Array.Sort(catalog, (a, b) => string.CompareOrdinal(a.name, b.name));
         stats = GetComponent<PlayerStats>();
         health = GetComponent<PlayerHealth>();
-        input = GetComponent<PlayerInput>();
         levelSystem = GetComponent<PlayerLevelSystem>();
         if (levelSystem == null)
         {

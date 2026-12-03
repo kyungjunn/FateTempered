@@ -118,7 +118,7 @@ public sealed class RevivalCountdownUI : MonoBehaviour
             return;
         }
 
-        double serverNow = manager.ServerTime.Time;
+        double serverNow = lobby.CombatTime;
         displayBuilder.Clear();
         bool hasLine = false;
         AppendCountdown(ref hasLine, revives.Member0.ClientId, revives.Member0.Pending,

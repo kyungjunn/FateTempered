@@ -61,6 +61,7 @@ public sealed class NetworkPlayerSkills : NetworkBehaviour
     private int acceptedFrame = -1;
     private bool executing;
     private double clockOffset;
+    private double CombatTime => NetworkGameSession.Instance?.Lobby?.CombatTime ?? NetworkManager.ServerTime.Time;
 
     // 복제 상태 기반 쿨다운·충전·행동 제한 조회
     public float QRemaining => Remaining(snapshot.Value.QReady);
@@ -82,7 +83,7 @@ public sealed class NetworkPlayerSkills : NetworkBehaviour
     private float Remaining(double deadline)
     {
         return !IsSpawned || deadline <= 0d ? 0f :
-            Mathf.Max(0f, (float)(deadline - NetworkManager.ServerTime.Time));
+            Mathf.Max(0f, (float)(deadline - CombatTime));
     }
 
     // 구성 연결·복제 구독·권한별 컨트롤러 활성화
@@ -98,7 +99,7 @@ public sealed class NetworkPlayerSkills : NetworkBehaviour
         controller.enabled = IsServer || IsOwner;
         if (IsServer)
         {
-            clockOffset = NetworkManager.ServerTime.Time - Time.time;
+            clockOffset = CombatTime - Time.timeAsDouble;
             Publish();
         }
         else ApplyReplica(snapshot.Value);
@@ -119,7 +120,7 @@ public sealed class NetworkPlayerSkills : NetworkBehaviour
     // 소유자 입력 검증·요청 제출 여부 반환, 시전 승인과 별개
     public bool RequestSkill(NetworkSkillSlot slot, Vector3 groundTarget = default, bool hasGroundTarget = false)
     {
-        if (NetworkGameSession.IsNetworkSessionActive && !NetworkGameSession.IsCombatRunning) return false;
+        if (!NetworkAuthority.CanProcessCombatInput) return false;
         if (!IsSpawned || !IsOwner || !ValidSlot(slot) || !Finite(groundTarget)) return false;
         var look = GetComponent<PlayerLook>();
         float pitch = look != null && look.cameraPivot != null
@@ -140,7 +141,7 @@ public sealed class NetworkPlayerSkills : NetworkBehaviour
     // 서버 생존·전투·입력·중복 검증 후 시전 판정
     private void Execute(NetworkSkillSlot slot, float pitch, Vector3 groundTarget, bool hasGroundTarget)
     {
-        if (NetworkGameSession.IsNetworkSessionActive && !NetworkGameSession.IsCombatRunning) return;
+        if (!NetworkAuthority.CanProcessCombatInput) return;
         if (health == null) health = GetComponent<PlayerHealth>();
         if (!IsSpawned || !IsServer || executing || acceptedFrame == Time.frameCount ||
             !ValidSlot(slot) || !Finite(pitch) || !Finite(groundTarget) || controller == null ||
@@ -171,7 +172,7 @@ public sealed class NetworkPlayerSkills : NetworkBehaviour
     private void Publish()
     {
         // 게임 시각 → 서버 시각 변환·완료 시각 미세 변동 억제
-        double offset = NetworkManager.ServerTime.Time - Time.time;
+        double offset = CombatTime - Time.timeAsDouble;
         if (Math.Abs(offset - clockOffset) > 0.05d) clockOffset = offset;
         snapshot.Value = new SkillSnapshot
         {

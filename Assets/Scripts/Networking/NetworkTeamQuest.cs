@@ -20,7 +20,7 @@ internal sealed class NetworkTeamQuest : IDisposable
         this.players = players;
         this.map = map;
         this.experience = Mathf.Max(1, experience);
-        run = new TeamQuestRun(goal, lobby.NetworkManager.ServerTime.Time + Mathf.Max(1f, duration));
+        run = new TeamQuestRun(goal, lobby.CombatTime + Mathf.Max(1f, duration));
         lobby.PublishTeamQuest(run, this.experience);
         EnemyHealth.OnEnemyKilled += RecordKill;
     }
@@ -32,7 +32,7 @@ internal sealed class NetworkTeamQuest : IDisposable
         if (run.Completed || !NetworkGameSession.IsCombatRunning || enemy == null || enemy.gameObject.scene != map ||
             !enemy.TryGetComponent(out NetworkObject obj) || !obj.IsSpawned || obj.NetworkManager != lobby.NetworkManager)
             return;
-        bool completed = run.RecordKill(lobby.NetworkManager.ServerTime.Time);
+        bool completed = run.RecordKill(lobby.CombatTime);
         lobby.PublishTeamQuest(run, experience);
         if (!completed) return;
         foreach (var player in players.Values)

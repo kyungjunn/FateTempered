@@ -454,8 +454,9 @@ public sealed class NetworkEntryUI : MonoBehaviour
         if (leavePanelOpen || session == null || session.State != NetworkGameSessionState.Running)
             return;
 
-        previousCursorLockState = Cursor.lockState;
-        previousCursorVisible = Cursor.visible;
+        bool augmentPaused = NetworkGameSession.IsAugmentSelectionPaused;
+        previousCursorLockState = augmentPaused ? CursorLockMode.Locked : Cursor.lockState;
+        previousCursorVisible = !augmentPaused && Cursor.visible;
         leavePanelOpen = true;
         menuPlayer = GameManager.Instance != null ? GameManager.Instance.CurrentPlayer : null;
         if (menuPlayer != null)
@@ -496,8 +497,9 @@ public sealed class NetworkEntryUI : MonoBehaviour
         suspendedInputs = null;
         suspendedInputStates = null;
         menuPlayer = null;
-        Cursor.lockState = restore ? previousCursorLockState : CursorLockMode.None;
-        Cursor.visible = !restore || previousCursorVisible;
+        bool restoreCursor = restore && !NetworkGameSession.IsAugmentSelectionPaused;
+        Cursor.lockState = restoreCursor ? previousCursorLockState : CursorLockMode.None;
+        Cursor.visible = !restoreCursor || previousCursorVisible;
     }
 
     // 세션·로컬 대화상자 상태별 패널·버튼·문구 표시
@@ -527,8 +529,9 @@ public sealed class NetworkEntryUI : MonoBehaviour
         SetInteractable(createRoomCancelButton, isBrowsing && createDialogOpen);
         SetInteractable(browserBackButton, isBrowsing);
         SetInteractable(pendingCancelButton, isPending);
-        SetInteractable(leaveButton, isRunning);
-        SetActiveIfChanged(leaveButton != null ? leaveButton.gameObject : null, isRunning);
+        bool showLeaveButton = isRunning && !NetworkGameSession.IsAugmentSelectionPaused;
+        SetInteractable(leaveButton, showLeaveButton);
+        SetActiveIfChanged(leaveButton != null ? leaveButton.gameObject : null, showLeaveButton);
         SetInteractable(leaveConfirmButton, isRunning && leavePanelOpen);
         SetInteractable(leaveCancelButton, isRunning);
 

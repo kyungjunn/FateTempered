@@ -6,6 +6,7 @@ using System.Net.Sockets;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 // 로컬 세션·UI 단계; 서버 복제 NetworkLobbyPhase와 구분.
@@ -51,6 +52,8 @@ public sealed class NetworkGameSession : MonoBehaviour
     // 서버 판 규칙·서버 시각 및 공유 복귀 언로드 결과.
     private MatchFlow matchFlow;
     private double matchStartedAt;
+    private bool localAugmentPaused;
+    private float timeScaleBeforeAugment;
     private NetworkSceneManager.OnEventCompletedDelegateHandler unloadCompletedCallback;
     private string expectedUnloadSceneName;
     private bool pendingUnloadComplete;
@@ -161,6 +164,8 @@ public sealed class NetworkGameSession : MonoBehaviour
     public static bool IsNetworkSessionActive => networkSessionActive;
     public static bool IsCombatRunning => instance != null && instance.localCombatReady &&
         instance.lobby != null && instance.lobby.Snapshot.Phase == NetworkLobbyPhase.Running;
+    public static bool IsAugmentSelectionPaused => IsCombatRunning &&
+        (instance.localAugmentPaused || instance.lobby.IsAugmentPaused);
 
     public event Action<NetworkGameSession> Changed;
 
@@ -253,6 +258,8 @@ public sealed class NetworkGameSession : MonoBehaviour
         ProcessQueuedNetworkSceneLoad();
         TryPrepareLocalCombat();
         TickMatchFlow();
+        RefreshAugmentPause();
+        ApplyLocalAugmentPause(IsCombatRunning && lobby.IsAugmentPaused);
         ProcessCompletedReturnUnload();
 
         if (state == NetworkGameSessionState.Stopping)
@@ -274,6 +281,7 @@ public sealed class NetworkGameSession : MonoBehaviour
     {
         if (instance != this) return;
 
+        ApplyLocalAugmentPause(false);
         StopTeamQuest();
         SceneManager.sceneLoaded -= HandleLocalSceneLoaded;
         SceneManager.sceneUnloaded -= HandleLocalSceneUnloaded;
@@ -1232,7 +1240,7 @@ public sealed class NetworkGameSession : MonoBehaviour
                     Destroy(spawned.gameObject);
             }
             spawnedPlayers.Remove(clientId);
-            matchFlow?.Remove(clientId, manager.ServerTime.Time);
+            matchFlow?.Remove(clientId, lobby?.CombatTime ?? manager.ServerTime.Time);
             if (lobby != null) lobby.RemoveMember(clientId);
             if (state == NetworkGameSessionState.Running && matchFlow != null && !matchFlow.Ended)
                 PublishReviveSnapshot();
@@ -1406,8 +1414,9 @@ public sealed class NetworkGameSession : MonoBehaviour
 
     private void StartMatchFlow()
     {
+        lobby.ResetAugmentPause();
         matchFlow = new MatchFlow(reviveDelay, reviveHealthRatio, reviveInvulnerableSeconds);
-        matchStartedAt = manager.ServerTime.Time;
+        matchStartedAt = lobby.CombatTime;
         foreach (KeyValuePair<ulong, NetworkObject> pair in spawnedPlayers)
             if (pair.Value != null && pair.Value.TryGetComponent(out PlayerHealth health))
                 matchFlow.Add(pair.Key, health);
@@ -1422,9 +1431,39 @@ public sealed class NetworkGameSession : MonoBehaviour
         if (matchFlow == null || matchFlow.Ended || manager == null || !manager.IsServer ||
             state != NetworkGameSessionState.Running)
             return;
-        matchFlow.Tick(manager.ServerTime.Time);
+        matchFlow.Tick(lobby.CombatTime);
         if (!matchFlow.Ended)
             PublishReviveSnapshot();
+    }
+
+    internal void RefreshAugmentPause()
+    {
+        if (!IsCombatRunning || !manager.IsServer) return;
+        foreach (NetworkObject player in spawnedPlayers.Values)
+        {
+            if (player != null && player.IsSpawned &&
+                player.TryGetComponent(out NetworkPlayerProgress progress) && progress.HasLivingServerOffer)
+            {
+                lobby.SetAugmentPaused(true);
+                ApplyLocalAugmentPause(true);
+                return;
+            }
+        }
+        lobby.SetAugmentPaused(false);
+    }
+
+    private void ApplyLocalAugmentPause(bool paused)
+    {
+        if (localAugmentPaused == paused) return;
+        localAugmentPaused = paused;
+        if (paused) timeScaleBeforeAugment = Time.timeScale;
+        Time.timeScale = paused ? 0f : timeScaleBeforeAugment;
+        GameManager game = GameManager.Instance;
+        if (game != null)
+        {
+            PlayerInput input = game.CurrentPlayer != null ? game.CurrentPlayer.GetComponent<PlayerInput>() : null;
+            game.SetCursor(paused || !IsCombatRunning || input == null || !input.enabled);
+        }
     }
 
     // 현재 판 시작 세대와 일치하는 부활 예약만 서버 게시.
@@ -1467,6 +1506,7 @@ public sealed class NetworkGameSession : MonoBehaviour
     private void HandleMatchEnded()
     {
         float seconds = (float)(matchFlow.EndedAt - matchStartedAt);
+        lobby?.SetAugmentPaused(false);
         Debug.Log($"[Match] All players are down after {seconds:F1}s. Match ended.");
         try
         {
@@ -1511,6 +1551,7 @@ public sealed class NetworkGameSession : MonoBehaviour
              (authoritativeResultReceived || (lobby != null && lobby.Snapshot.Phase == NetworkLobbyPhase.Ended)));
         if (!activeMatch) return;
         localCombatReady = false;
+        ApplyLocalAugmentPause(false);
         GameManager gameManager = GameManager.Instance;
         if (gameManager != null)
         {
@@ -2154,6 +2195,7 @@ public sealed class NetworkGameSession : MonoBehaviour
         admissionLocked = true;
         localSynchronizationPending = false;
         localCombatReady = false;
+        ApplyLocalAugmentPause(false);
         queuedSceneName = null;
         expectedScenePurpose = SceneLoadPurpose.None;
         teardownDeadline = Time.unscaledTimeAsDouble + CleanupTimeout;

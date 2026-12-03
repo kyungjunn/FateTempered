@@ -193,7 +193,7 @@ public struct ReviveSnapshotSlot : INetworkSerializable, IEquatable<ReviveSnapsh
 {
     public ulong ClientId;
     public bool Pending;
-    public double ReviveAtServerTime; // Pending일 때만 유효한 서버 절대 시각.
+    public double ReviveAtServerTime; // Pending일 때만 유효한 서버 전투 시각.
 
     public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
     {
@@ -343,6 +343,43 @@ public sealed class NetworkLobbyState : NetworkBehaviour
     private const double RequestWindowSeconds = 2.0;
     private const int MaxRequestsPerWindow = 6;
 
+    // 서버 전투 시계는 증강 선택을 기다리는 동안 정지한다.
+    private struct AugmentPauseSnapshot : INetworkSerializeByMemcpy, IEquatable<AugmentPauseSnapshot>
+    {
+        public bool IsPaused;
+        public double PausedAt;
+        public double TotalPausedSeconds;
+
+        public bool Equals(AugmentPauseSnapshot other) => IsPaused == other.IsPaused &&
+            PausedAt == other.PausedAt && TotalPausedSeconds == other.TotalPausedSeconds;
+    }
+
+    private readonly NetworkVariable<AugmentPauseSnapshot> augmentPause = new();
+    internal bool IsAugmentPaused => augmentPause.Value.IsPaused;
+    internal double CombatTime
+    {
+        get
+        {
+            var pause = augmentPause.Value;
+            return (pause.IsPaused ? pause.PausedAt : NetworkManager.ServerTime.Time) - pause.TotalPausedSeconds;
+        }
+    }
+
+    internal void ResetAugmentPause() => augmentPause.Value = default;
+
+    internal void SetAugmentPaused(bool paused)
+    {
+        var previous = augmentPause.Value;
+        if (previous.IsPaused == paused) return;
+        double now = NetworkManager.ServerTime.Time;
+        augmentPause.Value = new AugmentPauseSnapshot
+        {
+            IsPaused = paused,
+            PausedAt = paused ? now : 0d,
+            TotalPausedSeconds = previous.TotalPausedSeconds + (paused ? 0d : now - previous.PausedAt)
+        };
+    }
+
     // 서버 권위 상태·부활 예약·알림 목록; 모든 피어 읽기 허용.
     public struct TeamQuestSnapshot : INetworkSerializeByMemcpy, IEquatable<TeamQuestSnapshot>
     {
@@ -392,6 +429,8 @@ public sealed class NetworkLobbyState : NetworkBehaviour
     public ReviveSnapshot Revives => reviveSnapshot.Value;
     public NetworkList<NetworkLobbyNotice> Notices => notices;
     public bool CanStart => CanStartFromSnapshot(snapshot.Value);
+    internal bool TryGetMember(ulong clientId, out NetworkLobbyMemberSnapshot member) =>
+        FindMember(snapshot.Value, clientId, out member);
 
     public override void OnNetworkSpawn()
     {

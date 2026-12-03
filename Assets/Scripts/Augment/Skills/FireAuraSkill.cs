@@ -66,8 +66,9 @@ public class FireAuraSkill : AugmentSkill
             return;
         }
 
-        orbitAngle = NetworkGameSession.IsNetworkSessionActive
-            ? (float)((Unity.Netcode.NetworkManager.Singleton.ServerTime.Time * orbitSpeed) % 360d)
+        NetworkLobbyState lobby = NetworkGameSession.Instance?.Lobby;
+        orbitAngle = lobby != null
+            ? (float)((lobby.CombatTime * orbitSpeed) % 360d)
             : Mathf.Repeat(orbitAngle + orbitSpeed * Time.deltaTime, 360f);
         UpdateEffectPositions();
 

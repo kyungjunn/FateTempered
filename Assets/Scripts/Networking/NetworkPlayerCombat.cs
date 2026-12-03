@@ -59,7 +59,7 @@ public sealed class NetworkPlayerCombat : NetworkBehaviour
         }
 
         // 전투 준비 전 입력 소비: 기존 로컬 공격 실행 방지
-        if (!NetworkAuthority.IsCombatReady)
+        if (!NetworkAuthority.CanProcessCombatInput)
             return true;
 
         // 호스트 소유자는 직접 실행, 원격 소유자는 서버 RPC 요청
@@ -92,7 +92,7 @@ public sealed class NetworkPlayerCombat : NetworkBehaviour
         if (playerHealth == null) playerHealth = GetComponent<PlayerHealth>();
         var skills = GetComponent<NetworkPlayerSkills>();
         var skillController = GetComponent<PlayerSkillController>();
-        if (!NetworkAuthority.IsCombatReady || (skills != null && skills.BlocksBasicAttack) ||
+        if (!NetworkAuthority.CanProcessCombatInput || (skills != null && skills.BlocksBasicAttack) ||
             (skillController != null && skillController.IsSessionEnded)) return;
         if (float.IsNaN(aimPitch) || float.IsInfinity(aimPitch) ||
             !IsSpawned || !IsServer || !NetworkAuthority.CanSimulate(gameObject) ||

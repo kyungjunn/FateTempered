@@ -82,7 +82,7 @@ public sealed class NetworkPlayerMotor : NetworkBehaviour
     // 위치·속도·이동 속력·델타 시간·접지 판정의 클라이언트 주장 제외
     public void SubmitInput(Vector2 move, float yawDegrees, bool jump)
     {
-        if (networkDespawned || !IsSpawned || !IsOwner || !NetworkAuthority.IsCombatReady) return;
+        if (networkDespawned || !IsSpawned || !IsOwner || !NetworkAuthority.CanProcessCombatInput) return;
         if (IsServer) AcceptInput(move, yawDegrees, jump);
         else SubmitInputRpc(move, yawDegrees, jump);
     }
@@ -97,7 +97,7 @@ public sealed class NetworkPlayerMotor : NetworkBehaviour
     // 서버 입력 검증·방향 길이 제한·회전각 정규화·점프 누적
     private void AcceptInput(Vector2 move, float yawDegrees, bool jump)
     {
-        if (networkDespawned || !NetworkAuthority.IsCombatReady || (skills != null && skills.IsSessionEnded))
+        if (networkDespawned || !NetworkAuthority.CanProcessCombatInput || (skills != null && skills.IsSessionEnded))
         {
             ClearInput();
             return;

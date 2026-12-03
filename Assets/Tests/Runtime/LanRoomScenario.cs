@@ -40,6 +40,7 @@ public sealed class LanRoomScenario : MonoBehaviour
     private bool finished;
     private bool mapFaultInjected;
     private bool runProbes;
+    private bool augmentUiOnly;
     private string rejectionReason;
     private bool probeConnected;
     private NetworkGameSession Session => NetworkGameSession.Instance;
@@ -55,6 +56,7 @@ public sealed class LanRoomScenario : MonoBehaviour
         DontDestroyOnLoad(runner.gameObject);
         runner.host = role == "host";
         runner.runProbes = Array.IndexOf(args, "--lan-test-probes") >= 0;
+        runner.augmentUiOnly = Array.IndexOf(args, "--lan-test-augment-ui") >= 0;
         runner.nonLoopback = Array.IndexOf(args, "--lan-test-nonloopback") >= 0;
         runner.directory = Argument(args, "--lan-test-dir");
         runner.report = new Report { role = role, discoveryScope = runner.nonLoopback ? "non-loopback directed-interface experiment" : "loopback permitted; not two-device LAN proof" };
@@ -135,7 +137,9 @@ public sealed class LanRoomScenario : MonoBehaviour
         yield return Wait(() => Session != null, "NetworkEntry session startup");
         Click("GameStartButton");
         yield return Wait(() => Session.State == NetworkGameSessionState.Browsing, "browser");
-        for (int cycle = 1; cycle <= 6; cycle++)
+        int firstCycle = augmentUiOnly ? 3 : 1;
+        int lastCycle = augmentUiOnly ? 3 : 6;
+        for (int cycle = firstCycle; cycle <= lastCycle; cycle++)
         {
             string roomName = "LAN Test " + cycle;
             int chosen = host ? (cycle - 1) % 3 : cycle % 3;
@@ -306,7 +310,7 @@ public sealed class LanRoomScenario : MonoBehaviour
                 !SceneManager.GetSceneByName("TeamLobby").isLoaded, "All owned scenes unloaded.");
             Mark(host ? "host-stopped" : "guest-stopped", cycle, "stopped");
             yield return Wait(() => MarkExists(host ? "guest-stopped" : "host-stopped", cycle), "both peers ready for restart");
-            report.cycles = cycle;
+            report.cycles++;
             Record("cycle " + cycle + " complete");
         }
         yield return HostLossAndSolo();
@@ -551,7 +555,8 @@ public sealed class LanRoomScenario : MonoBehaviour
         }
     }
 
-    private IEnumerator GrantAndSelectSkillCard(bool host, PlayerCharacter player, SkillAugmentSO card, int expectedStacks)
+    private IEnumerator GrantAndSelectSkillCard(bool host, PlayerCharacter player, SkillAugmentSO card,
+        int expectedStacks, bool verifyTeammateObservation = false)
     {
         var progress = player.GetComponent<NetworkPlayerProgress>();
         var augments = player.GetComponent<PlayerAugments>();
@@ -564,6 +569,20 @@ public sealed class LanRoomScenario : MonoBehaviour
             Require(offer.Contains(card), card.name + " in eligible draw pool");
             choices.Grant(1, () => offer);
         }
+        string acknowledgement = $"choice-spent-{report.cycles}-{progress.OwnerClientId}-{card.name}";
+        if (verifyTeammateObservation)
+        {
+            string observed = acknowledgement + "-observed";
+            if (progress.IsOwner)
+                yield return Wait(() => MarkExists(observed, expectedStacks), "teammate saw this offer");
+            else
+            {
+                var panel = UIManager.Instance.augmentPanelUI;
+                yield return Wait(() => IsObservingOffer(panel, progress), "client sees the host's read-only cards");
+                VerifyObservedOfferIsReadOnly(panel, progress);
+                Mark(observed, expectedStacks, "observed");
+            }
+        }
         if (progress.IsOwner)
         {
             int slot = -1;
@@ -572,7 +591,6 @@ public sealed class LanRoomScenario : MonoBehaviour
             progress.SelectChoice(slot);
         }
         yield return Wait(() => augments.GetSkillStackCount(card) >= expectedStacks, card.name + " stack replicates");
-        string acknowledgement = $"choice-spent-{report.cycles}-{progress.OwnerClientId}-{card.name}";
         if (progress.IsOwner)
         {
             yield return Wait(() => progress.GetChoice(0) == null, "spent offer cleared on owner");
@@ -846,7 +864,7 @@ public sealed class LanRoomScenario : MonoBehaviour
         var card = Resources.Load<PlayerCombatAugmentSO>("Augments/Data/ParallelProjectile_Data");
         Require(card.maxStacks == 2, "Parallel card defines two stacks.");
         for (int stack = 1; stack <= card.maxStacks; stack++)
-            yield return GrantAndSelectSkillCard(host, wizard, card, stack);
+            yield return GrantAndSelectSkillCard(host, wizard, card, stack, verifyTeammateObservation: stack == 1);
         Require(wizard.GetComponent<PlayerAugments>().IsAtMaxStacks(card), "Both peers see the stack limit.");
         if (host)
         {
@@ -972,21 +990,82 @@ public sealed class LanRoomScenario : MonoBehaviour
             "each participant receives the exact team experience reward once");
         var progress = owner.GetComponent<NetworkPlayerProgress>();
         yield return Wait(() => progress.GetChoice(2) != null, "owner receives three choices");
+        var panel = UIManager.Instance.augmentPanelUI;
+        yield return Wait(() => panel.gameObject.activeInHierarchy &&
+            panel.optionUIs.TrueForAll(option => option.gameObject.activeInHierarchy &&
+                option.GetComponentInChildren<Button>().interactable) &&
+            Mathf.Approximately(Time.timeScale, 0f), "full-screen cards open and combat pauses on each peer");
+        var panelRect = (RectTransform)panel.transform;
+        Require(panelRect.anchorMin == Vector2.zero && panelRect.anchorMax == Vector2.one &&
+            panelRect.offsetMin == Vector2.zero && panelRect.offsetMax == Vector2.zero,
+            "Augment panel fills the gameplay canvas.");
+        if (augmentUiOnly) yield return Screenshot(cycle, "augment-cards");
         string hostCard = null;
         if (!host)
         {
-            yield return Wait(() => MarkExists("host-card", cycle), "host chooses first");
+            yield return Wait(() => MarkExists("host-card", cycle), "host chooses first and observes the guest's cards");
             hostCard = File.ReadAllText(Path.Combine(directory, "host-card-" + cycle));
         }
         int slot = Array.FindIndex(new[] { 0, 1, 2 }, index =>
             progress.GetChoice(index).name != hostCard && progress.GetChoice(index).name != "ParallelProjectile_Data");
         Require(slot >= 0, "Each participant can select a distinct card.");
         var chosen = progress.GetChoice(slot);
-        progress.SelectChoice(slot);
+        Require(panel.optionUIs[slot].CurrentAugment == chosen, "Card panel shows the owner's replicated offer.");
+        Click(panel.optionUIs[slot].GetComponentInChildren<Button>());
         progress.SelectChoice(slot);
         yield return Wait(() => HasAcquired(owner, chosen), "owner observes chosen augment");
+        if (host)
+        {
+            var teammate = Array.Find(FindObjectsByType<NetworkPlayerProgress>(FindObjectsSortMode.None),
+                candidate => candidate.IsSpawned && !candidate.IsOwner);
+            Require(teammate != null, "Host can find the guest's player progress.");
+            yield return Wait(() => IsObservingOffer(panel, teammate), "host sees the guest's read-only cards");
+            VerifyObservedOfferIsReadOnly(panel, teammate);
+            if (augmentUiOnly) yield return Screenshot(cycle, "augment-observe");
+            double pausedAt = Session.Lobby.CombatTime;
+            double checkAt = Time.realtimeSinceStartupAsDouble + 0.2d;
+            yield return Wait(() => Time.realtimeSinceStartupAsDouble >= checkAt, "teammate is still choosing");
+            Require(Time.timeScale == 0f && Session.Lobby.CombatTime == pausedAt,
+                "Combat simulation and the quest/revival clock stay paused until the teammate chooses.");
+        }
         Mark(host ? "host-card" : "client-card", cycle, chosen.name);
         yield return Wait(() => MarkExists(host ? "client-card" : "host-card", cycle), "both choices applied");
+        yield return Wait(() => !panel.gameObject.activeSelf && Mathf.Approximately(Time.timeScale, 1f),
+            "local augment panel closes and combat resumes");
+        Mark(host ? "host-augment-resumed" : "client-augment-resumed", cycle, "resumed");
+        yield return Wait(() => MarkExists(host ? "client-augment-resumed" : "host-augment-resumed", cycle),
+            "both peers close the augment panel and resume combat");
+    }
+
+    private bool IsObservingOffer(AugmentPanelUI panel, NetworkPlayerProgress chooser)
+    {
+        if (!panel.gameObject.activeInHierarchy || chooser.GetChoice(0) == null) return false;
+        var label = GetSerializedField<TMP_Text>(panel, "statusText");
+        if (!Session.Lobby.TryGetMember(chooser.OwnerClientId, out var member) ||
+            label == null || !label.gameObject.activeInHierarchy ||
+            !label.text.StartsWith(member.DisplayName, StringComparison.Ordinal)) return false;
+
+        for (int slot = 0; slot < panel.optionUIs.Count; slot++)
+        {
+            var option = panel.optionUIs[slot];
+            AugmentSO offered = chooser.GetChoice(slot);
+            if (option.gameObject.activeSelf != (offered != null) || option.CurrentAugment != offered ||
+                (offered != null && option.GetComponentInChildren<Button>().interactable))
+                return false;
+        }
+        return true;
+    }
+
+    private static void VerifyObservedOfferIsReadOnly(AugmentPanelUI panel, NetworkPlayerProgress chooser)
+    {
+        int revision = chooser.AvailableOfferRevision;
+        AugmentSO firstCard = chooser.GetChoice(0);
+        panel.optionUIs[0].GetComponentInChildren<Button>().onClick.Invoke();
+        panel.Select(firstCard);
+        panel.SkipCurrentTicket();
+        Require(!chooser.TrySelectChoice(revision, 0) && !panel.IsBusy &&
+            chooser.AvailableOfferRevision == revision && chooser.GetChoice(0) == firstCard,
+            "A spectator cannot consume a teammate's offer.");
     }
 
     private IEnumerator VerifyMatchEndReturnRestart(bool host, int cycle)
@@ -1409,7 +1488,7 @@ public sealed class LanRoomScenario : MonoBehaviour
             !double.IsInfinity(revives.Member1.ReviveAtServerTime),
             "The downed guest has a finite pending revive deadline.");
 
-        double serverNow = Session.NetworkManager.ServerTime.Time;
+        double serverNow = Session.Lobby.CombatTime;
         double remaining = revives.Member1.ReviveAtServerTime - serverNow;
         Require(remaining > 0d, "The replicated revive deadline is still in the future on server time.");
         if (host)
@@ -1465,7 +1544,7 @@ public sealed class LanRoomScenario : MonoBehaviour
         string secondsText = text.Substring(prefix.Length, text.Length - prefix.Length - 1);
         if (!int.TryParse(secondsText, NumberStyles.Integer, CultureInfo.InvariantCulture, out int displayedSeconds))
             return false;
-        int expectedSeconds = (int)Math.Ceiling(Math.Max(0d, deadline - Session.NetworkManager.ServerTime.Time));
+        int expectedSeconds = (int)Math.Ceiling(Math.Max(0d, deadline - Session.Lobby.CombatTime));
         return Math.Abs(displayedSeconds - expectedSeconds) <= 1;
     }
 

@@ -32,7 +32,8 @@ public class GameManager : MonoBehaviour
     public bool IsNetworkCombatActive => networkCombatMode && IsActiveSession &&
         mapScene.IsValid() && mapScene.isLoaded;
 
-    public bool IsPaused { get; private set; }
+    private bool offlinePaused;
+    public bool IsPaused => offlinePaused || NetworkGameSession.IsAugmentSelectionPaused;
 
     [Header("불러올 맵 씬 이름")]
     [SerializeField] private string mapSceneName = "Map";
@@ -160,7 +161,7 @@ public class GameManager : MonoBehaviour
             if (!NetworkGameSession.IsNetworkSessionActive)
                 networkCombatMode = false;
             if (offlineSession) Time.timeScale = 1f;
-            IsPaused = false;
+            offlinePaused = false;
             SetCursor(true);
         }
     }
@@ -344,7 +345,7 @@ public class GameManager : MonoBehaviour
         networkCombatMode = true;
         mapScene = map;
         SessionId = nextSessionId++;
-        IsPaused = false;
+        offlinePaused = false;
         return true;
     }
 
@@ -485,7 +486,7 @@ public class GameManager : MonoBehaviour
     {
         // 네트워크 공용 전투의 로컬 일시정지 제외
         if (NetworkGameSession.IsNetworkSessionActive || networkCombatMode) return;
-        IsPaused = true;
+        offlinePaused = true;
         Time.timeScale = 0f;
         SetCursor(true);
     }
@@ -494,7 +495,7 @@ public class GameManager : MonoBehaviour
     {
         // 네트워크 전투의 전역 시간 배율 변경 제외
         if (NetworkGameSession.IsNetworkSessionActive || networkCombatMode) return;
-        IsPaused = false;
+        offlinePaused = false;
         Time.timeScale = 1f;
         SetCursor(false);
     }

@@ -51,6 +51,8 @@ public sealed class NinjaFlameMark : MonoBehaviour
             return;
         }
 
+        if (Time.timeScale <= 0f) return;
+
         while (burnDamage > 0 && nextTick <= expires && nextTick <= Time.time && !target.IsDead)
         {
             nextTick += 1f;

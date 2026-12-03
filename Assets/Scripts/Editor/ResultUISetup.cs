@@ -118,7 +118,7 @@ public static class ResultUISetup
         Sprite swordPortrait, Sprite ninjaPortrait, Sprite wizardPortrait)
     {
         RectTransform panel = FullScreenPanel(parent, "ResultPanel", OverlayColor);
-        panel.gameObject.SetActive(true);
+        panel.gameObject.SetActive(false);
         Box(panel, "ResultFrame", 24f, 16f, 1232f, 688f, FrameColor).GetComponent<Image>().raycastTarget = false;
 
         Label(panel, "ResultTitle", "전투 종료", 52f, 31f, 620f, 42f,

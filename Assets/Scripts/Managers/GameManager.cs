@@ -49,6 +49,7 @@ public class GameManager : MonoBehaviour
     {
         if (Instance == null)
         {
+            if (!NetworkGameSession.IsNetworkSessionActive) GameResult.Clear();
             Instance = this;
         }
         else
@@ -84,7 +85,6 @@ public class GameManager : MonoBehaviour
             StartCoroutine(NetworkLoadingRoutine());
             return;
         }
-        GameResult.Clear();
         StartCoroutine(LoadMapAndSpawnRoutine());
     }
 

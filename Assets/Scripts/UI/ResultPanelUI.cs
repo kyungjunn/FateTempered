@@ -104,9 +104,9 @@ public sealed class ResultPanelUI : MonoBehaviour
     {
         MatchResult? result = GameResult.Data;
         bool networkMatch = IsNetworkMatch();
-        // 네트워크 종료 상태 우선·결과 미수신 대기 화면 허용
-        bool networkEnded = networkMatch && session != null && session.State == NetworkGameSessionState.Ended;
-        bool visible = networkMatch ? networkEnded : result.HasValue;
+        bool visible = result.HasValue && (networkMatch
+            ? session != null && session.State == NetworkGameSessionState.Ended
+            : GameManager.Instance != null && !GameManager.Instance.IsActiveSession);
         SetResultPanelActive(visible);
         if (!visible)
         {
@@ -124,31 +124,20 @@ public sealed class ResultPanelUI : MonoBehaviour
         }
         resultVisible = true;
 
-        bool hasResult = result.HasValue;
-        if (hasResult)
-        {
-            SetText(matchDurationText, "경기 시간: " + FormatDuration(result.Value.MatchSeconds));
-            RenderPlayers(result.Value);
-        }
-        else
-        {
-            SetText(matchDurationText, string.Empty);
-            RenderPlayers(null);
-        }
+        SetText(matchDurationText, "경기 시간: " + FormatDuration(result.Value.MatchSeconds));
+        RenderPlayers(result.Value);
 
         if (networkMatch)
         {
             // 방장 전용 로비 복귀·전원 공통 나가기·오프라인 버튼 제외
             bool isHost = session != null && session.IsHost;
-            bool canReturn = hasResult && isHost && session.CanReturnToLobby;
+            bool canReturn = isHost && session.CanReturnToLobby;
             SetActions(isHost, true, false, false);
             SetButtonInteractable(returnToLobbyButton, canReturn);
             SetButtonText(returnToLobbyButton, canReturn ? "로비로 돌아가기" : "로비 복귀 준비 중");
             SetButtonText(leaveNetworkButton, "나가기");
 
-            if (!hasResult)
-                SetText(resultStatusText, "경기 결과를 기다리는 중입니다.");
-            else if (!isHost)
+            if (!isHost)
                 SetText(resultStatusText, "방장이 로비로 돌아가기를 기다리는 중입니다.");
             else if (!canReturn)
                 SetText(resultStatusText, "로비 복귀를 준비하고 있습니다.");

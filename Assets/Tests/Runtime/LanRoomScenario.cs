@@ -230,6 +230,7 @@ public sealed class LanRoomScenario : MonoBehaviour
             Require(player.GetComponent<PlayerCharacter>().CharacterId == (PlayerCharacterId)chosen, "Selected champion spawned.");
             Require(player.GetComponent<NetworkObject>().IsOwner, "HUD player is local owner.");
             Require(!GameManager.Instance.IsPaused && Time.timeScale == 1f, "Network combat is not globally paused.");
+            Require(IsResultPanelHidden(), "The result panel starts inactive during network combat.");
             Require(FindObjectsByType<EventSystem>(FindObjectsSortMode.None).Length == 1, "Exactly one active EventSystem.");
             int listeners = 0;
             foreach (var listener in FindObjectsByType<AudioListener>(FindObjectsSortMode.None)) if (listener.enabled) listeners++;
@@ -1308,6 +1309,7 @@ public sealed class LanRoomScenario : MonoBehaviour
         yield return Screenshot(6, "offline-after-network");
 
         Require(!GameResult.Data.HasValue, "Offline startup has no stale result before its first death.");
+        Require(IsResultPanelHidden(), "The result panel starts inactive during offline combat.");
         GameObject previousOfflinePlayer = offline.CurrentPlayer;
         int previousOfflineSessionId = offline.SessionId;
         string offlinePlayerName = LocalPlayerProfile.LoadDisplayName();
@@ -1478,7 +1480,7 @@ public sealed class LanRoomScenario : MonoBehaviour
     {
         ResultPanelUI view = FindFirstObjectByType<ResultPanelUI>();
         GameObject panel = GetSerializedField<GameObject>(view, "resultPanel");
-        return view != null && panel != null && !panel.activeInHierarchy;
+        return view != null && panel != null && !panel.activeSelf;
     }
 
     private Button VerifyResultPanel(bool networkMatch, bool host, MatchResult result, string expectedPlayerName)

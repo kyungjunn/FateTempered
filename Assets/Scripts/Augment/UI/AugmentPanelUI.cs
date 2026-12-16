@@ -22,7 +22,7 @@ public class AugmentPanelUI : MonoBehaviour
     [SerializeField] private float selectionDelay = 0.35f;
     // 상태 안내
     [SerializeField] private TextMeshProUGUI statusText;
-    [SerializeField] private TMP_FontAsset statusFont;
+    [SerializeField] private GameObject observationLabel;
     // 선택 건너뛰기
     [SerializeField] private Button skipButton;
 
@@ -36,16 +36,15 @@ public class AugmentPanelUI : MonoBehaviour
     private int ticketId;
     private int sessionId;
     private bool consumed;
-    private Vector2 statusAnchorMin;
-    private Vector2 statusAnchorMax;
-    private GameObject observationLabel;
     private System.Func<AugmentSO, bool> submitNetworkChoice;
 
     public bool IsBusy => state == PanelState.Loading;
 
     private void Awake()
     {
-        EnsureStatusControls();
+        statusText.richText = false;
+        SetSkipVisible(false);
+        SetStatus(string.Empty);
         if (skipButton != null)
         {
             skipButton.onClick.AddListener(SkipCurrentTicket);
@@ -79,6 +78,13 @@ public class AugmentPanelUI : MonoBehaviour
         ShowOptions(augments);
         SetSkipVisible(false);
         SetStatus(augments.Count > 0 ? $"{playerName} · 증강 선택 중" : $"{playerName} · 선택 가능한 증강 없음");
+    }
+
+    internal void ShowTeammateStatus(string playerName, bool choosing)
+    {
+        if (state != PanelState.Ready) return;
+        SetStatus(playerName == null ? string.Empty :
+            $"{playerName} · {(choosing ? "증강 선택 중" : "대기 중")}");
     }
 
     private void ShowChoices(List<AugmentSO> augments)
@@ -117,6 +123,7 @@ public class AugmentPanelUI : MonoBehaviour
 
         if (submitNetworkChoice != null && !submitNetworkChoice(augment)) return;
 
+        foreach (var option in optionUIs) option.SetSelected(option.CurrentAugment == augment);
         ShowApplying();
         if (AudioManager.Instance != null)
         {
@@ -210,7 +217,7 @@ public class AugmentPanelUI : MonoBehaviour
         for (int i = 0; i < augments.Count && i < optionUIs.Count; i++)
         {
             optionUIs[i].gameObject.SetActive(true);
-            optionUIs[i].Setup(augments[i]);
+            optionUIs[i].Setup(augments[i], state == PanelState.Observing);
             optionUIs[i].SetInteractable(false);
         }
     }
@@ -232,9 +239,6 @@ public class AugmentPanelUI : MonoBehaviour
         if (observationLabel != null) observationLabel.SetActive(observing);
         if (statusText != null)
         {
-            RectTransform rect = statusText.rectTransform;
-            rect.anchorMin = observing ? new Vector2(statusAnchorMin.x, 0.8f) : statusAnchorMin;
-            rect.anchorMax = observing ? new Vector2(statusAnchorMax.x, 0.9f) : statusAnchorMax;
             statusText.text = message;
             statusText.gameObject.SetActive(!string.IsNullOrEmpty(message));
         }
@@ -272,105 +276,5 @@ public class AugmentPanelUI : MonoBehaviour
     private void OnValidate()
     {
         selectionDelay = Mathf.Max(0f, selectionDelay);
-    }
-
-    // 상태 UI 확보
-    private void EnsureStatusControls()
-    {
-        if (statusText == null)
-        {
-            TextMeshProUGUI existing = GetComponentInChildren<TextMeshProUGUI>(true);
-            if (existing != null && existing.name == "StatusText")
-            {
-                statusText = existing;
-            }
-            else
-            {
-                GameObject textObject = new GameObject("StatusText", typeof(RectTransform));
-                textObject.transform.SetParent(transform, false);
-                RectTransform rect = textObject.GetComponent<RectTransform>();
-                rect.anchorMin = new Vector2(0.1f, 0.08f);
-                rect.anchorMax = new Vector2(0.9f, 0.18f);
-                rect.offsetMin = Vector2.zero;
-                rect.offsetMax = Vector2.zero;
-                statusText = textObject.AddComponent<TextMeshProUGUI>();
-                statusText.alignment = TextAlignmentOptions.Center;
-                statusText.fontSize = 24;
-                statusText.color = Color.white;
-            }
-        }
-
-        if (skipButton == null)
-        {
-            Button existingButton = GetComponentInChildren<Button>(true);
-            if (existingButton != null && existingButton.name == "SkipButton")
-            {
-                skipButton = existingButton;
-            }
-            else
-            {
-                GameObject buttonObject = new GameObject("SkipButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
-                buttonObject.transform.SetParent(transform, false);
-                RectTransform rect = buttonObject.GetComponent<RectTransform>();
-                rect.anchorMin = new Vector2(0.35f, 0.02f);
-                rect.anchorMax = new Vector2(0.65f, 0.08f);
-                rect.offsetMin = Vector2.zero;
-                rect.offsetMax = Vector2.zero;
-                skipButton = buttonObject.GetComponent<Button>();
-                Image image = buttonObject.GetComponent<Image>();
-                image.color = new Color(0.2f, 0.2f, 0.2f, 0.9f);
-                GameObject labelObject = new GameObject("Text", typeof(RectTransform));
-                labelObject.transform.SetParent(buttonObject.transform, false);
-                TextMeshProUGUI label = labelObject.AddComponent<TextMeshProUGUI>();
-                label.text = "이번 선택 건너뛰기";
-                label.alignment = TextAlignmentOptions.Center;
-                label.fontSize = 20;
-                RectTransform labelRect = label.GetComponent<RectTransform>();
-                labelRect.anchorMin = Vector2.zero;
-                labelRect.anchorMax = Vector2.one;
-                labelRect.offsetMin = Vector2.zero;
-                labelRect.offsetMax = Vector2.zero;
-            }
-        }
-
-        if (statusFont != null)
-        {
-            statusText.font = statusFont;
-            TextMeshProUGUI skipLabel = skipButton.GetComponentInChildren<TextMeshProUGUI>(true);
-            if (skipLabel != null)
-            {
-                skipLabel.font = statusFont;
-            }
-        }
-
-        statusText.richText = false;
-        statusAnchorMin = statusText.rectTransform.anchorMin;
-        statusAnchorMax = statusText.rectTransform.anchorMax;
-        observationLabel = CreateObservationLabel();
-        SetSkipVisible(false);
-        SetStatus(string.Empty);
-    }
-
-    private GameObject CreateObservationLabel()
-    {
-        GameObject labelObject = new GameObject("ObservationLabel", typeof(RectTransform));
-        labelObject.transform.SetParent(transform, false);
-        RectTransform rect = (RectTransform)labelObject.transform;
-        Vector2 topLeft = new Vector2(0f, 1f);
-        rect.anchorMin = topLeft;
-        rect.anchorMax = topLeft;
-        rect.pivot = topLeft;
-        rect.anchoredPosition = new Vector2(28f, -24f);
-        rect.sizeDelta = new Vector2(160f, 40f);
-
-        TextMeshProUGUI label = labelObject.AddComponent<TextMeshProUGUI>();
-        label.font = statusText.font;
-        label.fontSize = 24f;
-        label.fontStyle = FontStyles.Bold;
-        label.alignment = TextAlignmentOptions.MidlineLeft;
-        label.color = Color.white;
-        label.raycastTarget = false;
-        label.text = "관전 중";
-        return labelObject;
     }
 }

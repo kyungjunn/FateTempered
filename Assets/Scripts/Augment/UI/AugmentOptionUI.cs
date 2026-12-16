@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class AugmentOptionUI : MonoBehaviour
 {
     [SerializeField] private Button button;
+    [SerializeField] private CardPresentation presentation;
 
     public Image iconImage;
     public Image backgroundImage;
@@ -22,7 +23,9 @@ public class AugmentOptionUI : MonoBehaviour
         panel = GetComponentInParent<AugmentPanelUI>(true);
     }
 
-    public void Setup(AugmentSO augment)
+    public void Setup(AugmentSO augment) => Setup(augment, false);
+
+    internal void Setup(AugmentSO augment, bool readOnly)
     {
         currentAugment = augment;
 
@@ -31,32 +34,20 @@ public class AugmentOptionUI : MonoBehaviour
             titleText.text = augment != null ? augment.GetDisplayName() : string.Empty;
         }
 
-        if (descText != null)
+        if (augment == null)
         {
-            descText.text = augment != null ? augment.description : string.Empty;
+            descText.text = rarityText.text = string.Empty;
+            iconImage.sprite = null;
+            return;
         }
 
-        if (rarityText != null)
-        {
-            rarityText.text = augment != null ? augment.rarity.ToString() : string.Empty;
-        }
-
-        if (iconImage != null)
-        {
-            iconImage.sprite = augment != null ? augment.icon : null;
-        }
-
-        if (augment != null)
-        {
-            SetRarityColor(augment.rarity);
-        }
+        presentation.Bind(this, augment, readOnly);
     }
 
     public AugmentSO CurrentAugment => currentAugment;
 
     public void Clear()
     {
-        currentAugment = null;
         Setup(null);
     }
 
@@ -66,33 +57,13 @@ public class AugmentOptionUI : MonoBehaviour
 
         if (button != null)
         {
+            if (button.interactable == interactable) return;
             button.interactable = interactable;
+            presentation?.Refresh();
         }
     }
 
-    private void SetRarityColor(RarityType rarity)
-    {
-        if (backgroundImage == null)
-        {
-            return;
-        }
-
-        switch (rarity)
-        {
-            case RarityType.Common:
-                backgroundImage.color = new Color32(116, 101, 86, 255);
-                break;
-            case RarityType.Rare:
-                backgroundImage.color = new Color32(119, 145, 156, 255);
-                break;
-            case RarityType.Epic:
-                backgroundImage.color = new Color32(176, 153, 188, 255);
-                break;
-            case RarityType.Legendary:
-                backgroundImage.color = new Color32(241, 171, 99, 255);
-                break;
-        }
-    }
+    public void SetSelected(bool selected) => presentation?.SetSelected(selected);
 
     public void OnClick()
     {

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d21b0a5b884f3244b9eedba57b89c77, type: 3}
+  m_Name: AugmentAegis
+  m_EditorClassIdentifier: Assembly-CSharp::SkillAugmentSO
+  augmentName: "\uBCC4\uBE5B \uC218\uD638"
+  description: "\uC804\uD22C \uC911 \uBC1B\uB294 \uD53C\uD574\uAC00\n15% \uAC10\uC18C\uD569\uB2C8\uB2E4."
+  icon: {fileID: 21300000, guid: db413081a63f4461db9b31158b626cd9, type: 3}
+  rarity: 0
+  weight: 50
+  skillResourcePath: 
+  maxStacks: 1

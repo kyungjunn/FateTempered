@@ -15,6 +15,7 @@ public class UIManager : MonoBehaviour
     private NetworkPlayerProgress networkProgress;
     private NetworkPlayerProgress displayedNetworkPlayer;
     private int? displayedNetworkOffer;
+    private bool? teammateChoosing;
 
     private void OnEnable()
     {
@@ -51,9 +52,16 @@ public class UIManager : MonoBehaviour
         }
 
         bool canChoose = networkProgress != null && networkProgress.CanChoose;
-        NetworkPlayerProgress progress = canChoose ? networkProgress : FindTeammateOffer();
+        var teammate = FindTeammateOffer();
+        NetworkPlayerProgress progress = canChoose ? networkProgress : teammate;
         int revision = progress != null ? progress.AvailableOfferRevision : 0;
-        if (displayedNetworkPlayer == progress && displayedNetworkOffer == revision) return;
+        if (displayedNetworkPlayer == progress && displayedNetworkOffer == revision)
+        {
+            if (canChoose) RefreshTeammateStatus(teammate != null);
+            return;
+        }
+
+        teammateChoosing = null;
 
         displayedNetworkPlayer = progress;
         displayedNetworkOffer = revision;
@@ -76,6 +84,7 @@ public class UIManager : MonoBehaviour
         {
             augmentPanelUI.ShowNetworkOffer(options,
                 card => progress.TrySelectChoice(revision, card != null ? options.IndexOf(card) : 0));
+            RefreshTeammateStatus(teammate != null);
         }
         else
         {
@@ -83,6 +92,24 @@ public class UIManager : MonoBehaviour
             string name = lobby.TryGetMember(progress.OwnerClientId, out var member) ? member.DisplayName : "팀원";
             augmentPanelUI.ShowObservedOffer(options, name);
         }
+    }
+
+    // Keep the local offer and its input delay intact when only the other player changes.
+    private void RefreshTeammateStatus(bool choosing)
+    {
+        var lobby = NetworkGameSession.Instance.Lobby;
+        bool? next = lobby != null && lobby.Snapshot.MemberCount == 2 ? choosing : null;
+        if (teammateChoosing == next) return;
+        teammateChoosing = next;
+        if (!next.HasValue)
+        {
+            augmentPanelUI.ShowTeammateStatus(null, false);
+            return;
+        }
+
+        var roster = lobby.Snapshot;
+        var other = roster.Member0.ClientId == networkProgress.OwnerClientId ? roster.Member1 : roster.Member0;
+        augmentPanelUI.ShowTeammateStatus(other.DisplayName, choosing);
     }
 
     private static NetworkPlayerProgress FindTeammateOffer()

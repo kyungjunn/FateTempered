@@ -255,7 +255,7 @@ public sealed class PlayerResultUI : MonoBehaviour
         }
     }
 
-    private static string GetStatName(AugmentType type)
+    internal static string GetStatName(AugmentType type)
     {
         switch (type)
         {

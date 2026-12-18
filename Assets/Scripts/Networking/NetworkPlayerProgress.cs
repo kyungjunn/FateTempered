@@ -128,9 +128,7 @@ public sealed class NetworkPlayerProgress : NetworkBehaviour
                 return true;
             }
             var card = (StatAugmentSO)selected;
-            float total = stats.GetAugmentBonus(card.type) + card.value;
-            stats.SetNetworkAugmentBonus(card.type, total);
-            SyncBonusRpc(card.type, total);
+            SetBonus(card.type, stats.GetAugmentBonus(card.type) + card.value);
             return true;
         });
         if (!applied && choices.Ticket == expectedTicket && choices.Options.Contains(selected))
@@ -140,6 +138,58 @@ public sealed class NetworkPlayerProgress : NetworkBehaviour
             choices.Refresh(expectedTicket, remaining);
             PublishOffer();
         }
+    }
+
+    private void SetBonus(AugmentType type, float total)
+    {
+        stats.SetNetworkAugmentBonus(type, total);
+        SyncBonusRpc(type, total);
+    }
+
+    // 기본 능력치, 장비, 임시 효과는 보존한다. 해당 증강이 없으면 손실이 없다.
+    internal NetworkLobbyState.TeamQuestEffect ApplyQuestResult(NetworkLobbyState.TeamQuestSnapshot quest)
+    {
+        if (!IsServer || !IsSpawned || !NetworkGameSession.IsCombatRunning) return default;
+        if (quest.Phase == TeamQuestPhase.Succeeded)
+        {
+            int amount = quest.RewardAmount;
+            switch (quest.Reward)
+            {
+                case TeamQuestReward.Experience: levelSystem.AddExp(amount); break;
+                case TeamQuestReward.Heal: amount = health.Heal(amount); break;
+                case TeamQuestReward.Augment: levelSystem.GrantChoices(amount); break;
+            }
+            return new NetworkLobbyState.TeamQuestEffect { Amount = amount };
+        }
+        if (quest.Phase != TeamQuestPhase.Failed) return default;
+        if (quest.Penalty == TeamQuestPenalty.Stat)
+        {
+            var types = stats.GetAugmentedStatTypes();
+            if (types.Count == 0) return default;
+            var type = types[UnityEngine.Random.Range(0, types.Count)];
+            float bonus = stats.GetAugmentBonus(type);
+            float loss = bonus * 0.25f;
+            SetBonus(type, bonus - loss);
+            return new NetworkLobbyState.TeamQuestEffect { Index = (int)type, Amount = loss };
+        }
+
+        // 서버만 추첨 · 동일한 카탈로그 번호로 양쪽 중첩 차감
+        SkillAugmentSO removed = augments.PickOwnedSkill();
+        if (removed == null) return default;
+        int id = Array.IndexOf(catalog, removed);
+        if (id < 0 || !augments.RemoveSkillStack(removed)) return default;
+        RemoveSkillStackRpc(id);
+        return new NetworkLobbyState.TeamQuestEffect { Index = id, Amount = 1 };
+    }
+
+    internal string QuestSkillName(int id) =>
+        id >= 0 && id < catalog.Length ? catalog[id].augmentName : "스킬 증강";
+
+    [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
+    private void RemoveSkillStackRpc(int id)
+    {
+        if (id >= 0 && id < catalog.Length && catalog[id] is SkillAugmentSO skill)
+            augments.RemoveSkillStack(skill);
     }
 
     [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]

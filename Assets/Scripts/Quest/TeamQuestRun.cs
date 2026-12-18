@@ -1,13 +1,17 @@
 using System;
 
-// 팀 처치 목표 · 마감 시간과 완료 상태 관리
+public enum TeamQuestObjective : byte { Kills, Damage, SharedKills }
+public enum TeamQuestReward : byte { Experience, Heal, Augment }
+public enum TeamQuestPenalty : byte { Stat, Skill }
+public enum TeamQuestPhase : byte { Active, Succeeded, Failed }
+
+// 서버 전투 시각 사용. 마감 시각까지 유효하고 한 번 확정된 결과는 바뀌지 않는다.
 internal sealed class TeamQuestRun
 {
     internal int Goal { get; }
-    internal int Kills { get; private set; }
-    internal bool Completed => Kills >= Goal;
-
+    internal int Progress { get; private set; }
     internal double Deadline { get; }
+    internal TeamQuestPhase Phase { get; private set; }
 
     internal TeamQuestRun(int goal, double deadline)
     {
@@ -15,11 +19,18 @@ internal sealed class TeamQuestRun
         Deadline = deadline;
     }
 
-    // 마감 시각 이내 처치만 집계 · 완료 후 집계 종료
-    internal bool RecordKill(double now)
+    internal bool Advance(int amount, double now)
     {
-        if (Completed || now > Deadline) return false;
-        Kills++;
-        return Completed;
+        if (Phase != TeamQuestPhase.Active || now > Deadline || amount <= 0) return false;
+        Progress += Math.Min(amount, Goal - Progress);
+        if (Progress == Goal) Phase = TeamQuestPhase.Succeeded;
+        return true;
+    }
+
+    internal bool Expire(double now)
+    {
+        if (Phase != TeamQuestPhase.Active || now <= Deadline) return false;
+        Phase = TeamQuestPhase.Failed;
+        return true;
     }
 }

@@ -380,26 +380,46 @@ public sealed class NetworkLobbyState : NetworkBehaviour
         };
     }
 
-    // 서버 권위 상태·부활 예약·알림 목록; 모든 피어 읽기 허용.
+    // 적용된 수치와 대상 인덱스. 인덱스는 스탯 종류 또는 정렬된 증강 카탈로그 번호다.
+    [Serializable]
+    public struct TeamQuestEffect : IEquatable<TeamQuestEffect>
+    {
+        public int Index;
+        public float Amount;
+        public bool Equals(TeamQuestEffect other) => Index == other.Index && Amount == other.Amount;
+    }
+
+    [Serializable]
     public struct TeamQuestSnapshot : INetworkSerializeByMemcpy, IEquatable<TeamQuestSnapshot>
     {
-        public int Kills;
-        public int Goal;
-        public int Experience;
-        public double Deadline;
+        public int Round, Progress, Goal, RewardAmount;
+        public TeamQuestObjective Objective;
+        public TeamQuestReward Reward;
+        public TeamQuestPenalty Penalty;
+        public TeamQuestPhase Phase;
+        public float PhaseDuration;
+        public double Deadline, NextAt;
+        public TeamQuestEffect HostEffect, GuestEffect;
 
-        public bool Equals(TeamQuestSnapshot other) => Kills == other.Kills && Goal == other.Goal &&
-            Experience == other.Experience && Deadline == other.Deadline;
+        // 게스트의 추정 서버 시각이 조금 늦어도 첫 프레임에 제한 시간보다 크게 보이지 않게 한다.
+        public int RemainingSeconds(double combatTime)
+        {
+            double until = Phase == TeamQuestPhase.Active ? Deadline : NextAt;
+            return Mathf.CeilToInt(Mathf.Clamp((float)(until - combatTime), 0f, PhaseDuration));
+        }
+
+        public bool Equals(TeamQuestSnapshot other) => Round == other.Round && Progress == other.Progress &&
+            Goal == other.Goal && RewardAmount == other.RewardAmount && Objective == other.Objective &&
+            Reward == other.Reward && Penalty == other.Penalty && Phase == other.Phase &&
+            PhaseDuration == other.PhaseDuration && Deadline == other.Deadline && NextAt == other.NextAt &&
+            HostEffect.Equals(other.HostEffect) && GuestEffect.Equals(other.GuestEffect);
     }
 
     private readonly NetworkVariable<TeamQuestSnapshot> teamQuest = new();
     public TeamQuestSnapshot TeamQuest => teamQuest.Value;
-    internal void PublishTeamQuest(TeamQuestRun run, int experience)
+    internal void PublishTeamQuest(TeamQuestSnapshot value)
     {
-        teamQuest.Value = new TeamQuestSnapshot
-        {
-            Kills = run.Kills, Goal = run.Goal, Deadline = run.Deadline, Experience = experience
-        };
+        if (IsServer && IsSpawned) teamQuest.Value = value;
     }
 
     private readonly NetworkVariable<NetworkLobbySnapshot> snapshot = new NetworkVariable<NetworkLobbySnapshot>(

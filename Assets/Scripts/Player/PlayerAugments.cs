@@ -160,10 +160,23 @@ public class PlayerAugments : MonoBehaviour
             return false;
         }
 
-        List<SkillAugmentSO> keys = new List<SkillAugmentSO>(ownedSkills.Keys);
-        removed = keys[UnityEngine.Random.Range(0, keys.Count)];
+        removed = PickOwnedSkill();
+        return RemoveSkillStack(removed);
+    }
 
-        AugmentSkill skill = ownedSkills[removed];
+    internal SkillAugmentSO PickOwnedSkill()
+    {
+        if (ownedSkills.Count == 0) return null;
+        int index = UnityEngine.Random.Range(0, ownedSkills.Count);
+        foreach (var card in ownedSkills.Keys)
+            if (index-- == 0) return card;
+        return null;
+    }
+
+    // 네트워크에서는 서버가 선택한 카드만 양쪽에서 동일하게 한 중첩 제거한다.
+    internal bool RemoveSkillStack(SkillAugmentSO removed)
+    {
+        if (removed == null || !ownedSkills.TryGetValue(removed, out AugmentSkill skill)) return false;
 
         // 중첩이 1인 경우
         if (skill == null || !skill.TryRemoveStack())

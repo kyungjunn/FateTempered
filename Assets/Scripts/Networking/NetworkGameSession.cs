@@ -1389,7 +1389,9 @@ public sealed class NetworkGameSession : MonoBehaviour
             return;
         }
 
-        localCombatReady = localCombatPrepared;
+        // 1인 방 · 첫 전투 틱 전에 맵 로드 콜백에서 준비 확정
+        localCombatPrepared = true;
+        localCombatReady = true;
         SetState(NetworkGameSessionState.Running, "All participants loaded and spawned. Combat is running.", null);
         if (SpawnManager.Instance == null || !SpawnManager.Instance.BeginNetworkEnemySpawning(map, spawnedPlayers.Count))
         {
@@ -1434,6 +1436,10 @@ public sealed class NetworkGameSession : MonoBehaviour
             return;
         matchFlow.Tick(lobby.CombatTime, SpawnManager.Instance != null && SpawnManager.Instance.BossDefeated);
         if (matchFlow.Ended) return;
+        if (SpawnManager.Instance != null && SpawnManager.Instance.BossActive)
+            StopTeamQuest();
+        else
+            teamQuest?.Tick();
         PublishReviveSnapshot();
     }
 

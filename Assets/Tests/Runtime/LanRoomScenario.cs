@@ -41,6 +41,8 @@ public sealed partial class LanRoomScenario : MonoBehaviour
     private bool mapFaultInjected;
     private bool runProbes;
     private bool augmentUiOnly;
+    private bool questTest;
+    private NetworkTeamQuest ServerQuests => GetSerializedField<NetworkTeamQuest>(Session, "teamQuest");
     private string rejectionReason;
     private bool probeConnected;
     private NetworkGameSession Session => NetworkGameSession.Instance;
@@ -57,6 +59,7 @@ public sealed partial class LanRoomScenario : MonoBehaviour
         DontDestroyOnLoad(runner.gameObject);
         runner.host = role == "host";
         runner.balanceTest = balance;
+        runner.questTest = Array.IndexOf(args, "--lan-test-quests") >= 0;
         runner.crowdTest = Array.IndexOf(args, "--lan-test-crowd") >= 0;
         runner.runProbes = Array.IndexOf(args, "--lan-test-probes") >= 0;
         runner.augmentUiOnly = Array.IndexOf(args, "--lan-test-augment-ui") >= 0;
@@ -130,10 +133,13 @@ public sealed partial class LanRoomScenario : MonoBehaviour
             Mathf.Approximately(SpawnDifficulty.Interval(true, 20, 4.5f, 0.4f, 2.2f, 0.75f), 1.65f),
             "Co-op count, interval and cap match the configured scaling.");
         var expiredQuest = new TeamQuestRun(1, 45);
-        Require(!expiredQuest.RecordKill(46) && expiredQuest.Kills == 0, "Kills after the deadline earn no quest reward.");
+        Require(!expiredQuest.Advance(1, 46) && expiredQuest.Expire(46) && !expiredQuest.Expire(47) &&
+            expiredQuest.Phase == TeamQuestPhase.Failed && expiredQuest.Progress == 0,
+            "Expired quests fail exactly once without late credit.");
         var quest = new TeamQuestRun(2, 45);
-        Require(!quest.RecordKill(1) && quest.RecordKill(45) && !quest.RecordKill(46) && quest.Kills == 2,
-            "Quest completion is emitted once and progress is capped.");
+        Require(quest.Advance(1, 1) && !quest.Expire(45) && quest.Advance(8, 45) && !quest.Advance(1, 45) &&
+            !quest.Expire(46) && quest.Phase == TeamQuestPhase.Succeeded && quest.Progress == 2,
+            "Deadline hits are accepted once and progress is capped.");
     }
 
     private IEnumerator Run()
@@ -156,7 +162,7 @@ public sealed partial class LanRoomScenario : MonoBehaviour
         {
             string roomName = "LAN Test " + cycle;
             int chosen = host ? (cycle - 1) % 3 : cycle % 3;
-            if (cycle == 4) chosen = 0;
+            if (cycle == 4 || questTest) chosen = 0;
             if (cycle == 6) chosen = host ? (int)PlayerCharacterId.Wizard : (int)PlayerCharacterId.Ninja;
             if (host)
             {
@@ -275,11 +281,18 @@ public sealed partial class LanRoomScenario : MonoBehaviour
             Mark(host ? "host-world-ready" : "guest-world-ready", cycle, "ready");
             yield return Wait(() => MarkExists(host ? "guest-world-ready" : "host-world-ready", cycle),
                 "both peers verified initial combat state");
+            if (questTest)
+            {
+                yield return VerifyTeamQuests();
+                report.cycles++;
+                yield break;
+            }
             if (cycle == 6)
             {
                 if (host)
                 {
                     // 스킬 시간 검사 중 주변 전투와 경험치 유입 차단
+                    ServerQuests.Begin(TeamQuestObjective.Kills, 1000, TeamQuestReward.Experience, TeamQuestPenalty.Stat, 180);
                     SpawnManager.Instance.enabled = false;
                     foreach (var enemy in FindObjectsByType<EnemyAI>(FindObjectsSortMode.None)) enemy.enabled = false;
                 }
@@ -1047,6 +1060,7 @@ public sealed partial class LanRoomScenario : MonoBehaviour
                 var level = player.GetComponent<PlayerLevelSystem>();
                 level.AddExp(level.requiredExp - level.currentExp - 1);
             }
+            ServerQuests.Begin(TeamQuestObjective.Kills, 8, TeamQuestReward.Experience, TeamQuestPenalty.Stat, 45);
             yield return Wait(() => Session.Lobby.TeamQuest.Goal > 0, "server starts team quest");
             int goal = Session.Lobby.TeamQuest.Goal;
             for (int i = 0; i < goal; i++)
@@ -1063,14 +1077,14 @@ public sealed partial class LanRoomScenario : MonoBehaviour
                     return false;
                 }, "live quest target", 20);
                 target.TakeDamage(target.CurrentHealth);
-                Require(Session.Lobby.TeamQuest.Kills == i + 1, "Each death counts once.");
+                Require(Session.Lobby.TeamQuest.Progress == i + 1, "Each death counts once.");
             }
         }
-        yield return Wait(() => Session.Lobby.TeamQuest.Goal > 0 && Session.Lobby.TeamQuest.Kills == Session.Lobby.TeamQuest.Goal,
+        yield return Wait(() => Session.Lobby.TeamQuest.Goal > 0 && Session.Lobby.TeamQuest.Phase == TeamQuestPhase.Succeeded,
             "team quest completion replicated", 90);
         GameObject owner = GameManager.Instance.CurrentPlayer;
         var levels = owner.GetComponent<PlayerLevelSystem>();
-        yield return Wait(() => levels.level == 2 && levels.currentExp == Session.Lobby.TeamQuest.Experience - 1,
+        yield return Wait(() => levels.level == 2 && levels.currentExp == Session.Lobby.TeamQuest.RewardAmount - 1,
             "each participant receives the exact team experience reward once");
         var progress = owner.GetComponent<NetworkPlayerProgress>();
         yield return Wait(() => progress.GetChoice(2) != null, "owner receives three choices");
@@ -1198,6 +1212,7 @@ public sealed partial class LanRoomScenario : MonoBehaviour
             "both peers receive the ended phase and authoritative result", 30);
         yield return null;
         Require(resultEventCount == 1, "Each peer receives the match result exactly once.");
+        yield return Wait(() => Session.Lobby.TeamQuest.Round == 0, "quest state cleared on match end");
         Require(GameResult.Data.HasValue, "The received match result is available to consumers.");
         MatchResult result = receivedResult;
         Require(result.Players != null && result.Players.Length == 2, "Ended result includes both players.");
@@ -1292,7 +1307,7 @@ public sealed partial class LanRoomScenario : MonoBehaviour
         Require(Session.RoomInstanceId == roomInstanceId &&
             Session.Lobby.Snapshot.StartRevision != before.StartRevision,
             "Restart increments the match revision without replacing the room.");
-        yield return Wait(() => Session.Lobby.TeamQuest.Goal > 0 && Session.Lobby.TeamQuest.Kills == 0, "team quest resets in the new match");
+        yield return Wait(() => Session.Lobby.TeamQuest.Goal > 0 && Session.Lobby.TeamQuest.Progress == 0 && Session.Lobby.TeamQuest.Round == 1, "team quest resets in the new match");
         Require(!GameResult.Data.HasValue, "A new match clears the previous result on both peers.");
         Require(GameManager.Instance.CurrentPlayer.GetComponent<PlayerStats>().GetAugmentedStatTypes().Count == 0,
             "New match starts without previous augments.");
@@ -1468,6 +1483,9 @@ public sealed partial class LanRoomScenario : MonoBehaviour
         yield return Wait(() => Session.State == NetworkGameSessionState.Running &&
             GameManager.Instance != null && GameManager.Instance.CurrentPlayer != null, "solo combat");
         Require(PlayerCount() == 1, "Solo start spawns exactly one player.");
+        Require(NetworkGameSession.IsCombatRunning && Quest.Round == 1 && Quest.Goal > 0 &&
+            Quest.Objective != TeamQuestObjective.SharedKills, "Solo host starts with a playable quest.");
+        Record("solo host quest ready on combat entry");
         yield return Screenshot(4, "solo");
         Click("OpenLeaveButton");
         Click("LeaveConfirmButton");

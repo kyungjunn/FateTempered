@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TreeBossEnemyStats
   m_EditorClassIdentifier:
   enemyName: Tree Boss
-  maxHealth: 300
+  maxHealth: 1500
   expReward: 500
   moveSpeed: 2.8
   acceleration: 5
@@ -24,14 +24,14 @@ MonoBehaviour:
   patrolRadius: 12
   patrolWaitTime: 1
   patrolPointTolerance: 1.2
-  attackDamage: 10
+  attackDamage: 8
   attackRange: 3.6
-  attackCooldown: 3.2
+  attackCooldown: 4.2
   strongAttackDamage: 24
   strongAttackRadius: 6.5
   strongAttackChance: 0.35
-  strongAttackCooldown: 4.2
-  strongAttackMinInterval: 7
+  strongAttackCooldown: 5.6
+  strongAttackMinInterval: 9
   strongAttackFallbackHitDelay: 2.15
   attackFacingAngle: 25
   rearWeakPointDamageMultiplier: 2

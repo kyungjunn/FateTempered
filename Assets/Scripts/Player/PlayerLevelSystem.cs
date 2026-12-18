@@ -6,8 +6,8 @@ public class PlayerLevelSystem : MonoBehaviour
     // 서버 계산·클라이언트 복제 대상 성장 상태
     public int level = 1;
     public int currentExp = 0;
-    public int requiredExp = 100;
-    public float levelUpExp = 1.2f;
+    public int requiredExp = 800;
+    public float levelUpExp = 1.43f;
 
     public PlayerAugmentChoices Choices { get; } = new PlayerAugmentChoices();
 

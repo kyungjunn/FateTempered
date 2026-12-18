@@ -759,8 +759,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLevelSystem
   level: 1
   currentExp: 0
-  requiredExp: 100
-  levelUpExp: 1.2
+  requiredExp: 800
+  levelUpExp: 1.43
 --- !u!114 &1481412354457338367
 MonoBehaviour:
   m_ObjectHideFlags: 0

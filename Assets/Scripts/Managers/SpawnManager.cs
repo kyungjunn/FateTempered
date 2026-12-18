@@ -42,6 +42,7 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private float difficultyStepDuration = 60f;
     [SerializeField] private float spawnIntervalDecreasePerStep = 0.4f;
     [SerializeField] private float minimumSpawnInterval = 2.5f;
+    [Tooltip("0이면 단계별 생성 수 증가 없이 간격과 생존 상한만 조절합니다.")]
     [SerializeField] private int extraEnemyEverySteps = 3;
     [SerializeField] private int maxEnemiesIncreasePerStep = 2;
     [SerializeField] private int maximumAliveEnemies = 24;
@@ -52,6 +53,7 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private float coopSpawnIntervalMultiplier = 1f;
     [SerializeField] private int coopExtraEnemiesPerSpawn = 0;
     [SerializeField] private float coopEnemyHealthMultiplier = 1.4f;
+    [SerializeField, Min(1f)] private float coopBossHealthMultiplier = 1.9f;
 
     [Header("Spawn Distance")]
     [SerializeField] private float minSpawnDistanceFromPlayer = 8f;
@@ -502,6 +504,8 @@ public class SpawnManager : MonoBehaviour
 
             // 생존 수 제한으로 미뤄진 레벨 해금 스폰을 일반 스폰보다 먼저 재시도
             TrySpawnUnlockEnemies();
+            // 보스전은 남아 있는 적만 유지하고 일반 증원을 중단한다.
+            if (victoryBoss != null) yield break;
 
             for (int i = 0; i < GetCurrentEnemiesPerSpawn(); i++)
             {
@@ -643,7 +647,8 @@ public class SpawnManager : MonoBehaviour
             enemy = CombatSpawnPool.For(NetworkManager.Singleton.gameObject).Rent(prefab, position, rotation);
             SceneManager.MoveGameObjectToScene(enemy, networkMapScene);
             if (IsCoop && enemy.TryGetComponent(out EnemyHealth health))
-                health.ApplyHealthMultiplier(coopEnemyHealthMultiplier);
+                health.ApplyHealthMultiplier(enemy.TryGetComponent<BossEnemyAttack>(out _)
+                    ? coopBossHealthMultiplier : coopEnemyHealthMultiplier);
             // 맵 씬 제거 시 함께 소멸하는 네트워크 적
             enemy.GetComponent<NetworkObject>().Spawn(true);
         }
@@ -937,7 +942,7 @@ public class SpawnManager : MonoBehaviour
         difficultyStepDuration = Mathf.Max(1f, difficultyStepDuration);
         spawnIntervalDecreasePerStep = Mathf.Max(0f, spawnIntervalDecreasePerStep);
         minimumSpawnInterval = Mathf.Clamp(minimumSpawnInterval, 0.1f, enemySpawnInterval);
-        extraEnemyEverySteps = Mathf.Max(1, extraEnemyEverySteps);
+        extraEnemyEverySteps = Mathf.Max(0, extraEnemyEverySteps);
         maxEnemiesIncreasePerStep = Mathf.Max(0, maxEnemiesIncreasePerStep);
         maximumAliveEnemies = Mathf.Max(maxAliveEnemies, maximumAliveEnemies);
         minSpawnDistanceFromPlayer = Mathf.Max(0f, minSpawnDistanceFromPlayer);

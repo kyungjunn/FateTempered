@@ -50,11 +50,13 @@ public sealed partial class LanRoomScenario : MonoBehaviour
     {
         string[] args = Environment.GetCommandLineArgs();
         string role = Argument(args, "--lan-test-role");
-        if (role != "host" && role != "client" && role != "probe") return;
+        bool balance = Array.IndexOf(args, "--lan-test-balance") >= 0;
+        if (role != "host" && role != "client" && role != "probe" && !(balance && role == "solo")) return;
         if (FindFirstObjectByType<LanRoomScenario>() != null) return;
         var runner = new GameObject("LanRoomScenario").AddComponent<LanRoomScenario>();
         DontDestroyOnLoad(runner.gameObject);
         runner.host = role == "host";
+        runner.balanceTest = balance;
         runner.crowdTest = Array.IndexOf(args, "--lan-test-crowd") >= 0;
         runner.runProbes = Array.IndexOf(args, "--lan-test-probes") >= 0;
         runner.augmentUiOnly = Array.IndexOf(args, "--lan-test-augment-ui") >= 0;
@@ -123,6 +125,7 @@ public sealed partial class LanRoomScenario : MonoBehaviour
         Require(SpawnDifficulty.Step(true, 59, 60) == 0 && SpawnDifficulty.Step(true, 60, 60) == 1 &&
             SpawnDifficulty.Step(false, 120, 60) == 0, "Difficulty changes at the step boundary.");
         Require(SpawnDifficulty.Count(3, 1, 3, 1) == 3 && SpawnDifficulty.Count(3, 1, 3, 0) == 2 &&
+            SpawnDifficulty.Count(20, 2, 0, 0) == 2 &&
             SpawnDifficulty.Cap(true, 20, 14, 2, 28, 1.6f) == 45 &&
             Mathf.Approximately(SpawnDifficulty.Interval(true, 20, 4.5f, 0.4f, 2.2f, 0.75f), 1.65f),
             "Co-op count, interval and cap match the configured scaling.");
@@ -137,6 +140,14 @@ public sealed partial class LanRoomScenario : MonoBehaviour
     {
         VerifyGameplayRules();
         yield return Wait(() => Session != null, "NetworkEntry session startup");
+        if (balanceTest && report.role == "solo")
+        {
+            SceneManager.LoadScene("InGame", LoadSceneMode.Single);
+            yield return Wait(() => GameManager.Instance != null && GameManager.Instance.IsActiveSession &&
+                GameManager.Instance.CurrentPlayer != null, "offline balance startup", 100);
+            yield return MeasureBalance(false);
+            yield break;
+        }
         Click("GameStartButton");
         yield return Wait(() => Session.State == NetworkGameSessionState.Browsing, "browser");
         int firstCycle = augmentUiOnly ? 3 : 1;
@@ -242,6 +253,11 @@ public sealed partial class LanRoomScenario : MonoBehaviour
             int listeners = 0;
             foreach (var listener in FindObjectsByType<AudioListener>(FindObjectsSortMode.None)) if (listener.enabled) listeners++;
             Require(listeners == 1, "Exactly one active audio listener.");
+            if (balanceTest)
+            {
+                yield return MeasureBalance(true);
+                yield break;
+            }
             var level = player.GetComponent<PlayerLevelSystem>();
             if (host)
             {

@@ -204,17 +204,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossEnemyAttack
   stats: {fileID: 11400000, guid: 2c74d12a3e1747f086a40c87b4dfcb0d, type: 2}
-  attackDamage: 10
+  attackDamage: 8
   attackRange: 3.6
-  attackCooldown: 3.2
+  attackCooldown: 4.2
   fallbackHitDelay: 0.55
   useFallbackHitDelay: 1
   bossStats: {fileID: 11400000, guid: 2c74d12a3e1747f086a40c87b4dfcb0d, type: 2}
   strongAttackDamage: 24
   strongAttackRadius: 6.5
   strongAttackChance: 0.35
-  strongAttackCooldown: 4.2
-  strongAttackMinInterval: 7
+  strongAttackCooldown: 5.6
+  strongAttackMinInterval: 9
   strongAttackFallbackHitDelay: 2.15
   attackFacingAngle: 25
   strongAttackTargetLayers:
@@ -238,7 +238,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   stats: {fileID: 11400000, guid: 2c74d12a3e1747f086a40c87b4dfcb0d, type: 2}
-  maxHealth: 300
+  maxHealth: 1500
   expReward: 500
   destroyDelay: 3
 --- !u!114 &8302015375107000007

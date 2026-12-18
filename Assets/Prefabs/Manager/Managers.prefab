@@ -148,16 +148,21 @@ MonoBehaviour:
   spawnAllEnemyPointsOnStart: 1
   initialEnemyCount: 0
   enableEnemyAutoSpawn: 1
-  enemySpawnInterval: 5
+  enemySpawnInterval: 6.75
   enemiesPerSpawn: 2
-  maxAliveEnemies: 16
+  maxAliveEnemies: 6
   enableDynamicDifficulty: 1
-  difficultyStepDuration: 60
-  spawnIntervalDecreasePerStep: 0.4
-  minimumSpawnInterval: 2.5
-  extraEnemyEverySteps: 3
-  maxEnemiesIncreasePerStep: 2
-  maximumAliveEnemies: 24
+  difficultyStepDuration: 120
+  spawnIntervalDecreasePerStep: 0.2
+  minimumSpawnInterval: 5.5
+  extraEnemyEverySteps: 0
+  maxEnemiesIncreasePerStep: 1
+  maximumAliveEnemies: 10
+  coopMaxAliveMultiplier: 1.2
+  coopSpawnIntervalMultiplier: 0.94
+  coopExtraEnemiesPerSpawn: 0
+  coopEnemyHealthMultiplier: 1.4
+  coopBossHealthMultiplier: 1.9
   minSpawnDistanceFromPlayer: 8
   maxSpawnDistanceFromPlayer: 60
   spawnPointPickAttempts: 12

@@ -17,7 +17,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 // 명시적 개발 빌드 실행 인자 전용 · 일반 시작 경로 제외
-public sealed class LanRoomScenario : MonoBehaviour
+public sealed partial class LanRoomScenario : MonoBehaviour
 {
     [Serializable]
     private sealed class Report
@@ -66,6 +66,7 @@ public sealed class LanRoomScenario : MonoBehaviour
             return;
         }
         Directory.CreateDirectory(runner.directory);
+        LocalPlayerProfile.UseScenarioProfile(role);
         Application.runInBackground = true;
         runner.routines.Push(role == "probe" ? runner.ProbeAdmissions() : runner.Run());
     }
@@ -160,7 +161,6 @@ public sealed class LanRoomScenario : MonoBehaviour
             else
             {
                 yield return Wait(() => MarkExists("host-lobby", cycle), "host advertising");
-                // 동일 기기 설정 공유 · 입장 전후 저장 순서 분리
                 SetInput("ProfileNameInput", "TestGuest");
                 Click("SaveProfileButton");
                 yield return Wait(() => JoinButton(roomName) != null, "LAN room discovery", 45);
@@ -221,6 +221,8 @@ public sealed class LanRoomScenario : MonoBehaviour
                     !SceneManager.GetSceneByName("TeamLobby").isLoaded,
                     "Shared failed start drains every player and owned scene.");
                 yield return Screenshot(cycle, "failed-start");
+                // 의도한 스폰 실패의 개발 콘솔이 다음 회차의 버튼과 화면을 가리지 않게 한다.
+                Debug.developerConsoleVisible = false;
                 Mark(host ? "host-failure-drained" : "guest-failure-drained", cycle, "drained");
                 yield return Wait(() => MarkExists(host ? "guest-failure-drained" : "host-failure-drained", cycle),
                     "both peers drained failed start");
@@ -252,6 +254,10 @@ public sealed class LanRoomScenario : MonoBehaviour
                 level.AddExp(500);
                 Require(level.currentExp == xp, "Client XP mutation rejected.");
             }
+            // 양쪽이 초기 상태를 검사하기 전에는 증강 지급 등 전투 상태를 변경하지 않는다.
+            Mark(host ? "host-world-ready" : "guest-world-ready", cycle, "ready");
+            yield return Wait(() => MarkExists(host ? "guest-world-ready" : "host-world-ready", cycle),
+                "both peers verified initial combat state");
             if (cycle == 6)
             {
                 if (host)
@@ -332,6 +338,11 @@ public sealed class LanRoomScenario : MonoBehaviour
         int startExp = local.currentExp;
         Mark(host ? "host-enemy-baseline" : "guest-enemy-baseline", 1, startLevel + ":" + startExp);
 
+        var spawned = NetworkManager.Singleton.SpawnManager.SpawnedObjects;
+        NetworkObject victim;
+        ulong victimId;
+        int maxHealth;
+        GameObject prefab = null;
         if (host)
         {
             yield return Wait(() => MarkExists("guest-enemy-baseline", 1), "guest XP baseline");
@@ -349,15 +360,27 @@ public sealed class LanRoomScenario : MonoBehaviour
             EnemyHealth target = null;
             foreach (EnemyHealth candidate in FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None))
                 if (candidate.CurrentHealth > 12 && candidate.GetComponent<EnemyHealthBar>() != null &&
-                    candidate.GetComponent<EnemyAI>() != null && candidate.ExpReward > 0) { target = candidate; break; }
-            Require(target != null, "A living hostile enemy exists.");
+                    candidate.GetComponent<EnemyAI>() != null && candidate.ExpReward > 0 &&
+                    candidate.TryGetComponent<CombatPoolMember>(out _)) { target = candidate; break; }
+            Require(target != null, "A living pooled hostile enemy exists.");
             var agent = target.GetComponent<UnityEngine.AI.NavMeshAgent>();
             Vector3 hostPos = GameManager.Instance.CurrentPlayer.transform.position;
             if (UnityEngine.AI.NavMesh.SamplePosition(hostPos + Vector3.right * 4f, out var hit, 6f, agent.areaMask))
                 agent.Warp(hit.position);
             guestObject.transform.position = target.transform.position + Vector3.forward * 3f;
 
-            Mark("feedback-target", 1, target.GetComponent<NetworkObject>().NetworkObjectId.ToString());
+            victim = target.GetComponent<NetworkObject>();
+            victimId = victim.NetworkObjectId;
+            maxHealth = target.MaxHealth;
+            foreach (var entry in NetworkManager.Singleton.NetworkConfig.Prefabs.Prefabs)
+                if (entry.Prefab != null && entry.Prefab.TryGetComponent(out NetworkObject source) &&
+                    source.PrefabIdHash == victim.PrefabIdHash)
+                {
+                    prefab = entry.Prefab;
+                    break;
+                }
+            Require(prefab != null, "The victim has a registered network prefab.");
+            Mark("feedback-target", 1, victimId.ToString());
             yield return VerifyHitFeedback(target, hostDealer, guestDealer);
             var aggro = target.GetComponent<EnemyAggro>();
             Require(aggro.Contributors.Count == 2, "Both attackers recorded as contributors.");
@@ -370,20 +393,46 @@ public sealed class LanRoomScenario : MonoBehaviour
             Require(Gained(local, hostLvl, hostExp, reward) && Gained(guestLevel, guestLvl, guestExp, reward),
                 "Both contributors receive the full reward on the server.");
             Mark("enemy-shared-kill", 1, reward.ToString());
-            yield return Wait(() => target == null, "dead enemy despawns", 10);
         }
         else
         {
             yield return Wait(() => MarkExists("feedback-target", 1), "shared feedback target");
-            ulong id = ulong.Parse(File.ReadAllText(Path.Combine(directory, "feedback-target-1")));
-            var spawned = NetworkManager.Singleton.SpawnManager.SpawnedObjects;
-            yield return Wait(() => spawned.ContainsKey(id), "feedback target replicated");
-            yield return VerifyHitFeedback(spawned[id].GetComponent<EnemyHealth>(), null, null);
+            victimId = ulong.Parse(File.ReadAllText(Path.Combine(directory, "feedback-target-1")));
+            yield return Wait(() => spawned.ContainsKey(victimId), "feedback target replicated");
+            victim = spawned[victimId];
+            maxHealth = victim.GetComponent<EnemyHealth>().MaxHealth;
+            yield return VerifyHitFeedback(victim.GetComponent<EnemyHealth>(), null, null);
             yield return Wait(() => MarkExists("enemy-shared-kill", 1), "server shared kill", 30);
             int reward = int.Parse(File.ReadAllText(Path.Combine(directory, "enemy-shared-kill-1")));
             yield return Wait(() => Gained(local, startLevel, startExp, reward), "client XP replicated from shared kill", 10);
         }
-        Record((host ? "host" : "guest") + " network enemy, aggro and shared XP verified");
+        // 풀에 반환된 객체는 남아 있고, 재대여되면 다른 스폰 ID를 가진다.
+        yield return Wait(() => !spawned.ContainsKey(victimId), "shared enemy network ID removed", 10);
+        Require(victim != null && victim.TryGetComponent<CombatPoolMember>(out _) &&
+            (victim.IsSpawned ? victim.NetworkObjectId != victimId : !victim.gameObject.activeSelf),
+            "Both peers retain the victim in the pool or reuse it under a new ID.");
+        Mark(host ? "host-returned" : "guest-returned", 1, "returned");
+        yield return Wait(() => MarkExists(host ? "guest-returned" : "host-returned", 1), "both peers saw despawn");
+        if (host)
+        {
+            if (!victim.IsSpawned)
+                Require(SpawnManager.Instance.SpawnReinforcement(prefab) == victim.gameObject,
+                    "Server reuses the same enemy instance for a reinforcement.");
+            Mark("respawn-id", 1, victim.NetworkObjectId.ToString());
+        }
+        yield return Wait(() => MarkExists("respawn-id", 1), "server assigned reinforcement ID");
+        ulong nextId = ulong.Parse(File.ReadAllText(Path.Combine(directory, "respawn-id-1")));
+        yield return Wait(() => spawned.ContainsKey(nextId), "reinforcement replicated", 10);
+        Require(nextId != victimId && spawned[nextId] == victim && victim.IsSpawned && victim.gameObject.activeSelf,
+            "Each peer reuses its original instance under the same new network ID.");
+        var restored = victim.GetComponent<EnemyHealth>();
+        var restoredAgent = victim.GetComponent<UnityEngine.AI.NavMeshAgent>();
+        Require(!restored.IsDead && restored.CurrentHealth == maxHealth && restored.MaxHealth == maxHealth &&
+            victim.GetComponent<Collider>().enabled && victim.GetComponent<EnemyAggro>().Contributors.Count == 0,
+            "Reused enemy restores co-op HP, collision and empty damage history.");
+        Require(victim.GetComponent<EnemyAI>().enabled == host && restoredAgent.enabled == host &&
+            (!host || restoredAgent.isOnNavMesh), "Reused enemy keeps server-only navigation.");
+        Record($"shared XP and enemy reuse verified: {victimId} -> {nextId}, HP {restored.CurrentHealth}/{maxHealth}");
     }
 
     private IEnumerator VerifyHitFeedback(EnemyHealth target, PlayerDamageDealer hostDealer, PlayerDamageDealer guestDealer)
@@ -787,9 +836,22 @@ public sealed class LanRoomScenario : MonoBehaviour
                     {
                         target.transform.position = ninja.transform.position;
                         target.ApplyHealthMultiplier(100f);
-                        target.gameObject.AddComponent<SphereCollider>().radius = 6f;
+                        // 궤도 전체를 덮되 중앙의 플레이어 Rigidbody를 밀어내지 않는다.
+                        var contact = target.gameObject.AddComponent<SphereCollider>();
+                        contact.isTrigger = true;
+                        contact.radius = 6f;
                         int before = target.CurrentHealth;
-                        yield return Wait(() => target.CurrentHealth < before, "Orbiting flame deals contact damage");
+                        var overlaps = new List<EnemyHealth>();
+                        yield return Wait(() =>
+                        {
+                            foreach (var effect in effects)
+                            {
+                                effect.GetEnemies(overlaps);
+                                if (!overlaps.Contains(target)) return false;
+                            }
+                            return true;
+                        }, "both server flames overlap the target", 5);
+                        yield return Wait(() => target.CurrentHealth < before, "Orbiting flame deals contact damage", 5);
                     }
                     finally { Destroy(target.gameObject); }
                     Mark("aura-contact", 6, "hit");
@@ -1741,7 +1803,15 @@ public sealed class LanRoomScenario : MonoBehaviour
         Record("input " + name + " = " + value);
     }
 
-    private void Mark(string name, int cycle, string value) => File.WriteAllText(Path.Combine(directory, name + "-" + cycle), value);
+    // 프로세스 간 완료 신호 · 임시 파일 저장 후 원자적 교체
+    private void Mark(string name, int cycle, string value)
+    {
+        string path = Path.Combine(directory, name + "-" + cycle);
+        string pending = path + ".tmp";
+        File.WriteAllText(pending, value);
+        if (File.Exists(path)) File.Replace(pending, path, null);
+        else File.Move(pending, path);
+    }
     private bool MarkExists(string name, int cycle) => File.Exists(Path.Combine(directory, name + "-" + cycle));
     private void Record(string value)
     {

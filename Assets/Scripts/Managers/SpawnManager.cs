@@ -514,7 +514,7 @@ public class SpawnManager : MonoBehaviour
         return SpawnReinforcement(PickEnemyPrefab(false)) != null;
     }
 
-    private GameObject SpawnReinforcement(GameObject prefab)
+    internal GameObject SpawnReinforcement(GameObject prefab)
     {
         if (!CanRunEnemySpawning || prefab == null || enemySpawnPoints.Count == 0) return null;
         if (spawnLayout == null) return SpawnEnemyAt(PickEnemySpawnPoint(), prefab);

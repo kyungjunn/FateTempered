@@ -10,7 +10,12 @@ public static class LocalPlayerProfile
     public const string DefaultDisplayName = "Player";
 
     // 저장 키와 이름별 유니코드 스칼라·UTF-8 바이트 상한
-    private const string DisplayNamePreferenceKey = "local_player_profile.display_name.v1";
+    private static string DisplayNamePreferenceKey { get; set; } = "local_player_profile.display_name.v1";
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    // 동일 기기 테스트 · 실사용자와 호스트·게스트 이름 분리
+    internal static void UseScenarioProfile(string role) =>
+        DisplayNamePreferenceKey = "lan_scenario.display_name." + role;
+#endif
     private const int DisplayNameScalarLimit = 24;
     private const int DisplayNameUtf8Limit = 64;
     private const int RoomNameScalarLimit = 32;

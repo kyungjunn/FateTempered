@@ -11,6 +11,7 @@ public sealed class NinjaFlameMark : MonoBehaviour
     private float nextTick;
     private bool marked;
 
+    // 시전자별 화염 표식 갱신 · 지속시간 연장
     internal static void Refresh(EnemyHealth enemy, PlayerSkillController caster, int burn, bool mark)
     {
         if ((!mark && burn <= 0) || enemy.IsDead) return;
@@ -28,6 +29,7 @@ public sealed class NinjaFlameMark : MonoBehaviour
         effect.burnDamage = burn;
     }
 
+    // 유효한 표식 한 번만 소비
     internal static bool Consume(EnemyHealth enemy, PlayerSkillController caster)
     {
         var effect = Find(enemy, caster);

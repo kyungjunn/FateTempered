@@ -138,6 +138,7 @@ public class AugmentManager : MonoBehaviour
         return AugmentDraw.Fill(pool, result, optionCount, Random.Range);
     }
 
+    // 선택 직전 후보 재검사 · 이전 카드 입력 차단
     private static bool IsCurrentChoice(GameObject player, int ticket, AugmentSO card)
     {
         var choices = player.GetComponent<PlayerLevelSystem>()?.Choices;

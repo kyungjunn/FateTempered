@@ -68,6 +68,7 @@ public class EnemyAI : MonoBehaviour
         ApplyStatsToAgent();
     }
 
+    // 포위 슬롯 반납 · 추적·순찰 대기 시간 초기화
     internal void ResetForReuse(Vector3 origin)
     {
         ReleaseSlot();

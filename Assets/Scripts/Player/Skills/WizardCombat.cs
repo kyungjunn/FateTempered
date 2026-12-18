@@ -4,7 +4,7 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.AI;
 
-// Runtime ownership for the wizard's independently tunable Q/E/R effects.
+// 마법사 스킬별 실행 상태·효과 수명 관리
 [RequireComponent(typeof(WizardSkillTargeting))]
 public sealed class WizardCombat : MonoBehaviour
 {
@@ -131,7 +131,7 @@ public sealed class WizardCombat : MonoBehaviour
         }
     }
 
-    // Includes synchronous final-blast damage, but not its lingering visual.
+    // 최종 폭발 피해까지 포함 · 남은 시각 연출 제외
     public bool IsUltimateActive =>
         isActiveAndEnabled && overdrive != null && !overdrive.Cancelled && !IsOwnerDead();
 
@@ -256,6 +256,7 @@ public sealed class WizardCombat : MonoBehaviour
         ClearPreparedResonanceCast();
     }
 
+    // 서버 설치 요청 검증 · 유효 지면과 시전 거리 확인
     public bool TryPrepareNetworkResonanceCast(WizardSkillSO skill, Vector3 candidate)
     {
         ClearPreparedResonanceCast();
@@ -269,7 +270,7 @@ public sealed class WizardCombat : MonoBehaviour
         if (offset.sqrMagnitude > skill.ResonanceFieldRange * skill.ResonanceFieldRange)
             return false;
 
-        // The request names a surface point, not an arbitrary point above/below the map.
+        // 지면 좌표 요청만 허용 · 맵 상하 임의 지점 제외
         RaycastHit nearest = default;
         float nearestDistance = float.PositiveInfinity;
         foreach (RaycastHit hit in Physics.RaycastAll(candidate + Vector3.up * 0.5f,
@@ -385,6 +386,7 @@ public sealed class WizardCombat : MonoBehaviour
         return true;
     }
 
+    // 중력핵 이동 → 충돌 → 흡인과 폭발
     private IEnumerator RunGravityCore(WizardSkillSO skill, Vector3 position, Vector3 direction)
     {
         WizardSkillVisual coreVisual = CreateVisual(gravityCorePrefab, "WizardGravityCore",
@@ -597,7 +599,7 @@ public sealed class WizardCombat : MonoBehaviour
 
     private IEnumerator CleanupBurst(WizardSkillVisual visual)
     {
-        // Particle lifetime owns the tail, with a bound for malformed assets.
+        // 파티클 잔여 수명 대기 · 잘못된 에셋 대비 최대 시간 제한
         float endTime = Time.time + 12f;
         yield return null;
         while (visual != null && visual.IsAlive() && Time.time < endTime)
@@ -623,7 +625,7 @@ public sealed class WizardCombat : MonoBehaviour
         if (!TryFindNearestPlacementSurface(aimRay, aimCamera.farClipPlane, out RaycastHit nearest))
             return false;
 
-        // A hit remains visible even when its slope or surrounding surface prevents placement.
+        // 경사·주변 지형으로 설치가 막혀도 명중 효과는 표시
         groundPosition = nearest.point;
         groundNormal = nearest.normal.normalized;
         Vector3 flatOffset = groundPosition - owner.transform.position;
@@ -784,6 +786,7 @@ public sealed class WizardCombat : MonoBehaviour
     internal static bool HasAgentControl(NavMeshAgent agent) =>
         controlledAgents.ContainsKey(agent) || activeSlowControls.ContainsKey(agent);
 
+    // 중복 흡인 참조 수 누적 · 첫 제어 시 이동 상태 보관
     private void AcquirePull(NavMeshAgent agent, EnemyHealth enemy, HashSet<NavMeshAgent> pulledAgents)
     {
         if (!pulledAgents.Add(agent))
@@ -888,6 +891,7 @@ public sealed class WizardCombat : MonoBehaviour
         pulledAgents.Clear();
     }
 
+    // 마지막 흡인 종료 · 생존한 적의 이동 제어 복구
     private void ReleasePull(NavMeshAgent agent)
     {
         if (object.ReferenceEquals(agent, null) ||
@@ -939,7 +943,7 @@ public sealed class WizardCombat : MonoBehaviour
             RefreshOverchargeExtension(activeOverdrive);
         }
 
-        // Finish every field's hit even if an earlier kill opened the paused level-up UI.
+        // 처치로 레벨업 화면이 열려도 이번 공명장 타격은 모두 처리
         if (damageType != PlayerDamageType.BasicAttack)
             return;
 
@@ -956,7 +960,7 @@ public sealed class WizardCombat : MonoBehaviour
             if (offset.sqrMagnitude > field.Radius * field.Radius)
                 continue;
 
-            // Reserve this field's independent cooldown before re-entrant damage callbacks.
+            // 피해 콜백 재진입 전 장판별 재사용 시간 선점
             field.NextResonanceTime = Time.time + field.ResonanceCooldown;
             float radius = field.ResonanceRadius * (1f + Mathf.Max(0f,
                 GetCombatAugmentValue(PlayerCombatAugmentEffect.WizardResonanceRadius, field.Skill)));
@@ -1009,6 +1013,7 @@ public sealed class WizardCombat : MonoBehaviour
         }
     }
 
+    // 공명장 개수 상한 · 초과한 장판 회수
     private void EnforceResonanceFieldCapacity()
     {
         int extraFields = Mathf.Max(0, Mathf.RoundToInt(GetCombatAugmentValue(
@@ -1045,8 +1050,8 @@ public sealed class WizardCombat : MonoBehaviour
                 field.Center + Vector3.up * 0.04f, field.Radius / 2f);
     }
 
-    // Practical authoring radii: circle 3, vortex/slash 4, hit 2, final 5 units.
-    // Portal is reduced to a compact core; body aura retains its authored size.
+    // 제작 기준 반경 · 원형 3, 소용돌이·참격 4, 타격 2, 최종 폭발 5
+    // 포털은 핵 크기로 축소 · 캐릭터 오라는 원본 크기 유지
     private WizardSkillVisual CreateVisual(GameObject prefab, string objectName,
         Vector3 position, float scale, bool continuous, Transform parent = null)
     {
@@ -1166,6 +1171,7 @@ public sealed class WizardCombat : MonoBehaviour
         Destroy(visualObject);
     }
 
+    // 사망·세션 종료 시 활성 효과 일괄 정리
     private void CancelAllEffects()
     {
         GetComponent<WizardSkillTargeting>()?.CancelPreview();
@@ -1376,6 +1382,7 @@ public sealed class WizardCombat : MonoBehaviour
             ApplyCompositeSlow(agent, control);
     }
 
+    // 감속 중 외부 속도 변화 보존 · 기준 속도 역산
     private static void PreserveExternalSpeedChanges(NavMeshAgent agent, SlowControl control)
     {
         if (agent == null || Mathf.Approximately(agent.speed, control.AppliedSpeed) ||
@@ -1411,6 +1418,7 @@ public sealed class WizardCombat : MonoBehaviour
             activeSlowControls.Remove(destroyedSlowAgents[i]);
     }
 
+    // 과충전 연장 시간과 누적 상한 반영
     private void RefreshOverchargeExtension(Overdrive state)
     {
         if (!NetworkAuthority.CanSimulate(gameObject) ||

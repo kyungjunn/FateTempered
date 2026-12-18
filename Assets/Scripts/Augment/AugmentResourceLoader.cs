@@ -40,6 +40,7 @@ public class AugmentResourceLoader : MonoBehaviour
         if (instance == this) instance = null;
     }
 
+    // 이전 리소스 해제 완료 후 재사용
     public IEnumerator WaitForRelease()
     {
         while (IsReleasing) yield return null;

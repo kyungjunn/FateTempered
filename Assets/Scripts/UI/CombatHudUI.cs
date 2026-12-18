@@ -87,6 +87,7 @@ public sealed class CombatHudUI : MonoBehaviour
         ultimateFill.color = recast || (gauge != null && gauge.IsFull) ? Ready : Charging;
     }
 
+    // 스킬 슬롯별 사용 가능 상태와 대기 시간 갱신
     private void RefreshSkills()
     {
         // 컨트롤러의 남은 시간/채널링 상태를 각 스킬 슬롯에 전달.

@@ -10,6 +10,7 @@ public sealed class AugmentChoiceRewardSO : QuestRewardSO
         && GameManager.Instance != null
         && GameManager.Instance.IsActiveSession
         && GameManager.Instance.CurrentPlayer == player;
+    // 보상으로 개인 증강 선택권 지급
     protected override float Grant(GameObject player)
     {
         player.GetComponent<PlayerLevelSystem>().GrantChoices(amount);

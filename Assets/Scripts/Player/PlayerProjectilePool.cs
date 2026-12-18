@@ -51,12 +51,14 @@ public sealed class PlayerProjectilePool : MonoBehaviour
     private static PlayerProjectilePool On(GameObject owner) =>
         owner.TryGetComponent(out PlayerProjectilePool pool) ? pool : owner.AddComponent<PlayerProjectilePool>();
 
+    // 네트워크 세션은 매니저 공유 · 오프라인은 공격자별 분리
     public static PlayerProjectilePool GetOrCreate(PlayerDamageDealer dealer)
     {
         var network = dealer.GetComponent<NetworkObject>();
         return On(network != null && network.IsSpawned ? network.NetworkManager.gameObject : dealer.gameObject);
     }
 
+    // 프리팹별 네트워크 생성·반환 경로 통일
     public static void Register(NetworkManager manager)
     {
         var pool = On(manager.gameObject);

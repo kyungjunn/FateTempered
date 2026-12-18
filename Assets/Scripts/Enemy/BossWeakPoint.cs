@@ -39,6 +39,7 @@ public class BossWeakPoint : MonoBehaviour, IDirectionalDamageable
         return enemyHealth.ApplyDamage(finalDamage).actualDamage;
     }
 
+    // 공격 출발점 기준 후방 약점 판정
     private bool IsRearAttack(Vector3 attackSourcePosition)
     {
         Vector3 directionToAttacker = attackSourcePosition - transform.position;

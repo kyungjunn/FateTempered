@@ -29,6 +29,7 @@ public class FireAuraHitbox : MonoBehaviour
         }
     }
 
+    // 다중 콜라이더 접촉 수 누적 · 적 단위 집계
     private void OnTriggerEnter(Collider other)
     {
         EnemyHealth enemy = other.GetComponentInParent<EnemyHealth>();
@@ -41,6 +42,7 @@ public class FireAuraHitbox : MonoBehaviour
         contactCounts[enemy] = count + 1;
     }
 
+    // 마지막 콜라이더 이탈 시 대상 제외
     private void OnTriggerExit(Collider other)
     {
         EnemyHealth enemy = other.GetComponentInParent<EnemyHealth>();

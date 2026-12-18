@@ -53,6 +53,7 @@ public class EnemyHealthBar : MonoBehaviour
         SetVisible(!showOnlyWhenDamaged && enemyHealth != null && !enemyHealth.IsDead);
     }
 
+    // 재대여 대비 체력 이벤트 해제 · 잔상 제거
     private void OnDisable()
     {
         if (enemyHealth != null)

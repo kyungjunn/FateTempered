@@ -47,6 +47,7 @@ public sealed class QuestRewardPoolSO : ScriptableObject
         return true;
     }
 
+    // 현재 대상에게 적용 가능한 보상만 추첨
     private static bool IsSelectable(QuestRewardEntry entry, Func<QuestRewardSO, bool> isEligible)
     {
         return entry.weight > 0 && entry.reward != null && entry.reward.IsValid

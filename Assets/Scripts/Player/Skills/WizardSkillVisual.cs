@@ -12,12 +12,13 @@ public enum WizardSkillVisualRole
     OverdriveFinal
 }
 
-// Appearance belongs to the prefab; runtime owns playback and cleanup only.
+// 외형은 프리팹에 보관 · 실행 중 재생과 정리 담당
 public sealed class WizardSkillVisual : MonoBehaviour
 {
     private ParticleSystem[] systems;
     private Material groundBoundaryMaterial;
 
+    // 이전 파티클 제거 · 추종형은 로컬 좌표로 재생
     public void Initialize(bool continuous, bool followsOwner)
     {
         systems = GetComponentsInChildren<ParticleSystem>(true);

@@ -22,6 +22,7 @@ public static class MatchFlowTests
         }
     }
 
+    // 쓰러짐·부활·전멸 시점별 경기 상태 검증
     [MenuItem("Tools/Validation/Match Flow Rules")]
     public static void Run()
     {

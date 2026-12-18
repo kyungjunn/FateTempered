@@ -33,6 +33,7 @@ public sealed class CombatSpawnPool : MonoBehaviour
             return clone;
         }
 
+        // 유휴 보관 상한 · 초과분만 파괴
         internal void Store(CombatPoolMember item)
         {
             if (free.Count < limit) free.Push(item);
@@ -47,6 +48,7 @@ public sealed class CombatSpawnPool : MonoBehaviour
 
     private readonly Dictionary<GameObject, Bucket> buckets = new();
 
+    // 전용 상태를 가진 보스·비전투 배회 개체 제외
     private static bool Supported(GameObject source) =>
         source.TryGetComponent<BatSonicProjectile>(out _) ||
         (source.TryGetComponent<EnemyAI>(out _) && source.TryGetComponent<EnemyHealth>(out _) &&
@@ -55,6 +57,7 @@ public sealed class CombatSpawnPool : MonoBehaviour
     internal static CombatSpawnPool For(GameObject owner) =>
         owner.TryGetComponent(out CombatSpawnPool pool) ? pool : owner.AddComponent<CombatSpawnPool>();
 
+    // 호스트·게스트 공통 프리팹별 생성·반환 핸들러
     internal static void Register(NetworkManager manager)
     {
         var pool = For(manager.gameObject);

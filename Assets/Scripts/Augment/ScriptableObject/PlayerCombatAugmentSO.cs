@@ -42,6 +42,7 @@ public sealed class PlayerCombatAugmentSO : SkillAugmentSO
     public float Value => value;
     public float SpreadDegrees => spreadDegrees;
 
+    // 캐릭터·대상 스킬 조건 검사
     public override bool IsAvailableFor(GameObject player)
     {
         if (player == null)
@@ -161,6 +162,7 @@ public sealed class PlayerCombatAugmentSO : SkillAugmentSO
         }
     }
 
+    // 마법사 증강별 선행 스킬 연결
     private static WizardSkillKind RequiredWizardSkillKind(PlayerCombatAugmentEffect candidate)
     {
         switch (candidate)

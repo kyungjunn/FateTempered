@@ -137,6 +137,7 @@ public sealed class NinjaUltimate : MonoBehaviour
         return true;
     }
 
+    // 궁극기 진행 중 재입력 처리
     public bool TryRecast()
     {
         if (!NetworkAuthority.CanSimulate(gameObject)) return false;
@@ -289,6 +290,7 @@ public sealed class NinjaUltimate : MonoBehaviour
         }
     }
 
+    // 폭풍 피해 · 같은 주기의 중복 타격 방지
     private void ApplyStormDamage(
         Vector3 dashStart,
         Vector3 dashEnd,
@@ -317,7 +319,7 @@ public sealed class NinjaUltimate : MonoBehaviour
         float buffedAttackDamage,
         HashSet<EnemyHealth> hitThisTick)
     {
-        // Read at application so removing the augment during the dash cancels the pending burst.
+        // 피해 적용 시 증강 재확인 · 돌진 도중 제거된 폭발 효과 취소
         float damageMultiplier = GetCombatAugmentValue(PlayerCombatAugmentEffect.UltimateEndBurst);
         if (damageMultiplier <= 0f || IsPlayerDead())
             return;
@@ -439,7 +441,7 @@ public sealed class NinjaUltimate : MonoBehaviour
 
     private float GetAugmentedStormRadius()
     {
-        // Sample live so removing the augment stops affecting pending storm ticks and burst radius.
+        // 매 타격 시 재계산 · 증강 제거를 다음 피해와 폭발 반경에 반영
         float baseRadius = SafeAtLeast(stormRadius, MinimumDistance, 2f);
         float rangeBonus = GetCombatAugmentValue(PlayerCombatAugmentEffect.UltimateStormRange);
         return SafeAtLeast(baseRadius * (1f + rangeBonus), MinimumDistance, baseRadius);

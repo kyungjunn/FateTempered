@@ -4,6 +4,7 @@ using UnityEngine;
 // 싱글·네트워크 공용 시뮬레이션 권위 판정
 public static class NetworkAuthority
 {
+    // 증강 선택 중 전투 입력 차단
     public static bool CanProcessCombatInput => IsCombatReady && !NetworkGameSession.IsAugmentSelectionPaused;
 
     // 오프라인·스폰 전 오브젝트·서버의 게임 상태 계산·기록 허용

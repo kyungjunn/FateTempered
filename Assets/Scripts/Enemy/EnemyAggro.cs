@@ -17,6 +17,7 @@ public sealed class EnemyAggro : MonoBehaviour
     public IReadOnlyList<PlayerDamageDealer> Contributors => contributors;
     public PlayerDamageDealer LastAttacker => lastAttacker;
 
+    // 이전 생명의 공격 기여자·도발 대상 제거
     internal void ResetForReuse()
     {
         contributors.Clear();
@@ -34,6 +35,7 @@ public sealed class EnemyAggro : MonoBehaviour
         lastHitTime = Time.time;
     }
 
+    // 재선택 대기 시간 · 잦은 표적 변경 억제
     public Transform SelectTarget(Vector3 from, float detectionRange)
     {
         PlayerHealth next = PickTarget(from, detectionRange);

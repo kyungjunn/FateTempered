@@ -9,5 +9,6 @@ public class StatAugmentSO : AugmentSO
     public AugmentType type;
     public float value;
 
+    // 카드 표기 · 증강명과 증가량
     public override string GetDisplayName() => $"{augmentName} +{value}";
 }

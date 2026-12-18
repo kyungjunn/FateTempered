@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 
+// 등급 가중치 80·19·1 · 일반과 희귀는 같은 추첨군
 internal static class AugmentDraw
 {
     public static List<AugmentSO> Fill(List<AugmentSO> pool, List<AugmentSO> result, int count,

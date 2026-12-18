@@ -87,6 +87,7 @@ public class EnemyAnimator : MonoBehaviour
         enemyAttack?.OnAttackHit();
     }
 
+    // 공격·피격 트리거 · 로컬 재생과 서버 복제 분기
     private void SetTrigger(int triggerHash)
     {
         if (animator == null)

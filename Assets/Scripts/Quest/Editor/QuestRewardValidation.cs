@@ -8,6 +8,7 @@ using Object = UnityEngine.Object;
 // 보상 추첨 및 지급 회귀 검증
 public static class QuestRewardValidation
 {
+    // 퀘스트 보상 지급 조건과 결과 검사
     [MenuItem("Tools/Quest/Validate Rewards")]
     public static void Run()
     {

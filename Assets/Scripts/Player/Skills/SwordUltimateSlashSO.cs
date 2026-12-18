@@ -235,6 +235,7 @@ public sealed class SwordUltimateSlashSO : PlayerSkillSO
         }
     }
 
+    // 궁극기 단발 파티클 · 소유자별 재사용
     private void SpawnVfx(PlayerSkillController owner, GameObject prefab,
         Vector3 position, Quaternion rotation, float scale)
     {

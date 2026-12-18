@@ -55,6 +55,7 @@ public sealed class SkillBurstPool : MonoBehaviour
     internal static SkillBurstPool For(GameObject owner) =>
         owner.TryGetComponent(out SkillBurstPool pool) ? pool : owner.AddComponent<SkillBurstPool>();
 
+    // 복제 허용 범위 · 트랜스폼과 파티클 구성만 허용
     private static bool IsParticleOnly(GameObject prefab)
     {
         foreach (var component in prefab.GetComponentsInChildren<Component>(true))
@@ -102,12 +103,14 @@ public sealed class SkillBurstPool : MonoBehaviour
         return item;
     }
 
+    // 로컬 재생 시간 만료 · 원격 효과는 서버 종료 신호 대기
     private void Update()
     {
         for (int i = active.Count - 1; i >= 0; --i)
             if (active[i].Object == null || Time.time >= active[i].Expires) Return(active[i]);
     }
 
+    // 끝 항목으로 빈칸 교체 · 목록 이동 비용 절감
     private void Return(Entry item)
     {
         int index = item.ActiveIndex;

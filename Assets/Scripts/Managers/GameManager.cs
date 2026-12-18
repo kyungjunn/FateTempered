@@ -112,6 +112,7 @@ public class GameManager : MonoBehaviour
         ReleasePendingMapActivation();
     }
 
+    // 중단된 씬 로드의 활성화 대기 해소
     private void ReleasePendingMapActivation()
     {
         // 씬 로드 취소 불가. 활성화 잠금만 해제.

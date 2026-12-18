@@ -102,7 +102,7 @@ public class PlayerStats : MonoBehaviour
         onStatsChanged?.Invoke();
     }
 
-    // Ability-owned temporary bonuses add independently to consumable buffs.
+    // 스킬별 임시 능력치와 소비 아이템 효과 독립 합산
     public void SetTemporaryBonus(object source, AugmentType type, float value)
     {
         if (source == null)
@@ -120,6 +120,7 @@ public class PlayerStats : MonoBehaviour
         onStatsChanged?.Invoke();
     }
 
+    // 효과 출처별 임시 능력치 회수
     public void RemoveTemporaryBonuses(object source)
     {
         if (source != null && sourcedTempBonus.Remove(source))

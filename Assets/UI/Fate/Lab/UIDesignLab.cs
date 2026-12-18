@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Lab-only bindings. No player, manager or network object is required.
+// UI 실험 전용 · 플레이어·매니저·네트워크 없이 실행
 public sealed class UIDesignLab : MonoBehaviour
 {
     public GameObject[] pages;
@@ -72,6 +72,7 @@ public sealed class UIDesignLab : MonoBehaviour
         Open(0);
     }
 
+    // 실험용 화면 전환 · 선택한 탭의 페이지 표시
     public void Open(int page)
     {
         if (transition != null) StopCoroutine(transition);
@@ -112,6 +113,7 @@ public sealed class UIDesignLab : MonoBehaviour
         label.SetText("{0} / 100", Mathf.Round(fill.fillAmount * 100));
     }
 
+    // 스킬 슬롯 재사용 대기 연출 미리보기
     private IEnumerator Cooldown(int slot)
     {
         if (!skills[slot].interactable) yield break;

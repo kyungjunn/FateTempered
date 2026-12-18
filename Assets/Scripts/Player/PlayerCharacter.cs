@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// 전사·닌자·마법사 구분 · 프리팹 선택 기준
 public enum PlayerCharacterId
 {
     Sword,

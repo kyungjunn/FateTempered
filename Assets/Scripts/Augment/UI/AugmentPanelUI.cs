@@ -69,6 +69,7 @@ public class AugmentPanelUI : MonoBehaviour
         submitNetworkChoice = submit;
     }
 
+    // 관전 카드 표시 · 선택 권한 분리
     internal void ShowObservedOffer(List<AugmentSO> augments, string playerName)
     {
         StopRoutines();

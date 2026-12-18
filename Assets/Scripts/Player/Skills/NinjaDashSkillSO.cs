@@ -82,6 +82,7 @@ public sealed class NinjaDashSkillSO : PlayerSkillSO
         }
     }
 
+    // 지형 충돌 지점까지 돌진 거리 제한
     private float GetTerrainLimitedDistance(PlayerSkillController owner, Vector3 direction)
     {
         // 플레이어 캡슐 크기로 전방 검사; 캡슐이 없으면 기존 거리 유지.

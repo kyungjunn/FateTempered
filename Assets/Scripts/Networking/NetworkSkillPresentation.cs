@@ -136,6 +136,7 @@ public sealed class NetworkSkillPresentation : NetworkBehaviour
         sender.PlayBurstRpc(item.EffectId, index, pose.position, pose.rotation, scale);
     }
 
+    // 활성 효과 식별자 제거 · 중복 종료 전송 차단
     internal void EndBurst(int id)
     {
         if (bursts.Remove(id) && IsSpawned && IsServer) RemoveSnapshotRpc(id);

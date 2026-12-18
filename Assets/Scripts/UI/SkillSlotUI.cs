@@ -17,6 +17,7 @@ public sealed class SkillSlotUI : MonoBehaviour
         progress.enabled = sprite != null;
     }
 
+    // 재사용 대기 시간 우선 · 충전형 스킬은 잔여 횟수 표시
     public void Refresh(float remaining, float duration, bool channeling, int charges, int maxCharges)
     {
         bool cooling = remaining > 0f;

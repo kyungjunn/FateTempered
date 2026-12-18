@@ -69,6 +69,7 @@ public static class EnemyCrowdValidation
         EditorApplication.ExitPlaymode();
     }
 
+    // 다수 적 접근 시 포위와 간격 유지 검증
     private static IEnumerator Validate()
     {
         var sources = new List<NavMeshBuildSource>

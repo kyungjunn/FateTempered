@@ -372,6 +372,7 @@ public class QuestManager : MonoBehaviour
         CurrentReward = default;
     }
 
+    // 퀘스트 전용 적 정리
     private void ClearEventMonster()
     {
         ClearEventBeacon();

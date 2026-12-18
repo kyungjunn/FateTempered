@@ -8,6 +8,7 @@ public static class EnemyTargetRegistry
 
     public static IReadOnlyList<PlayerHealth> Players => players;
 
+    // 플레이 세션 간 이전 표적 참조 제거
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {

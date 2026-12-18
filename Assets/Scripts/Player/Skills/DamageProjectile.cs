@@ -106,7 +106,7 @@ public sealed class DamageProjectile : MonoBehaviour
         }
     }
 
-    // Unity getters expose native-backed curves/gradients; a struct copy is not an immutable baseline.
+    // 네이티브 곡선·그라디언트 참조 분리 · 원본 설정 깊은 복사
     private static ParticleSystem.MinMaxCurve CopyCurve(ParticleSystem.MinMaxCurve value)
     {
         if (value.curveMin != null)
@@ -146,6 +146,7 @@ public sealed class DamageProjectile : MonoBehaviour
     private uint rentalVersion;
     internal bool Rented => bucket != null;
 
+    // 재대여 준비 · 이전 발사와 시각 상태 분리
     internal void BeginRental(PlayerProjectilePool.Bucket source, Vector3 position, Quaternion rotation)
     {
         rentalVersion++;
@@ -179,6 +180,7 @@ public sealed class DamageProjectile : MonoBehaviour
             if (snapshot.PlayOnAwake) snapshot.Particle.Play(false);
     }
 
+    // 투사체 반환 · 발사 상태 해제
     internal void EndRental()
     {
         CancelInvoke();

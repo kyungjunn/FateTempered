@@ -57,6 +57,7 @@ public class EnemyHealth : LivingEntity
         CurrentHealth = MaxHealth;
     }
 
+    // 처치 보상·사망 플래그·협동 체력 배율 초기화
     internal void ResetForReuse()
     {
         expAwarded = deathHandled = false;

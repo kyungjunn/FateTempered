@@ -45,7 +45,7 @@ public sealed class CardPresentation : MonoBehaviour, IPointerEnterHandler, IPoi
         option.descText.text = Number.Replace(data.description?.Trim() ?? "", $"<color=#{hex}>$0</color>");
         if (!Application.isPlaying || !isActiveAndEnabled) return;
         Refresh(false);
-        // A spectator may only see an offer briefly before the owner chooses.
+        // 관전 중 입장 애니메이션 생략 · 카드 즉시 표시
         if (!observing) Animate(restScale, entranceSeconds, true);
     }
 
@@ -55,6 +55,7 @@ public sealed class CardPresentation : MonoBehaviour, IPointerEnterHandler, IPoi
         Refresh();
     }
 
+    // 선택·포인터 상태에 맞춘 카드 강조
     public void Refresh(bool animate = true)
     {
         if (!isActiveAndEnabled || !Application.isPlaying) return;
@@ -73,6 +74,7 @@ public sealed class CardPresentation : MonoBehaviour, IPointerEnterHandler, IPoi
         motion = StartCoroutine(Tween(target, duration, entering));
     }
 
+    // 카드 상태 전환 애니메이션
     private IEnumerator Tween(Vector3 target, float duration, bool entering)
     {
         Vector3 start = entering ? restScale * .89f : transform.localScale;

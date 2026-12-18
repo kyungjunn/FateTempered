@@ -134,6 +134,7 @@ public sealed class NinjaHwaDunChannel : MonoBehaviour
         }
     }
 
+    // 화둔 유지 중 주기 피해 판정
     private void ApplyTickDamage()
     {
         // 현재 히트박스에 잡힌 적을 조회하고 각 적에게 틱 피해.

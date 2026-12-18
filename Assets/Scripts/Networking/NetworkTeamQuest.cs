@@ -27,6 +27,7 @@ internal sealed class NetworkTeamQuest : IDisposable
 
     public void Dispose() => EnemyHealth.OnEnemyKilled -= RecordKill;
 
+    // 현재 경기의 맵·세션 확인 → 목표 달성 시 팀 경험치 지급
     private void RecordKill(EnemyHealth enemy)
     {
         if (run.Completed || !NetworkGameSession.IsCombatRunning || enemy == null || enemy.gameObject.scene != map ||

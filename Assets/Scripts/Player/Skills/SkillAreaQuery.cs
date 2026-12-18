@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Reusable per-effect query: deduplicates compound hitboxes without dropping crowded targets.
+// 효과별 검색 버퍼 재사용 · 복합 충돌체 중복 제거
 public sealed class SkillAreaQuery
 {
     private Collider[] colliders = new Collider[32];
@@ -16,6 +16,7 @@ public sealed class SkillAreaQuery
         Array.Clear(colliders, 0, colliders.Length);
     }
 
+    // 범위 검색 버퍼 포화 시 두 배 확장 · 대상 누락 방지
     public IReadOnlyList<EnemyHealth> Collect(Vector3 center, float radius, int layers = ~0)
     {
         int count;
@@ -50,7 +51,7 @@ public sealed class SkillAreaQuery
         if (directTarget != null && !directTarget.IsDead && uniqueEnemies.Add(directTarget))
             enemies.Add(directTarget);
 
-        // Each effect owns its query so damage callbacks may safely query other effects.
+        // 효과별 검색 결과 분리 · 피해 콜백에서 다른 효과 재진입 허용
         for (int i = 0; i < enemies.Count; i++)
         {
             EnemyHealth enemy = enemies[i];

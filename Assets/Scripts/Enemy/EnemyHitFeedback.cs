@@ -73,6 +73,7 @@ public class EnemyHitFeedback : MonoBehaviour
         }
     }
 
+    // 피격 연출 중단 · 렌더러 색상 복구
     private void OnDisable()
     {
         if (flashRoutine != null)

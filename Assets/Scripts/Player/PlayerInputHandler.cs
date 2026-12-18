@@ -11,6 +11,7 @@ public class PlayerInputHandler : MonoBehaviour
 
     public PlayerLevelSystem levelSystem;
 
+    // 조작 중단 시 이동·시점·단발 입력 제거
     public void ClearInput()
     {
         MoveInput = Vector2.zero;

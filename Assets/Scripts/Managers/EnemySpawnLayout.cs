@@ -52,6 +52,7 @@ public sealed class EnemySpawnLayout : MonoBehaviour
         return false;
     }
 
+    // 주변 18m 이내 적 수가 가장 적은 생존자 우선
     private static PlayerHealth SelectPlayer(IReadOnlyList<GameObject> enemies)
     {
         var players = EnemyTargetRegistry.Players;
@@ -76,6 +77,7 @@ public sealed class EnemySpawnLayout : MonoBehaviour
         return selected;
     }
 
+    // 이동 가능 지점 투영 · 모든 생존자와의 최소 거리 보장
     private bool CanPlace(Vector3 candidate, Vector3 target, IReadOnlyList<GameObject> enemies,
         float minDistance, float maxDistance, float clearance, out Vector3 position)
     {

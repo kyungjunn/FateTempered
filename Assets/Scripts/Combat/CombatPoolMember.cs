@@ -17,6 +17,7 @@ public sealed class CombatPoolMember : MonoBehaviour
     private bool aiEnabled;
     private BatSonicProjectile wave;
 
+    // 최초 대여 · 충돌·이동 기본값 캐시
     internal void Bind(CombatSpawnPool.Bucket source)
     {
         bucket = source;
@@ -33,6 +34,7 @@ public sealed class CombatPoolMember : MonoBehaviour
         enabledAtBirth = System.Array.ConvertAll(colliders, c => c.enabled);
     }
 
+    // 중복 반환 차단 · 예약 호출과 화염 표식 정리
     internal void Return()
     {
         if (!rented) return;
@@ -53,6 +55,7 @@ public sealed class CombatPoolMember : MonoBehaviour
         bucket.Store(this);
     }
 
+    // 새 위치 기준 초기화 → 활성화 → 경로·속도 복구
     internal void Reactivate(Vector3 position, Quaternion rotation)
     {
         rented = true;

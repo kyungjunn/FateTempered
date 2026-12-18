@@ -96,6 +96,7 @@ public class BossHealthBar : MonoBehaviour
         }
     }
 
+    // 보스 체력 비율과 피해 잔상 동시 갱신
     private void RefreshTarget()
     {
         if (enemyHealth == null)

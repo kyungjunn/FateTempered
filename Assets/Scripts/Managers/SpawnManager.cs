@@ -884,6 +884,7 @@ public class SpawnManager : MonoBehaviour
         return count;
     }
 
+    // 풀 재대여 전 사망·비활성 개체와 원본 매핑 정리
     private void RemoveInactiveEnemies()
     {
         // Destroy 되었거나 사망 처리된 적은 생존 카운트에서 제거

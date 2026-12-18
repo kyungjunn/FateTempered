@@ -15,6 +15,7 @@ public abstract class QuestRewardSO : ScriptableObject
         return (health == null || !health.IsDead) && CanApplyTo(player);
     }
 
+    // 지급 조건 확인 · 실제 지급량 기록
     public QuestRewardResult Apply(GameObject player)
     {
         var result = new QuestRewardResult { reward = this };

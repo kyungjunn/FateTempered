@@ -34,5 +34,6 @@ public abstract class ItemBase : MonoBehaviour, IInteractable
         return $"{itemData.ItemName} 획득";
     }
 
+    // 아이템별 효과 구현 지점
     protected abstract void ApplyEffect(GameObject player);
 }

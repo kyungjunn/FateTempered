@@ -37,6 +37,7 @@ public sealed class AugmentInventoryUI : MonoBehaviour
         if (playerAugments != null) playerAugments.onSkillsChanged -= Refresh;
     }
 
+    // 플레이어별 증강 목록 연결
     public void Bind(GameObject player)
     {
         // 이전 플레이어 구독 해제 · 현재 목록 재연결

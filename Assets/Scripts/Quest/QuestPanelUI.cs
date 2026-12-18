@@ -97,6 +97,7 @@ public class QuestPanelUI : MonoBehaviour
         questManager = null;
     }
 
+    // 화면 재연결 시 진행 중인 퀘스트 복원
     private void RefreshFromManager()
     {
         if (questManager != null && questManager.State == QuestState.Active && questManager.CurrentQuest != null)
@@ -201,6 +202,7 @@ public class QuestPanelUI : MonoBehaviour
         hideResultRoutine = StartCoroutine(HideResultAfterDelay());
     }
 
+    // 성공·실패 안내 표시 시간 관리
     private IEnumerator HideResultAfterDelay()
     {
         yield return new WaitForSecondsRealtime(resultDuration);

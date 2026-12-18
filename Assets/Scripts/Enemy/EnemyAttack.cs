@@ -117,6 +117,7 @@ public class EnemyAttack : MonoBehaviour
         ClearPendingAttack();
     }
 
+    // 이전 타격 예약과 공격 대기 시간 해제
     internal void ResetForReuse()
     {
         ClearPendingAttack();

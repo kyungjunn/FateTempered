@@ -175,6 +175,7 @@ public sealed class ResultPanelUI : MonoBehaviour
         }
     }
 
+    // 로컬 참가자 기준 결과 배치
     private void RenderPlayers(MatchResult? matchResult)
     {
         if (playerColumns == null)

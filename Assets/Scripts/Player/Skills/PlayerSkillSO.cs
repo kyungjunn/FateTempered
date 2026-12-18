@@ -13,6 +13,7 @@ public abstract class PlayerSkillSO : ScriptableObject
 
     public float Cooldown => cooldown;
     public string AnimationTrigger => animationTrigger;
+    // 채널 종료 등 재사용 대기 시작 시점 제어
     public virtual bool DefersCooldown => false;
 
     // 스킬 발동. 실패 시 false

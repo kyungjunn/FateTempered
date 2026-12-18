@@ -42,9 +42,9 @@ public class QuestSO : ScriptableObject
     [Range(0f, 1f)] public float statReduceMin = 0.25f;
     [Range(0f, 1f)] public float statReduceMax = 0.5f;
 
+    // 이벤트 사냥 목표 1마리 고정 · 페널티 최소·최대 범위 보정
     private void OnValidate()
     {
-        // 입력값 보정
         targetAmount = Mathf.Max(1, targetAmount);
         if (objectiveType == QuestObjectiveType.HuntEventMonster) targetAmount = 1;
         timeLimit = Mathf.Max(1f, timeLimit);

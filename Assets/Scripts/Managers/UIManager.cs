@@ -94,7 +94,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    // Keep the local offer and its input delay intact when only the other player changes.
+    // 팀원 상태만 변경된 경우 내 선택지와 입력 대기 시간 유지
     private void RefreshTeammateStatus(bool choosing)
     {
         var lobby = NetworkGameSession.Instance.Lobby;
@@ -217,6 +217,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    // 선택 화면 종료 · 전투 재개 처리
     private void ClosePanelAndResume()
     {
         HideAugmentPanel();

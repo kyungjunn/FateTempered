@@ -15,6 +15,7 @@ public sealed class NinjaHwaDunSkillSO : PlayerSkillSO
     // 채널 종료 후 쿨타임 시작.
     public override bool DefersCooldown => true;
 
+    // 화둔 채널 시작 조건 확인
     public override bool Cast(PlayerSkillController owner, PlayerDamageType damageType)
     {
         // 필수 참조 및 기존 화둔 채널 중복 검사.

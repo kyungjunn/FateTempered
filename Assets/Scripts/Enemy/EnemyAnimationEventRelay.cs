@@ -14,6 +14,7 @@ public sealed class EnemyAnimationEventRelay : MonoBehaviour
         }
     }
 
+    // 애니메이션 클립 호출용 · OnAttackHit 이름 유지
     public void OnAttackHit()
     {
         enemyAttack?.OnAttackHit();

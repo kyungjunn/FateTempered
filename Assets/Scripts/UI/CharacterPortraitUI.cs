@@ -22,6 +22,7 @@ public sealed class CharacterPortraitUI : MonoBehaviour
         SetPortrait(null);
     }
 
+    // 플레이어 교체 시 캐릭터 초상화 갱신
     private void BindPlayer(GameObject playerObject)
     {
         Sprite selectedPortrait = null;

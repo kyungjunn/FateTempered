@@ -178,6 +178,7 @@ public sealed class WizardProjectileVisual : MonoBehaviour
     private bool hasTrailSnapshot;
     private ProjectileVisualMode currentMode;
 
+    // 원본 파티클 설정 보관 · 다음 대여 때 복원
     internal void CacheSourceParticles(ParticleSystem[] particles)
     {
         if (sourceCacheBuilt)
@@ -319,6 +320,7 @@ public sealed class WizardProjectileVisual : MonoBehaviour
         hitSpark.gameObject.SetActive(false);
     }
 
+    // 비행 연출 중단 · 명중 불꽃의 잔여 재생 유지
     internal void StopFlightKeepingHitSpark()
     {
         if (core != null)
@@ -334,19 +336,21 @@ public sealed class WizardProjectileVisual : MonoBehaviour
             trailObject.SetActive(false);
     }
 
+    // 발사·피격 연출 정리 후 반환 준비
     internal void ResetForPool()
     {
         StopAndClearGeneratedParticles();
         RestoreForLease();
     }
 
+    // 재사용할 코어·궤적·불꽃 구성 확인
     private void EnsureConstructed()
     {
         if (generatedImmediateChildren != null)
             return;
 
         ParticleSystemRenderer[] sourceRenderers = GetComponentsInChildren<ParticleSystemRenderer>(true);
-        // Preserve the original prefab contract: use its first material when no named glow exists.
+        // 발광 재질 이름 미일치 시 원본의 첫 재질 사용
         glowMaterial = FindGlowMaterial(sourceRenderers) ?? FindAnyMaterial(sourceRenderers);
         CreateCore(glowMaterial);
         CreateTrail(glowMaterial);

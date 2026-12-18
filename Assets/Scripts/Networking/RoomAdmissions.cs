@@ -9,6 +9,7 @@ internal sealed class RoomAdmissions
     public bool Remove(ulong id) => entries.Remove(id);
     public void Clear() => entries.Clear();
 
+    // 접속 대기 인원 포함 정원 검사
     public bool Reserve(ulong id, string name, int members, double deadline, out string reason)
     {
         reason = null;
@@ -35,6 +36,7 @@ internal sealed class RoomAdmissions
         return true;
     }
 
+    // 접속·동기화 모두 완료된 참가자만 승인
     public bool TryGetReadyName(ulong id, out string name)
     {
         name = null;

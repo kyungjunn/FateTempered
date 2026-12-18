@@ -212,6 +212,7 @@ public sealed class PlayerSkillController : MonoBehaviour
         CancelActiveSkills();
     }
 
+    // 진행 중인 시전·이동 잠금 정리
     public void CancelActiveSkills()
     {
         GetComponent<WizardSkillTargeting>()?.CancelPreview();

@@ -29,6 +29,7 @@ public class BossEnemyStats : EnemyStats
     public float RearWeakPointDamageMultiplier => rearWeakPointDamageMultiplier;
     public float RearWeakPointAngle => rearWeakPointAngle;
 
+    // 보스 전용 공격 수치 범위 보정
     protected override void OnValidate()
     {
         base.OnValidate();

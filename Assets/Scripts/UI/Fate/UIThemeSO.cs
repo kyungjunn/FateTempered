@@ -16,6 +16,7 @@ public sealed class UIThemeSO : ScriptableObject
     public TMP_FontAsset titleFont, bodyFont;
     public ColorBlock interaction = ColorBlock.defaultColorBlock;
 
+    // 색상 역할별 테마 팔레트 조회
     public Color Resolve(Tone tone) => tone switch
     {
         Tone.Background => background, Tone.Panel => panel, Tone.Frame => frame,

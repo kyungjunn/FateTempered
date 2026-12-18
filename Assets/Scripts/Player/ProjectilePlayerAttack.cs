@@ -34,6 +34,7 @@ public class ProjectilePlayerAttack : MonoBehaviour, IPlayerBasicAttack
         wizardCombat = GetComponent<WizardCombat>();
     }
 
+    // 공격 허용 여부 확인 후 투사체 발사
     public bool TryAttack()
     {
         if (NetworkPlayerCombat.TryRouteAttack(this))

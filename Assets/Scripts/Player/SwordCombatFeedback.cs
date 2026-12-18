@@ -86,6 +86,7 @@ public class SwordCombatFeedback : MonoBehaviour
         hitStopRoutine = null;
     }
 
+    // 타격 정지 종료 · 다른 일시 정지의 시간 배율 보호
     private void RestoreTimeScaleIfOwned()
     {
         if ((GameManager.Instance == null || !GameManager.Instance.IsPaused) &&

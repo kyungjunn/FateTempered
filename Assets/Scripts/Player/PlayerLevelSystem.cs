@@ -11,6 +11,7 @@ public class PlayerLevelSystem : MonoBehaviour
 
     public PlayerAugmentChoices Choices { get; } = new PlayerAugmentChoices();
 
+    // 개인별 증강 선택권 발급 · 진행 중인 전투 한정
     public void GrantChoices(int count)
     {
         if (count <= 0 || !NetworkAuthority.CanSimulate(gameObject)) return;

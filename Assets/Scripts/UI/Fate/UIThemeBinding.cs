@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Disable this component for a local Graphic color/font override.
+// 개별 색상·글꼴을 지정하려면 테마 연결 비활성화
 [ExecuteAlways, DisallowMultipleComponent, RequireComponent(typeof(Graphic))]
 public sealed class UIThemeBinding : MonoBehaviour
 {
@@ -38,6 +38,7 @@ public sealed class UIThemeBinding : MonoBehaviour
 #if UNITY_EDITOR
     private UIThemeSO subscribed;
 
+    // 테마 변경 알림 연결
     private void Subscribe()
     {
         if (subscribed) subscribed.Changed -= Apply;

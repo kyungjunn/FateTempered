@@ -94,6 +94,7 @@ public class StatsPanelUI : MonoBehaviour
         return value.ToString("0.##");
     }
 
+    // 플레이어 교체 전 능력치 이벤트 구독 해제
     private void UnbindPlayer()
     {
         if (playerStats != null)

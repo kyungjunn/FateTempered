@@ -44,6 +44,7 @@ public class PlayerHealth : LivingEntity, MatchFlow.IMember
         CurrentHealth = MaxHealth;
     }
 
+    // 적 표적 등록 · 능력치 변경 구독
     private void OnEnable()
     {
         EnemyTargetRegistry.Register(this);

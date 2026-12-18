@@ -94,6 +94,7 @@ public sealed class NetworkPlayerProgress : NetworkBehaviour
 
     public void SelectChoice(int slot) => TrySelectChoice(offer.Value.Revision, slot);
 
+    // 선택권과 후보 카드 일치 여부 확인
     internal bool TrySelectChoice(int revision, int slot)
     {
         var current = offer.Value;

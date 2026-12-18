@@ -407,6 +407,7 @@ public sealed class SwordDashSkillSO : PlayerSkillSO
         return trail;
     }
 
+    // 돌진 명중 파티클 대여 · 자동 수명 계산
     private void SpawnHitVfx(PlayerSkillController owner, Vector3 position)
     {
         if (hitVfxPrefab == null)

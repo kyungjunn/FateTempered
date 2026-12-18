@@ -33,7 +33,7 @@ public sealed class RevivalCountdownUI : MonoBehaviour
 
     private void Update()
     {
-        // Late-bind if the persistent canvas enabled before networking was initialized.
+        // 상시 캔버스가 먼저 활성화된 경우 네트워크 준비 후 연결
         EnsureSessionBinding();
         Render();
     }
@@ -60,6 +60,7 @@ public sealed class RevivalCountdownUI : MonoBehaviour
         BindLobby(null);
     }
 
+    // 현재 로비의 부활 상태 변경 구독
     private void BindLobby(NetworkLobbyState currentLobby)
     {
         if (ReferenceEquals(lobby, currentLobby))
@@ -141,6 +142,7 @@ public sealed class RevivalCountdownUI : MonoBehaviour
         }
     }
 
+    // 참가자별 남은 부활 시간 표시
     private void AppendCountdown(ref bool hasLine, ulong clientId, bool pending,
         double reviveAtServerTime, NetworkLobbySnapshot roster, double serverNow)
     {

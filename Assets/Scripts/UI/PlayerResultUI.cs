@@ -106,6 +106,7 @@ public sealed class PlayerResultUI : MonoBehaviour
         portraitImage.enabled = sprite != null;
     }
 
+    // 결과 화면의 획득 증강 목록 표시
     private void RenderAugments(AugmentResult[] results)
     {
         int renderedCount = 0;
@@ -164,6 +165,7 @@ public sealed class PlayerResultUI : MonoBehaviour
         }
     }
 
+    // 기존 행 우선 재사용 · 부족한 행만 생성
     private AugmentRowView GetOrCreateAugmentRow(int index)
     {
         if (index < augmentRows.Count)
@@ -271,6 +273,7 @@ public sealed class PlayerResultUI : MonoBehaviour
         return value.ToString("0.##", CultureInfo.InvariantCulture);
     }
 
+    // 능력치 변화량 부호 표시
     private static string FormatSigned(float value)
     {
         string formatted = value.ToString("0.##", CultureInfo.InvariantCulture);

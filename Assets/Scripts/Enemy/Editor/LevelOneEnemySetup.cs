@@ -270,6 +270,7 @@ public static class LevelOneEnemySetup
         finally { Object.DestroyImmediate(root); }
     }
 
+    // 토끼 퀘스트 데이터와 프리팹 연결
     private static void CreateRabbitQuest()
     {
         const string folder = "Assets/Prefabs/Quest/Data";

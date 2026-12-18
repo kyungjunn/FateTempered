@@ -68,6 +68,7 @@ public class BossPlayerCollisionGuard : MonoBehaviour
         }
     }
 
+    // 보스와 겹친 플레이어의 수평 위치 보정
     private void PushOut(PlayerHealth player)
     {
         CapsuleCollider playerCollider = player.GetComponentInChildren<CapsuleCollider>();

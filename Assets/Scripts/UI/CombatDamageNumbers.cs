@@ -133,6 +133,7 @@ public sealed class CombatDamageNumbers : MonoBehaviour
         popup.rect.gameObject.SetActive(true);
     }
 
+    // 전투 숫자 표시용 객체 사전 할당
     private void CreatePool()
     {
         if (pool != null)
@@ -187,6 +188,7 @@ public sealed class CombatDamageNumbers : MonoBehaviour
         }
     }
 
+    // 피해 숫자 표시 순서와 재사용 대상 결정
     private Popup GetNextPopup()
     {
         for (int offset = 0; offset < pool.Length; offset++)
@@ -220,6 +222,7 @@ public sealed class CombatDamageNumbers : MonoBehaviour
         enabled = false;
     }
 
+    // 전투 종료 시 숫자 표시 객체 정리
     private void TearDownPool()
     {
         if (damageCanvas != null)

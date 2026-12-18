@@ -14,6 +14,7 @@ public class GiantSkill : AugmentSkill
         }
     }
 
+    // 적용 배율 역산 · 원래 크기 복구
     protected override void OnRemove()
     {
         if (Player != null)

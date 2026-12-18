@@ -16,7 +16,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Only runs in an explicit development-player invocation. Normal game startup is untouched.
+// 명시적 개발 빌드 실행 인자 전용 · 일반 시작 경로 제외
 public sealed class LanRoomScenario : MonoBehaviour
 {
     [Serializable]
@@ -160,7 +160,7 @@ public sealed class LanRoomScenario : MonoBehaviour
             else
             {
                 yield return Wait(() => MarkExists("host-lobby", cycle), "host advertising");
-                // Same-machine processes share OS preferences; serialize writes around admission.
+                // 동일 기기 설정 공유 · 입장 전후 저장 순서 분리
                 SetInput("ProfileNameInput", "TestGuest");
                 Click("SaveProfileButton");
                 yield return Wait(() => JoinButton(roomName) != null, "LAN room discovery", 45);
@@ -256,7 +256,7 @@ public sealed class LanRoomScenario : MonoBehaviour
             {
                 if (host)
                 {
-                    // Keep ambient combat and XP out of the dedicated skill timing fixture.
+                    // 스킬 시간 검사 중 주변 전투와 경험치 유입 차단
                     SpawnManager.Instance.enabled = false;
                     foreach (var enemy in FindObjectsByType<EnemyAI>(FindObjectsSortMode.None)) enemy.enabled = false;
                 }
@@ -440,7 +440,7 @@ public sealed class LanRoomScenario : MonoBehaviour
         finally { camera.transform.localRotation = original; }
     }
 
-    // 서버 쓰러짐·부활: 게스트를 쓰러뜨리면 방장이 버티는 동안 같은 자리에서 부활하고,
+    // 병렬 투사체 수·원격 복제·프리팹 풀 재사용 검사
     private IEnumerator VerifyParallelShots(bool host)
     {
         Mark(host ? "host-revive-spent" : "guest-revive-spent", 2, "ready");
@@ -496,7 +496,7 @@ public sealed class LanRoomScenario : MonoBehaviour
         Record("parallel card, replicated double shot and prefab pool reuse verified");
     }
 
-    // One real guest attack, with three server-side targets along its flight path.
+    // 게스트 실제 공격 1회 · 비행 경로상 서버 표적 3개
     private IEnumerator VerifyWizardPierce(bool host, PlayerCharacter wizard)
     {
         var targets = new List<EnemyHealth>();
@@ -514,7 +514,7 @@ public sealed class LanRoomScenario : MonoBehaviour
             if (host)
             {
                 Require(wizard.GetComponent<WizardCombat>().BasicAdditionalPierces == 1, "One stack enables one pierce on server.");
-                // Keep unrelated live enemies out of the collision lane.
+                // 다른 적의 사격 경로 진입 방지
                 origin.position += Vector3.up * 100f;
                 for (int i = 0; i < hitCounts.Length; i++)
                 {
@@ -563,7 +563,7 @@ public sealed class LanRoomScenario : MonoBehaviour
         if (host)
         {
             var choices = player.GetComponent<PlayerLevelSystem>().Choices;
-            // Draw from the real eligible catalog and publish an offer containing the card under test.
+            // 실제 획득 가능 목록에서 검사 카드가 포함된 선택지 발행
             var offer = progress.DrawChoicesForOwner();
             for (int i = 0; i < 1000 && !offer.Contains(card); i++) offer = progress.DrawChoicesForOwner();
             Require(offer.Contains(card), card.name + " in eligible draw pool");
@@ -843,7 +843,7 @@ public sealed class LanRoomScenario : MonoBehaviour
                 Require(edge.CurrentHealth < before, "Resonance reaches a target beyond the base two-metre radius.");
                 yield return Wait(() => skills.ECharges > 0 && !skills.BlocksBasicAttack, "second field charge");
                 var controller = wizard.GetComponent<PlayerSkillController>();
-                // The caster can move during the four-second recharge.
+                // 재충전 4초 동안 시전자 이동 가능
                 var next = wizard.transform.position + Vector3.forward * 4f;
                 next.y = center.y;
                 Require(!controller.IsPlayerDead && controller.ECharges == 1, "Caster alive and recharged before second field.");
@@ -1056,6 +1056,7 @@ public sealed class LanRoomScenario : MonoBehaviour
         return true;
     }
 
+    // 다른 참가자의 증강 카드 선택 차단 확인
     private static void VerifyObservedOfferIsReadOnly(AugmentPanelUI panel, NetworkPlayerProgress chooser)
     {
         int revision = chooser.AvailableOfferRevision;

@@ -57,6 +57,7 @@ public sealed class NetworkHealth : NetworkBehaviour
 
     private LivingEntity health;
 
+    // 최초 체력 동기화 · 서버 발행과 복제본 구독 분리
     public override void OnNetworkSpawn()
     {
         health = GetComponent<LivingEntity>();
@@ -75,6 +76,7 @@ public sealed class NetworkHealth : NetworkBehaviour
         }
     }
 
+    // 재스폰 시 체력 이벤트 중복 구독 방지
     public override void OnNetworkDespawn()
     {
         healthSnapshot.OnValueChanged -= HandleHealthSnapshotChanged;

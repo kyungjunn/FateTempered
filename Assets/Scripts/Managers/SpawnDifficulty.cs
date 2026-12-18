@@ -9,6 +9,7 @@ internal static class SpawnDifficulty
     internal static float Interval(bool dynamic, int step, float initial, float decrease, float minimum, float multiplier) =>
         (dynamic ? Mathf.Max(minimum, initial - step * decrease) : initial) * multiplier;
 
+    // 단계당 누적 증가량과 추가 생성 수 합산
     internal static int Count(int step, int initial, int stepsPerEnemy, int extra) =>
         initial + extra + (stepsPerEnemy > 0 ? step / stepsPerEnemy : 0);
 

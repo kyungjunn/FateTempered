@@ -28,6 +28,7 @@ public class PlayerDamageDealer : MonoBehaviour
             return 0;
         }
 
+        // 마지막 타격자와 경험치 기여자 기록 · 사망 판정 전
         enemy.RecordDamageSource(this);
         Vector3 hitPosition = enemy.transform.position;
         IDirectionalDamageable directionalTarget = enemy.GetComponent<IDirectionalDamageable>();

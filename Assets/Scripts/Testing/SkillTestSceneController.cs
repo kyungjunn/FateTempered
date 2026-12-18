@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Scene-only test controls; production spawning and skill rules remain unchanged.
+// 스킬 테스트 씬 전용 조작 · 실제 스폰과 시전 규칙 유지
 public sealed class SkillTestSceneController : MonoBehaviour
 {
     [SerializeField] private GameObject[] characterPrefabs;
@@ -31,6 +31,7 @@ public sealed class SkillTestSceneController : MonoBehaviour
         if (keyboard.f4Key.wasPressedThisFrame) FillUltimate();
     }
 
+    // 테스트 캐릭터 전환 · 선택한 프리팹 생성
     public void SpawnCharacter(int index)
     {
         if (index < 0 || index >= characterPrefabs.Length || characterPrefabs[index] == null)
@@ -47,7 +48,7 @@ public sealed class SkillTestSceneController : MonoBehaviour
         currentPlayer = Instantiate(characterPrefabs[index], spawnPoint.position, spawnPoint.rotation);
         currentPlayer.name = characterPrefabs[index].name;
         FillUltimate();
-        // Existing HUD components bind the sole active Player on OnEnable.
+        // 활성 플레이어 한 명에 기존 HUD 재연결
         hudRoot.SetActive(true);
         instructions.SetText("SKILL TEST  |  " + currentPlayer.name +
             "\nF1 Wizard   F2 Ninja   F3 Knight\nF4 Fill R   F5 Respawn / Reset\nWASD Move   Mouse Aim   LMB Attack   Q / E / R Skills   Tab Stats");

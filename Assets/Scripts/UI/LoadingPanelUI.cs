@@ -36,6 +36,7 @@ public class LoadingPanelUI : MonoBehaviour
         }
     }
 
+    // 로딩 목표값과 화면 표시값 분리
     public void SetTargetProgress(float progress)
     {
         targetProgress = progress;

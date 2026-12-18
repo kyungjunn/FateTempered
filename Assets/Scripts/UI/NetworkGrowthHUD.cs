@@ -3,6 +3,7 @@ using UnityEngine;
 // 협동 팀 퀘스트 정보 표시
 public sealed class NetworkGrowthHUD : MonoBehaviour
 {
+    // 증강 선택 중 숨김 · 서버 전투 시각 기준 남은 시간
     private void OnGUI()
     {
         var lobby = NetworkGameSession.Instance?.Lobby;

@@ -17,6 +17,7 @@ public sealed class AugmentInventorySlotUI : MonoBehaviour
         this.levelText = levelText;
     }
 
+    // 증강 슬롯의 아이콘과 중첩 표시
     public void SetAugment(SkillAugmentSO augment, int stacks = 0)
     {
         Augment = augment;

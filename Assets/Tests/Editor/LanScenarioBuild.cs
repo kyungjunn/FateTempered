@@ -8,6 +8,7 @@ public static class LanScenarioBuild
 {
     public const string OutputPath = "/tmp/FateTempered-LanBuild/FateTempered.app";
 
+    // 네트워크 시나리오 검증용 플레이어 빌드
     [MenuItem("Tools/Validation/Build LAN Scenario Player")]
     public static void Build()
     {

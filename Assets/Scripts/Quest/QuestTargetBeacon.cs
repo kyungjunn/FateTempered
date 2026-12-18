@@ -33,6 +33,7 @@ public class QuestTargetBeacon : MonoBehaviour
         meshRenderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
     }
 
+    // 퀘스트 대상 표시용 메시 구성
     private Mesh BuildMesh()
     {
         var vertices = new List<Vector3>();

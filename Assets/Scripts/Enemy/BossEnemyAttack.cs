@@ -113,6 +113,7 @@ public class BossEnemyAttack : EnemyAttack
         ShowStrongAttackIndicator();
     }
 
+    // 공격 유형 예약 · 예고와 실제 타격 일치
     private void QueueAttackIfNeeded()
     {
         if (hasQueuedAttack)
@@ -449,6 +450,7 @@ public class BossEnemyAttack : EnemyAttack
         indicatorSegments = Mathf.Clamp(indicatorSegments, 16, 128);
     }
 
+    // 보스 전방 각도 판정
     private bool IsFacingTarget(Transform target)
     {
         if (target == null)

@@ -26,6 +26,7 @@ public sealed class PassiveEnemyRoamer : MonoBehaviour
         agent.stoppingDistance = stats.StoppingDistance;
     }
 
+    // 비전투 개체의 배회 목적지 갱신
     private void Update()
     {
         // 서버·오프라인만 배회; 클라이언트 비활성.

@@ -19,6 +19,7 @@ public static class GameResult
         }
     }
 
+    // 이전 경기 결과 초기화
     public static void Clear()
     {
         Data = null;

@@ -179,6 +179,7 @@ public static class LevelOneEnemyValidation
         catch (Exception exception) { Fail(exception); }
     }
 
+    // 초반 몬스터 생성·이동·공격 동작 검사
     private static IEnumerator ValidateRuntime()
     {
         var sources = new List<NavMeshBuildSource>

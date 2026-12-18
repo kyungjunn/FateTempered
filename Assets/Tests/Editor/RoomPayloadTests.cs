@@ -4,6 +4,7 @@ using UnityEngine;
 
 public static class RoomPayloadTests
 {
+    // 입장 데이터 왕복 변환 · 손상된 바이트열 거부 검사
     [MenuItem("Tools/Validation/LAN Room Approval Payload")]
     public static void Run()
     {

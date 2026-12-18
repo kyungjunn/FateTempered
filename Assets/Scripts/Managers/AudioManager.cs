@@ -60,6 +60,7 @@ public class AudioManager : MonoBehaviour
         bgmSource.Stop();
     }
 
+    // 단발 효과음 재생
     public void PlaySFX(AudioClip sfxClip)
     {
         if (sfxSource == null || sfxClip == null)

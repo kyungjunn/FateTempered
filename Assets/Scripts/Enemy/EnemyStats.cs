@@ -49,9 +49,9 @@ public class EnemyStats : ScriptableObject
     public float AttackRange => attackRange;
     public float AttackCooldown => attackCooldown;
 
+    // 적 기본 능력치 입력 범위 보정
     protected virtual void OnValidate()
     {
-        // 인스펙터에서 잘못된 값이 들어가도 런타임 계산이 깨지지 않도록 보정
         maxHealth = Mathf.Max(1, maxHealth);
         expReward = Mathf.Max(0, expReward);
         moveSpeed = Mathf.Max(0.1f, moveSpeed);

@@ -49,6 +49,7 @@ public sealed class PlayerSkillInput : MonoBehaviour
         RequestSkill(NetworkSkillSlot.Q);
     }
 
+    // 마법사 설치 위치 선택 우선 처리
     public void OnSkillE(InputValue value)
     {
         if (!CanReadInput || !value.isPressed)
@@ -76,6 +77,7 @@ public sealed class PlayerSkillInput : MonoBehaviour
         return RequestSkill(NetworkSkillSlot.Ultimate);
     }
 
+    // 입력 소유권 확인 → 로컬 시전 또는 서버 요청
     internal bool RequestSkill(NetworkSkillSlot slot, Vector3 groundTarget = default,
         bool hasGroundTarget = false)
     {

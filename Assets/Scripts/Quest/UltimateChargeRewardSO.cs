@@ -13,5 +13,6 @@ public sealed class UltimateChargeRewardSO : QuestRewardSO
         gauge.Add(amount);
         return gauge.Current - previous;
     }
+    // 충전 상한을 반영한 궁극기 보상량 표시
     public override string DescribeGranted(float grantedAmount) => $"궁극기 게이지 {grantedAmount:0.#} 충전";
 }

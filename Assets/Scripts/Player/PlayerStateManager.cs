@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PlayerStateManager : MonoBehaviour
 {
-    // 죽는 순간 딱 한 번 울리는 이벤트 (GameEndHandler가 받아서 엔딩으로 넘김)
+    // 사망 진입 1회 통지 · 경기 종료 처리 연결
     public event Action OnDead;
     // 쓰러진 상태에서 부활하는 순간 한 번 울리는 이벤트
     public event Action OnRevived;
@@ -13,6 +13,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public PlayerState CurrentState => currentState;
 
+    // 사망 중 전환 금지 · 동일 상태 이벤트 중복 방지
     public void ChangeState(PlayerState newState)
     {
         if (currentState == PlayerState.Dead)
@@ -27,7 +28,6 @@ public class PlayerStateManager : MonoBehaviour
 
         currentState = newState;
 
-        // 죽는 순간 이벤트 발생 (이 부분이 빠져 있었음)
         if (newState == PlayerState.Dead)
         {
             OnDead?.Invoke();

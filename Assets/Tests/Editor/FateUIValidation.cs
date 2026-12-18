@@ -52,6 +52,7 @@ public static class FateUIValidation
         }
     }
 
+    // 디자인 실험 씬 패널 연결 상태 검사
     private static void CheckPanel(AugmentPanelUI panel)
     {
         var serialized = new SerializedObject(panel);

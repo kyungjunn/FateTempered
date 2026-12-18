@@ -15,6 +15,7 @@ public enum ItemRarity
     Legendary
 }
 
+// 아이템 원본 데이터 · 표시 정보·등급·능력치
 [CreateAssetMenu(fileName = "New Item Data", menuName = "Game/Item Data")]
 public class ItemData : ScriptableObject
 {

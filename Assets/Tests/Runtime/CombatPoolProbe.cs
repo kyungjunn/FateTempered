@@ -72,6 +72,7 @@ public sealed partial class CombatPoolProbe : MonoBehaviour
     static GameObject Load(string path) => AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/"+path+".prefab");
     static Vector3 Point(int n) => new Vector3(51+2*(n%6),4.1f,67+2*(n/6));
 
+    // 호스트와 게스트 분리 · 루프백 수신 이벤트 계측
     NetworkManager Peer(bool server)
     {
         var go = new GameObject(server ? "QA Host" : "QA Guest");
@@ -91,6 +92,7 @@ public sealed partial class CombatPoolProbe : MonoBehaviour
         return manager;
     }
 
+    // 첫 배치 포함 생성 수 추적 · 대여와 반환 시간 분리
     IEnumerator Local(GameObject prefab, int width)
     {
         var items = new GameObject[width];
@@ -257,6 +259,7 @@ public sealed partial class CombatPoolProbe : MonoBehaviour
         Write("PASS timed burst");
         batch[0].Despawn(true);batch.Clear();
     }
+    // 실제 사망·음파 만료 후 동일 객체 재사용 확인
     IEnumerator Recycle()
     {
         var original=Spawn(enemy,Point(0));
@@ -289,6 +292,7 @@ public sealed partial class CombatPoolProbe : MonoBehaviour
         Write("PASS lethal, wave expiry, respawn, HP, collider, authority");
     }
 
+    // 일반 몬스터 5종의 부활 상태와 단발 효과 재생 검사
     IEnumerator OfflineReuse()
     {
         var pool=CombatSpawnPool.For(gameObject);

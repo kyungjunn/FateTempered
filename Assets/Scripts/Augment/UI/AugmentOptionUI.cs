@@ -46,6 +46,7 @@ public class AugmentOptionUI : MonoBehaviour
 
     public AugmentSO CurrentAugment => currentAugment;
 
+    // 슬롯 재사용 · 이전 카드 연결 해제
     public void Clear()
     {
         Setup(null);
@@ -65,6 +66,7 @@ public class AugmentOptionUI : MonoBehaviour
 
     public void SetSelected(bool selected) => presentation?.SetSelected(selected);
 
+    // 카드 선택 입력 전달
     public void OnClick()
     {
         CacheButton();

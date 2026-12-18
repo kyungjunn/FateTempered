@@ -3,7 +3,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
-// Pure readiness predicate coverage; process-level RPC/scene behavior is tested separately.
+// 시작 조건 단위 검사 · 프로세스 간 RPC와 씬 전환은 별도 검증
 public static class LobbyRulesTests
 {
     [MenuItem("Tools/Validation/LAN Lobby Readiness Rules")]
@@ -69,6 +69,7 @@ public static class LobbyRulesTests
         Debug.Log("LOBBY_RULES_TESTS_PASSED: solo, shared-ready, invalid champions, synchronization and locked phases");
     }
 
+    // 로비 인원·준비 상태별 시작 가능 여부 판정
     private static bool Evaluate(MethodInfo check, NetworkLobbySnapshot snapshot)
     {
         return (bool)check.Invoke(null, new object[] { snapshot });

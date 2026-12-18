@@ -93,6 +93,7 @@ public sealed class WizardSkillTargeting : MonoBehaviour
         CancelPreview();
     }
 
+    // 설치 미리보기 시작 조건 확인
     public bool TryBeginPreview()
     {
         ResolveReferences();
@@ -121,6 +122,7 @@ public sealed class WizardSkillTargeting : MonoBehaviour
         return true;
     }
 
+    // 설치 위치 확정 · 같은 프레임 평타 입력 차단
     public bool TryConfirmPreview()
     {
         ResolveReferences();
@@ -379,6 +381,7 @@ public sealed class WizardSkillTargeting : MonoBehaviour
         }
     }
 
+    // 지면 높이에 맞춘 범위 표시
     private Vector3 ProjectPreviewPointToGround(Vector3 point, float surfaceOffset)
     {
         const float ProbeHeight = 2f;
@@ -436,6 +439,7 @@ public sealed class WizardSkillTargeting : MonoBehaviour
         return skillInput != null && skillInput.CanReadInput;
     }
 
+    // 화면 조작과 월드 시전 입력 구분
     private bool IsPointerOverUI()
     {
         EventSystem eventSystem = EventSystem.current;

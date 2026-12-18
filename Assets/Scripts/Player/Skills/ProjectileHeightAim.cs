@@ -39,7 +39,7 @@ public sealed class ProjectileHeightAim
             if (along <= 0.01f || offset.sqrMagnitude > range * range) continue;
             float alignment = Vector3.Dot(planar.normalized, forward);
             if (alignment < minimumAlignment) continue;
-            // A short enemy's centre can lie below the pitch limit while its upper body is hittable.
+            // 낮은 적 중심점이 상하 각도 밖이어도 상체 명중 허용
             float maxHeight = along * Mathf.Tan(verticalAngle * Mathf.Deg2Rad);
             float aimHeight = Mathf.Clamp(offset.y, -maxHeight, maxHeight);
 
@@ -57,6 +57,7 @@ public sealed class ProjectileHeightAim
         return result;
     }
 
+    // 조준 경로상의 장애물 차폐 검사
     private bool IsBlocked(Vector3 origin, Vector3 direction, float distance, Transform owner, EnemyHealth target)
     {
         int count;

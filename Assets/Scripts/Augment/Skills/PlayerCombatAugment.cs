@@ -10,6 +10,7 @@ public sealed class PlayerCombatAugment : AugmentSkill
         definition = source;
     }
 
+    // 효과·스킬 일치 시 중첩 배율 적용
     public float GetValue(PlayerCombatAugmentEffect effect, PlayerSkillSO targetSkill)
     {
         if (IsReleased || definition == null || definition.Effect != effect ||

@@ -39,6 +39,7 @@ public class PlayerLook : MonoBehaviour
         Look();
     }
 
+    // 수평 회전과 카메라 상하 각도 분리
     void Look()
     {
         Vector2 look = input.LookInput;

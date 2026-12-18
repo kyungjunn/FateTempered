@@ -142,6 +142,7 @@ public static class ResultUISetup
         return panel;
     }
 
+    // 참가자별 결과 열 · 전투 통계와 증강 목록
     private static void BuildPlayerColumn(Transform parent, string name, float x, float y,
         Sprite portrait, Sprite swordPortrait, Sprite ninjaPortrait, Sprite wizardPortrait,
         TMP_FontAsset font)
@@ -402,6 +403,7 @@ public static class ResultUISetup
         serialized.ApplyModifiedPropertiesWithoutUndo();
     }
 
+    // 부활 대기 화면 참조 연결
     private static void BindCountdownView(RevivalCountdownUI view, GameObject panel, TMP_Text text)
     {
         SerializedObject serialized = new SerializedObject(view);

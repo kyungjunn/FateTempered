@@ -4,7 +4,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
-// Executable in the editor or with -executeMethod LanProtocolTests.RunBatch.
+// 에디터 또는 일괄 실행 진입점 · LanProtocolTests.RunBatch
 public static class LanProtocolTests
 {
     [MenuItem("Tools/Validation/LAN Protocol and Names")]
@@ -81,6 +81,7 @@ public static class LanProtocolTests
             buffer, out _), "Reject missing room identity.");
     }
 
+    // 잘못된 탐색 패킷 거부 확인
     private static void TestMalformedPackets()
     {
         byte[] buffer = new byte[LanDiscoveryProtocol.MaxDatagramBytes + 1];
@@ -99,13 +100,14 @@ public static class LanProtocolTests
         {
             random.NextBytes(buffer);
             int count = random.Next(buffer.Length + 1);
-            // Random noise must never throw, allocate based on untrusted lengths or accept a bad magic.
+            // 임의 입력 검증 · 잘못된 식별자 거부와 비정상 길이 할당 방지
             buffer[0] = 0;
             Require(!LanDiscoveryProtocol.TryDecodeQuery(buffer, 0, count, out _), "Reject malformed query.");
             Require(!LanDiscoveryProtocol.TryDecodeAdvertisement(buffer, 0, count, out _, out _), "Reject malformed response.");
         }
     }
 
+    // 여러 주소에서 수신한 동일 방의 중복 제거 검증
     private static void TestRoomDeduplication()
     {
         var owner = new GameObject("LanDiscoveryRegression");

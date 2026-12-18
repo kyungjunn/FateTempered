@@ -54,7 +54,7 @@ public sealed class PlayerHealthBarUI : MonoBehaviour
 
     private void Start()
     {
-        // PlayerHealth initializes its current value in Awake, which may run after this UI binds.
+        // 체력 초기화보다 UI 연결이 먼저 실행되는 경우 보정
         if (bindSpawnedPlayer)
         {
             HandlePlayerSpawned(GameManager.Instance?.CurrentPlayer);
@@ -103,6 +103,7 @@ public sealed class PlayerHealthBarUI : MonoBehaviour
         BindHealth(health);
     }
 
+    // 플레이어 교체 시 체력 구독 대상 변경
     private void BindHealth(PlayerHealth health)
     {
         if (playerHealth == health)

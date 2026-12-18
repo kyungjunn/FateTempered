@@ -263,6 +263,7 @@ public sealed class SwordSpinSkillSO : PlayerSkillSO
         return hitCount;
     }
 
+    // 회전 공격 단발 효과 · 원본 회전과 배율 유지
     private void SpawnVfx(PlayerSkillController owner, GameObject prefab,
         Vector3 position, Quaternion rotation, float scale)
     {

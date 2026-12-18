@@ -78,6 +78,7 @@ public sealed class WizardSkillSO : PlayerSkillSO
     public float OverdriveBasicVisualScale => overdriveBasicVisualScale;
     public int OverdriveBasicAdditionalPierces => overdriveBasicAdditionalPierces;
 
+    // 스킬 종류별 실행을 마법사 전투 컴포넌트에 위임
     public override bool Cast(PlayerSkillController owner, PlayerDamageType damageType)
     {
         // 서버·오프라인만 시전.

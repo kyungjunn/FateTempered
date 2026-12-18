@@ -46,6 +46,7 @@ public sealed class PlayerRunStats : MonoBehaviour
         if (NetworkAuthority.CanSimulate(gameObject)) Kills++;
     }
 
+    // 실제 피해량 기준 경기 누적 통계
     private void HandleDamageDealt(int damage, PlayerDamageType type)
     {
         if (damage > 0) DamageDealt += damage;

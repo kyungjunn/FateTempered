@@ -5,6 +5,7 @@ using UnityEngine;
 // 공용 돌진 이동. 타격/이펙트는 각 스킬의 onStep에서 처리.
 public static class SkillDashMovement
 {
+    // 이동 구간별 타격 콜백 · 중단과 일시 정지 분리
     public static IEnumerator Move(
         Transform actor, Vector3 direction, float distance, float duration,
         Action<Vector3, Vector3, float> onStep,

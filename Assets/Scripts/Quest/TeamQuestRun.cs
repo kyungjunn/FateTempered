@@ -1,5 +1,6 @@
 using System;
 
+// 팀 처치 목표 · 마감 시간과 완료 상태 관리
 internal sealed class TeamQuestRun
 {
     internal int Goal { get; }

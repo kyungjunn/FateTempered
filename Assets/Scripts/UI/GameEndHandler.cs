@@ -43,6 +43,7 @@ public class GameEndHandler : MonoBehaviour
         stateManager.OnDead += HandleDead;
     }
 
+    // 플레이어 사망 후 경기 종료 처리
     private void HandleDead()
     {
         // 네트워크 판 종료는 세션이 결과 기록.

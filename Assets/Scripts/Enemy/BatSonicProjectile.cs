@@ -37,6 +37,7 @@ public sealed class BatSonicProjectile : MonoBehaviour
         renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
     }
 
+    // 이전 발사자·방향·피해·종료 상태 제거
     internal void ResetForReuse()
     {
         owner = null;
@@ -107,6 +108,7 @@ public sealed class BatSonicProjectile : MonoBehaviour
         transform.position += direction * distance;
     }
 
+    // 생성 지점의 겹침 판정 · 첫 이동 전 충돌 처리
     private void CheckInitialOverlap()
     {
         foreach (Collider hit in Physics.OverlapSphere(transform.position, hitRadius,

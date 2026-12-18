@@ -23,7 +23,7 @@ public abstract class LivingEntity : MonoBehaviour, IDamageable
     // 피해 확정 순서 · 방어 보정 → 잔여 체력 차감 → 사망 판정
     public (int actualDamage, bool lethal) ApplyDamage(int damage)
     {
-        if (damage <= 0 || IsDead || CurrentHealth <= 0 || !NetworkAuthority.CanSimulate(gameObject))
+        if (GameResult.HasResult || damage <= 0 || IsDead || CurrentHealth <= 0 || !NetworkAuthority.CanSimulate(gameObject))
             return default;
 
         int actualDamage = Mathf.Clamp(ResolveDamage(damage), 0, CurrentHealth);

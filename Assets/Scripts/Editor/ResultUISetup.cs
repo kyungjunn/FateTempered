@@ -388,6 +388,7 @@ public static class ResultUISetup
     {
         SerializedObject serialized = new SerializedObject(view);
         Bind(serialized, "resultPanel", panel);
+        Bind(serialized, "resultTitleText", GetChildText(panel.transform, "ResultTitle"));
         Bind(serialized, "resultStatusText", status);
         Bind(serialized, "matchDurationText", duration);
         Bind(serialized, "returnToLobbyButton", returnToLobby);

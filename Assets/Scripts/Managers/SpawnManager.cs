@@ -11,6 +11,16 @@ public class SpawnManager : MonoBehaviour
 {
     public static SpawnManager Instance;
 
+    private EnemyHealth victoryBoss;
+    public bool BossActive => victoryBoss != null && !BossDefeated;
+    public bool BossDefeated { get; private set; }
+
+    // 마지막 공격의 피해량까지 기록한 뒤 판정하도록 사망 사실만 보관한다.
+    private void HandleEnemyKilled(EnemyHealth killed)
+    {
+        if (!sessionEnded && killed == victoryBoss) BossDefeated = true;
+    }
+
     [Header("Prefabs")]
     [SerializeField] private GameObject playerPrefab;
     [SerializeField] private GameObject enemyPrefab;
@@ -105,6 +115,7 @@ public class SpawnManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
+            EnemyHealth.OnEnemyKilled += HandleEnemyKilled;
         }
         else
         {
@@ -117,6 +128,7 @@ public class SpawnManager : MonoBehaviour
     private void OnDestroy()
     {
         if (Instance != this) return;
+        EnemyHealth.OnEnemyKilled -= HandleEnemyKilled;
         Instance = null;
         // 소유 플레이어 소실
         GameManager.Instance?.NotifyPlayerUnavailable(spawnedPlayer);
@@ -719,6 +731,7 @@ public class SpawnManager : MonoBehaviour
 
             GameObject spawnedEnemy = SpawnReinforcement(entry.Prefab);
             if (spawnedEnemy == null || !CanRunEnemySpawning) return;
+            if (entry.IsVictoryBoss) victoryBoss = spawnedEnemy.GetComponent<EnemyHealth>();
             entry.MarkUnlockSpawned();
             Debug.Log($"Unlocked enemy spawned: {entry.Prefab.name} at player level {playerLevel}");
         }
@@ -976,6 +989,7 @@ public class SpawnManager : MonoBehaviour
         [SerializeField] private int additionalWeightPerLevel;
         [SerializeField] private int maxSpawnWeight;
         [SerializeField] private bool forceSpawnOnUnlock;
+        [SerializeField] private bool isVictoryBoss;
 
         [NonSerialized] private bool unlockSpawned;
 
@@ -984,6 +998,7 @@ public class SpawnManager : MonoBehaviour
         public bool AllowInitialSpawn => allowInitialSpawn;
         public int MaxAliveCount => maxAliveCount;
         public bool ForceSpawnOnUnlock => forceSpawnOnUnlock;
+        public bool IsVictoryBoss => isVictoryBoss;
         public bool UnlockSpawned => unlockSpawned;
 
         public int GetSpawnWeight(int playerLevel)

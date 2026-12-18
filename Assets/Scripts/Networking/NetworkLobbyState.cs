@@ -594,7 +594,7 @@ public sealed class NetworkLobbyState : NetworkBehaviour
         return true;
     }
 
-    // 서버: 전원 쓰러짐. Running에서 한 번만.
+    // 서버: 승패 확정. Running에서 한 번만.
     internal bool PublishEnded(MatchResult result)
     {
         if (!IsServer || !IsSpawned || snapshot.Value.Phase != NetworkLobbyPhase.Running)

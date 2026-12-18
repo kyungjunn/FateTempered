@@ -283,7 +283,10 @@ public sealed partial class LanRoomScenario : MonoBehaviour
             {
                 yield return VerifyIndividualAugments(host, cycle);
                 yield return VerifyParallelStackLimit(host);
-                yield return VerifyMatchEndReturnRestart(host, cycle);
+            }
+            if (cycle == 3 || cycle == 4)
+            {
+                yield return VerifyMatchEndReturnRestart(host, cycle, cycle == 4);
                 player = GameManager.Instance.CurrentPlayer;
             }
             Click("OpenLeaveButton");
@@ -1134,7 +1137,7 @@ public sealed partial class LanRoomScenario : MonoBehaviour
             "A spectator cannot consume a teammate's offer.");
     }
 
-    private IEnumerator VerifyMatchEndReturnRestart(bool host, int cycle)
+    private IEnumerator VerifyMatchEndReturnRestart(bool host, int cycle, bool victory)
     {
         NetworkLobbySnapshot before = Session.Lobby.Snapshot;
         Guid roomInstanceId = before.RoomInstanceId;
@@ -1155,7 +1158,9 @@ public sealed partial class LanRoomScenario : MonoBehaviour
         yield return Wait(() => MarkExists((host ? "client" : "host") + "-end-ready", cycle),
             "both peers ready for match end");
 
-        if (host)
+        if (victory)
+            yield return VerifyBossKill(host, cycle);
+        else if (host)
         {
             Require(Session.MatchFlow != null && Session.MatchFlow.MemberCount == 2 && !Session.MatchFlow.Ended,
                 "Server match flow tracks both players before ending.");
@@ -1180,11 +1185,25 @@ public sealed partial class LanRoomScenario : MonoBehaviour
         Require(GameResult.Data.HasValue, "The received match result is available to consumers.");
         MatchResult result = receivedResult;
         Require(result.Players != null && result.Players.Length == 2, "Ended result includes both players.");
+        Require(result.Outcome == (victory ? MatchOutcome.Victory : MatchOutcome.Defeat),
+            "The authoritative outcome matches the actual end condition.");
+        if (victory)
+        {
+            VerifyVictoryCleanup(previousPlayer);
+            int bossHp = int.Parse(File.ReadAllText(Path.Combine(directory, "boss-health-" + cycle)));
+            Require(result.Players[0].DamageDealt == bossHp - FinishingHp && result.Players[0].Kills == 0 &&
+                result.Players[0].Level > 7 && result.Players[1].DamageDealt == FinishingHp &&
+                result.Players[1].Kills == 1 && result.Players[1].Level > 1,
+                "Both contributors receive boss XP and only the guest earns the finishing kill.");
+        }
         bool hasHostResult = false;
         bool hasGuestResult = false;
         for (int index = 0; index < result.Players.Length; index++)
         {
             PlayerResult playerResult = result.Players[index];
+            hasHostResult |= playerResult.ClientId == before.Member0.ClientId && playerResult.DisplayName.ToString() == "TestHost";
+            hasGuestResult |= playerResult.ClientId == before.Member1.ClientId && playerResult.DisplayName.ToString() == "TestGuest";
+            if (victory) continue;
             string cardMarker = playerResult.ClientId == before.Member0.ClientId ? "host-card-" : "client-card-";
             var chosen = Resources.Load<AugmentSO>("Augments/Data/" + File.ReadAllText(Path.Combine(directory, cardMarker + cycle)));
             bool isWizard = playerResult.Champion == PlayerCharacterId.Wizard;
@@ -1197,8 +1216,6 @@ public sealed partial class LanRoomScenario : MonoBehaviour
                 Require(Array.Exists(playerResult.Augments, entry => entry.Kind == AugmentResultKind.Skill &&
                     entry.SkillId.ToString() == "ParallelProjectile_Data" && entry.Stacks == 2),
                     "The wizard result contains both parallel stacks.");
-            hasHostResult |= playerResult.ClientId == before.Member0.ClientId && playerResult.DisplayName.ToString() == "TestHost";
-            hasGuestResult |= playerResult.ClientId == before.Member1.ClientId && playerResult.DisplayName.ToString() == "TestGuest";
         }
         Require(hasHostResult && hasGuestResult, "Result identities match the frozen lobby roster.");
 
@@ -1212,7 +1229,9 @@ public sealed partial class LanRoomScenario : MonoBehaviour
         yield return Wait(IsResultPanelVisible, "network result panel becomes visible", 10);
         Button returnToLobbyButton = VerifyResultPanel(true, host, result,
             host ? "TestHost" : "TestGuest");
-        yield return Screenshot(3, "results");
+        yield return Screenshot(cycle, "results");
+        Mark(report.role + "-results-visible", cycle, "ready");
+        yield return Wait(() => MarkExists(peerRole + "-results-visible", cycle), "both result screens captured");
 
         if (host)
         {
@@ -1266,6 +1285,10 @@ public sealed partial class LanRoomScenario : MonoBehaviour
         Require(!ReferenceEquals(previousPlayer, GameManager.Instance.CurrentPlayer),
             "Restart creates a fresh local PlayerObject.");
 
+        Require(resultEventCount == 1 && GameManager.Instance.CurrentPlayer.GetComponent<PlayerLevelSystem>().level == 1 &&
+            !SpawnManager.Instance.BossDefeated && FindFirstObjectByType<BossWeakPoint>() == null,
+            "Restart clears boss progress and level without duplicate results.");
+        Record(result.Outcome + " verified on both peers with fresh restart");
         Session.MatchResultReceived -= resultListener;
         Record(report.role + " ended, returned to, and restarted the same LAN room with identical results");
     }
@@ -1273,6 +1296,7 @@ public sealed partial class LanRoomScenario : MonoBehaviour
     private static string MatchResultSignature(MatchResult result)
     {
         var signature = new StringBuilder();
+        signature.Append(result.Outcome).Append(';');
         AppendResultFloat(signature, result.MatchSeconds);
         int playerCount = result.Players != null ? result.Players.Length : 0;
         signature.Append(playerCount).Append(';');
@@ -1513,6 +1537,7 @@ public sealed partial class LanRoomScenario : MonoBehaviour
             Mathf.Approximately(offlinePlayerResult.AttackSpeed, expectedOfflinePlayer.AttackSpeed),
             "The actual result preserves the pre-death player's nonzero combat stats.");
         yield return Wait(IsResultPanelVisible, "offline result panel becomes visible", 10);
+        Require(offlineDeathResult.Outcome == MatchOutcome.Defeat, "Offline death is a defeat.");
         VerifyResultPanel(false, false, offlineDeathResult, offlinePlayerName);
         yield return Screenshot(6, "offline-results");
 
@@ -1525,6 +1550,8 @@ public sealed partial class LanRoomScenario : MonoBehaviour
             !restartedOffline.IsNetworkCombatActive && !NetworkGameSession.IsNetworkSessionActive && PlayerCount() == 0,
             "Offline restart spawns a fresh local player without network PlayerObjects.");
         yield return Wait(IsResultPanelHidden, "result panel hides after the restart clears its snapshot", 10);
+        yield return VerifyOfflineVictory(restartedOffline, offlinePlayerName);
+        restartedOffline = GameManager.Instance;
         restartedOffline.EndCombatSession(restartedOffline.SessionId);
         Require(!restartedOffline.IsActiveSession && restartedOffline.CurrentPlayer == null &&
             !GameResult.Data.HasValue, "Restarted offline session cleans up without restoring stale results.");
@@ -1638,6 +1665,10 @@ public sealed partial class LanRoomScenario : MonoBehaviour
         Require(panel != null && panel.name == "ResultPanel" && panel.transform.IsChildOf(mainCanvas.transform) &&
             panel.activeInHierarchy, "The result panel is a visible MainCanvas child.");
 
+        TMP_Text title = GetSerializedField<TMP_Text>(view, "resultTitleText");
+        Require(title != null && title.gameObject.activeInHierarchy &&
+            title.text == (result.Outcome == MatchOutcome.Victory ? "승리 · 보스 처치" : "패배 · 전원 쓰러짐"),
+            "Visible title matches the outcome.");
         TMP_Text durationText = GetSerializedField<TMP_Text>(view, "matchDurationText");
         Require(durationText != null && durationText.text == FormatResultDuration(result.MatchSeconds),
             "Visible result duration text matches the captured result.");
@@ -1653,6 +1684,12 @@ public sealed partial class LanRoomScenario : MonoBehaviour
             Require(columns.Length >= 2, "Both result columns are present.");
             foreach (PlayerResultUI column in columns)
             {
+                if (result.Outcome == MatchOutcome.Victory)
+                {
+                    Require(GetSerializedField<TMP_Text>(column, "noAugmentsText").gameObject.activeInHierarchy,
+                        "An empty build displays the no-augment message.");
+                    continue;
+                }
                 RectTransform content = GetSerializedField<RectTransform>(column, "augmentListContent");
                 Require(content != null && content.GetComponentsInChildren<TMP_Text>().Length > 0,
                     "Each result column displays an earned augment.");

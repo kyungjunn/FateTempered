@@ -1432,9 +1432,9 @@ public sealed class NetworkGameSession : MonoBehaviour
         if (matchFlow == null || matchFlow.Ended || manager == null || !manager.IsServer ||
             state != NetworkGameSessionState.Running)
             return;
-        matchFlow.Tick(lobby.CombatTime);
-        if (!matchFlow.Ended)
-            PublishReviveSnapshot();
+        matchFlow.Tick(lobby.CombatTime, SpawnManager.Instance != null && SpawnManager.Instance.BossDefeated);
+        if (matchFlow.Ended) return;
+        PublishReviveSnapshot();
     }
 
     internal void RefreshAugmentPause()
@@ -1503,12 +1503,12 @@ public sealed class NetworkGameSession : MonoBehaviour
         };
     }
 
-    // 서버: 살아 있는 멤버 0명. 적 생성·AI를 멈춘다. 결과 공개·로비 복귀는 Ended 단계에서 처리한다.
+    // 서버: 전멸 또는 보스 처치. 적 생성·AI를 멈춘다. 결과 공개·로비 복귀는 Ended 단계에서 처리한다.
     private void HandleMatchEnded()
     {
         float seconds = (float)(matchFlow.EndedAt - matchStartedAt);
         lobby?.SetAugmentPaused(false);
-        Debug.Log($"[Match] All players are down after {seconds:F1}s. Match ended.");
+        Debug.Log($"[Match] {matchFlow.Outcome} after {seconds:F1}s.");
         try
         {
             SpawnManager.Instance?.EndSession();
@@ -1541,7 +1541,7 @@ public sealed class NetworkGameSession : MonoBehaviour
                 continue;
             players.Add(PlayerResult.Capture(player.gameObject, member.DisplayName, member.ClientId));
         }
-        return new MatchResult { MatchSeconds = seconds, Players = players.ToArray() };
+        return new MatchResult { Outcome = matchFlow.Outcome, MatchSeconds = seconds, Players = players.ToArray() };
     }
 
     // 서버·클라이언트: 판 종료. 전투 세션을 닫고 결과 화면을 기다린다. 씬과 NGO는 유지한다.

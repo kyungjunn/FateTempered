@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// 오프라인: 플레이어 HP 0 → 결과 캡처 → 세션 종료.
-// 네트워크 판 종료(전원 쓰러짐)는 NetworkGameSession이 결과를 받아 GameResult에 기록한다.
+// 오프라인: 전멸 또는 보스 처치 → 결과 캡처 → 세션 종료.
+// 네트워크 판 종료는 NetworkGameSession이 결과를 받아 GameResult에 기록한다.
 public class GameEndHandler : MonoBehaviour
 {
     private PlayerStateManager stateManager;
@@ -43,8 +43,18 @@ public class GameEndHandler : MonoBehaviour
         stateManager.OnDead += HandleDead;
     }
 
-    // 플레이어 사망 후 경기 종료 처리
-    private void HandleDead()
+    private void LateUpdate()
+    {
+        if (ended || stateManager == null || NetworkGameSession.IsNetworkSessionActive) return;
+        GameManager game = GameManager.Instance;
+        if (game != null && game.IsActiveSession && game.CurrentPlayer == stateManager.gameObject &&
+            SpawnManager.Instance != null && SpawnManager.Instance.BossDefeated)
+            Finish(MatchOutcome.Victory);
+    }
+
+    private void HandleDead() => Finish(MatchOutcome.Defeat);
+
+    private void Finish(MatchOutcome outcome)
     {
         // 네트워크 판 종료는 세션이 결과 기록.
         if (ended || NetworkGameSession.IsNetworkSessionActive) return;
@@ -53,6 +63,7 @@ public class GameEndHandler : MonoBehaviour
         GameObject player = stateManager.gameObject;
         MatchResult result = new MatchResult
         {
+            Outcome = outcome,
             MatchSeconds = Time.time - combatStartTime,
             Players = new[] { PlayerResult.Capture(player, LocalPlayerProfile.LoadDisplayName(), 0) }
         };

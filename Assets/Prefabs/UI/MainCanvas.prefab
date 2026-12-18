@@ -6217,6 +6217,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResultPanelUI
   resultPanel: {fileID: 7390240283060260718}
+  resultTitleText: {fileID: 5518664378652104777}
   resultStatusText: {fileID: 5143936718095594726}
   matchDurationText: {fileID: 2757473661947228977}
   playerColumns:

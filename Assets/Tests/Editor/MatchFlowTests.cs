@@ -134,6 +134,35 @@ public static class MatchFlowTests
             Require(flow.Ended, "the remaining player going down ends the match");
         }
 
+        // 부활 예정 시각에 보스를 처치하면 팀 전원이 승리하고 부활은 취소된다.
+        {
+            var flow = new MatchFlow(10f, 0.5f, 2f);
+            int ended = 0;
+            flow.MatchEnded += () => ended++;
+            flow.Tick(0, true);
+            Require(!flow.Ended, "an empty roster cannot win");
+            var survivor = new FakeMember();
+            var down = new FakeMember { IsDead = true };
+            flow.Add(0, survivor);
+            flow.Add(1, down);
+            flow.Tick(1);
+            flow.Tick(11, true);
+            Require(flow.Ended && flow.Outcome == MatchOutcome.Victory && flow.EndedAt == 11,
+                "one survivor wins for the whole team");
+            survivor.IsDead = true;
+            flow.Tick(12, true);
+            flow.Remove(0, 13);
+            Require(ended == 1 && flow.Outcome == MatchOutcome.Victory && down.Revives == 0 &&
+                !flow.TryGetReviveTime(1, out _), "victory is final and cancels pending revives");
+        }
+
+        {
+            var flow = new MatchFlow(10f, 0.5f, 2f);
+            flow.Add(0, new FakeMember { IsDead = true });
+            flow.Tick(1, true);
+            Require(flow.Ended && flow.Outcome == MatchOutcome.Defeat, "a simultaneous wipe takes priority");
+        }
+
         // 중복 등록 무시.
         {
             var a = new FakeMember();

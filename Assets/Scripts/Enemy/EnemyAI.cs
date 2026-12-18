@@ -85,6 +85,12 @@ public class EnemyAI : MonoBehaviour
 
     private void Update()
     {
+        if (GameResult.HasResult)
+        {
+            StopAgent();
+            enabled = false;
+            return;
+        }
         if (Time.timeScale <= 0f) return;
 
         // 서버·오프라인 AI 실행 권한, 클라이언트 AI 비활성화

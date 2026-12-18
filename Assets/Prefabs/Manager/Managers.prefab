@@ -143,6 +143,7 @@ MonoBehaviour:
     additionalWeightPerLevel: 0
     maxSpawnWeight: 0
     forceSpawnOnUnlock: 1
+    isVictoryBoss: 1
   spawnEnemiesOnStart: 1
   spawnAllEnemyPointsOnStart: 1
   initialEnemyCount: 0

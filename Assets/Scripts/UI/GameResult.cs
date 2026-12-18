@@ -9,6 +9,8 @@ public static class GameResult
     // 결과 수신·초기화 시 패널 갱신 알림
     public static event Action Changed;
 
+    public static bool HasResult => data.HasValue;
+
     public static MatchResult? Data
     {
         get => data;

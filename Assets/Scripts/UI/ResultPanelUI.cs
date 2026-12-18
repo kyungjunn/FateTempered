@@ -8,6 +8,7 @@ public sealed class ResultPanelUI : MonoBehaviour
 {
     [Header("결과 패널")]
     [SerializeField] private GameObject resultPanel;
+    [SerializeField] private TMP_Text resultTitleText;
     [SerializeField] private TMP_Text resultStatusText;
     [SerializeField] private TMP_Text matchDurationText;
     [SerializeField] private PlayerResultUI[] playerColumns = new PlayerResultUI[2];
@@ -124,6 +125,7 @@ public sealed class ResultPanelUI : MonoBehaviour
         }
         resultVisible = true;
 
+        SetText(resultTitleText, result.Value.Outcome == MatchOutcome.Victory ? "승리 · 보스 처치" : "패배 · 전원 쓰러짐");
         SetText(matchDurationText, "경기 시간: " + FormatDuration(result.Value.MatchSeconds));
         RenderPlayers(result.Value);
 

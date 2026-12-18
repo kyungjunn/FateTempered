@@ -133,17 +133,24 @@ public struct PlayerResult : INetworkSerializable
     }
 }
 
-// 경기 결과 패킷: 승패 구분 없이 전원 체력 소진 시 종료
+public enum MatchOutcome : byte
+{
+    Defeat,
+    Victory
+}
+
 public struct MatchResult : INetworkSerializable
 {
+    public MatchOutcome Outcome;
     // 경기 진행 시간(초)
     public float MatchSeconds;
     // 참가자 결과 목록: 수신 배열 길이 0~2 제한
     public PlayerResult[] Players;
 
-    // 송수신 고정 순서: 경기 시간 → 참가자 수 → 참가자별 결과
+    // 송수신 고정 순서: 승패 → 경기 시간 → 참가자 수 → 참가자별 결과
     public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
     {
+        serializer.SerializeValue(ref Outcome);
         serializer.SerializeValue(ref MatchSeconds);
         int count = Players != null ? Players.Length : 0;
         serializer.SerializeValue(ref count);

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// 서버 전용 협동 판 규칙; 외부 시각 입력, 팀원 생존 시 지연 부활, 전원 쓰러짐 시 종료.
+// 서버 전용 협동 판 규칙; 외부 시각 입력, 팀원 생존 시 지연 부활, 전멸 또는 보스 처치 시 종료.
 public sealed class MatchFlow
 {
     // 생존 조회·실제 부활을 담당하는 플레이어 계약.
@@ -29,6 +29,7 @@ public sealed class MatchFlow
     private readonly float reviveInvulnerableSeconds;
 
     // 종료 확정 상태·시각 및 세션 계층으로 전달할 전이 알림.
+    public MatchOutcome Outcome { get; private set; }
     public bool Ended { get; private set; }
     public double EndedAt { get; private set; }
     public event Action<ulong> Downed;
@@ -69,8 +70,8 @@ public sealed class MatchFlow
         return entry != null && entry.Downed && !Ended;
     }
 
-    // 사망 감지 → 전멸 판정 → 예약 시각 도달자의 부활.
-    public void Tick(double now)
+    // 판정 순서 · 사망 감지 → 전멸 → 보스 처치 → 예약 부활
+    public void Tick(double now, bool bossDefeated = false)
     {
         if (Ended) return;
 
@@ -85,8 +86,13 @@ public sealed class MatchFlow
             }
         }
 
-        // 전멸 판정을 부활보다 우선하여 마지막 생존자 사망 시 즉시 종료.
+        // 전멸과 보스 처치가 같은 틱이면 패배 우선
         if (Evaluate(now)) return;
+        if (bossDefeated && entries.Count > 0)
+        {
+            Finish(MatchOutcome.Victory, now);
+            return;
+        }
 
         for (int i = 0; i < entries.Count; i++)
         {
@@ -105,10 +111,17 @@ public sealed class MatchFlow
         for (int i = 0; i < entries.Count; i++)
             if (!entries[i].Downed && !entries[i].Member.IsDead) return false;
 
+        Finish(MatchOutcome.Defeat, now);
+        return true;
+    }
+
+    private void Finish(MatchOutcome outcome, double now)
+    {
+        if (Ended) return;
+        Outcome = outcome;
         Ended = true;
         EndedAt = now;
         MatchEnded?.Invoke();
-        return true;
     }
 
     // 네트워크 참가자 ID로 서버 내부 항목 검색.

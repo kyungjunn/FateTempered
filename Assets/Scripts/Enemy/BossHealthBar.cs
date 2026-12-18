@@ -61,7 +61,8 @@ public class BossHealthBar : MonoBehaviour
     {
         ApplyVisuals();
 
-        if (hideAtTime >= 0f && Time.unscaledTime >= hideAtTime && hudRoot != null)
+        if (hudRoot != null && (GameResult.HasResult ||
+            (hideAtTime >= 0f && Time.unscaledTime >= hideAtTime)))
         {
             hudRoot.SetActive(false);
         }

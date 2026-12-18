@@ -1,17 +1,24 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// 같은 플레이어를 쫓는 적들에게 플레이어 둘레의 각도를 고르게 나눠 준다.
-// 시뮬레이션 인스턴스(오프라인·서버)의 EnemyAI만 사용한다.
+// 같은 대상을 추적하는 적들은 한 프레임의 방위각 계산 결과를 공유한다.
 public static class EnemySurroundSlots
 {
-    private static readonly Dictionary<Transform, List<EnemyAI>> chasers = new Dictionary<Transform, List<EnemyAI>>();
-    private static readonly List<EnemyAI> sorted = new List<EnemyAI>(32);
+    private sealed class Group
+    {
+        internal readonly List<EnemyAI> Members = new(8);
+        internal readonly Dictionary<EnemyAI, float> Angles = new(8);
+        internal int Frame = -1;
+    }
+
+    private static readonly Dictionary<Transform, Group> groups = new();
+    private static readonly List<(EnemyAI Enemy, float Bearing)> sorted = new(32);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
-        chasers.Clear();
+        groups.Clear();
+        sorted.Clear();
     }
 
     public static void Assign(EnemyAI enemy, Transform target)
@@ -19,62 +26,64 @@ public static class EnemySurroundSlots
         if (enemy == null) return;
         Release(enemy);
         if (target == null) return;
-        if (!chasers.TryGetValue(target, out List<EnemyAI> list))
-        {
-            list = new List<EnemyAI>(8);
-            chasers.Add(target, list);
-        }
-        list.Add(enemy);
+        if (!groups.TryGetValue(target, out var group))
+            groups.Add(target, group = new Group());
+        group.Members.Add(enemy);
+        group.Frame = -1;
     }
 
     public static void Release(EnemyAI enemy)
     {
-        Transform key = null;
-        foreach (KeyValuePair<Transform, List<EnemyAI>> pair in chasers)
+        foreach (var pair in groups)
         {
-            if (!pair.Value.Remove(enemy)) continue;
-            if (pair.Value.Count == 0) key = pair.Key;
-            break;
+            var group = pair.Value;
+            if (!group.Members.Remove(enemy)) continue;
+            group.Angles.Remove(enemy);
+            group.Frame = -1;
+            if (group.Members.Count == 0) groups.Remove(pair.Key);
+            return;
         }
-        if (!ReferenceEquals(key, null)) chasers.Remove(key);
     }
 
-    public static int CountFor(Transform target)
-    {
-        return target != null && chasers.TryGetValue(target, out List<EnemyAI> list) ? list.Count : 0;
-    }
+    public static int CountFor(Transform target) =>
+        target != null && groups.TryGetValue(target, out var group) ? group.Members.Count : 0;
 
-    // 현재 방위각 순서를 유지한 채 균등 분할한 각도(라디안). 혼자면 자기 방위각.
     public static float GetSlotAngle(EnemyAI enemy, Transform target)
     {
-        Vector3 center = target.position;
-        float own = Bearing(enemy.transform.position, center);
-        if (!chasers.TryGetValue(target, out List<EnemyAI> list) || list.Count <= 1) return own;
-
-        list.RemoveAll(e => e == null);
-        sorted.Clear();
-        sorted.AddRange(list);
-        sorted.Sort((a, b) => Bearing(a.transform.position, center).CompareTo(Bearing(b.transform.position, center)));
-
-        int count = sorted.Count;
-        int index = sorted.IndexOf(enemy);
-        if (index < 0) return own;
-
-        // 기준 각을 현재 방위각들의 원형 평균 편차로 잡아 슬롯이 무리 전체와 함께 회전하게 한다.
-        float step = Mathf.PI * 2f / count;
-        float sin = 0f, cos = 0f;
-        for (int i = 0; i < count; i++)
+        if (groups.TryGetValue(target, out var group) && group.Members.Count > 1)
         {
-            float offset = Bearing(sorted[i].transform.position, center) - i * step;
+            if (group.Frame != Time.frameCount) Rebuild(group, target.position);
+            if (group.Angles.TryGetValue(enemy, out float angle)) return angle;
+        }
+        return Bearing(enemy.transform.position, target.position);
+    }
+
+    private static void Rebuild(Group group, Vector3 center)
+    {
+        group.Frame = Time.frameCount;
+        group.Angles.Clear();
+        group.Members.RemoveAll(member => member == null);
+        sorted.Clear();
+        foreach (var member in group.Members)
+            sorted.Add((member, Bearing(member.transform.position, center)));
+        if (sorted.Count == 0) return;
+        sorted.Sort((a, b) => a.Bearing.CompareTo(b.Bearing));
+
+        // 기존 원형 평균 편차와 균등 간격을 유지한다.
+        float step = Mathf.PI * 2f / sorted.Count;
+        float sin = 0f, cos = 0f;
+        for (int i = 0; i < sorted.Count; i++)
+        {
+            float offset = sorted[i].Bearing - i * step;
             sin += Mathf.Sin(offset);
             cos += Mathf.Cos(offset);
         }
         float baseAngle = Mathf.Atan2(sin, cos);
-        return baseAngle + index * step;
+        for (int i = 0; i < sorted.Count; i++)
+            group.Angles[sorted[i].Enemy] = baseAngle + i * step;
+        sorted.Clear();
     }
 
-    private static float Bearing(Vector3 position, Vector3 center)
-    {
-        return Mathf.Atan2(position.z - center.z, position.x - center.x);
-    }
+    private static float Bearing(Vector3 position, Vector3 center) =>
+        Mathf.Atan2(position.z - center.z, position.x - center.x);
 }

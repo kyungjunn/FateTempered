@@ -9,6 +9,11 @@ public sealed class NetworkPlayerMotor : NetworkBehaviour
 {
     // 입력 단절 시 이동을 해제할 비스케일 시간 제한
     public const float InputTimeout = 0.25f;
+    // 입력이 그대로여도 서버 만료 시간보다 자주 확인을 보낸다.
+    private const float InputRefresh = InputTimeout / 5f;
+    private Vector2 sentMove;
+    private float sentYaw;
+    private double nextRefresh;
     // 서버가 검증한 최신 이동 입력, NetworkVariable 복제 대상 아님
     public Vector2 CurrentMoveInput { get; private set; }
 
@@ -72,6 +77,7 @@ public sealed class NetworkPlayerMotor : NetworkBehaviour
     // 이동·점프·입력 유효 시간 초기화
     private void ClearInput()
     {
+        nextRefresh = 0;
         CurrentMoveInput = Vector2.zero;
         jumpPending = false;
         lastInputTime = float.NegativeInfinity;
@@ -83,8 +89,19 @@ public sealed class NetworkPlayerMotor : NetworkBehaviour
     public void SubmitInput(Vector2 move, float yawDegrees, bool jump)
     {
         if (networkDespawned || !IsSpawned || !IsOwner || !NetworkAuthority.CanProcessCombatInput) return;
-        if (IsServer) AcceptInput(move, yawDegrees, jump);
-        else SubmitInputRpc(move, yawDegrees, jump);
+        if (IsServer)
+        {
+            AcceptInput(move, yawDegrees, jump);
+            return;
+        }
+
+        // 이동·정지·회전 변화와 점프는 즉시 전송한다. 동일한 입력만 합친다.
+        double now = Time.unscaledTimeAsDouble;
+        if (!jump && now < nextRefresh && move.Equals(sentMove) && yawDegrees == sentYaw) return;
+        SubmitInputRpc(move, yawDegrees, jump);
+        sentMove = move;
+        sentYaw = yawDegrees;
+        nextRefresh = now + InputRefresh;
     }
 
     // 소유자 → 서버: 이동 방향·회전각·점프 의도

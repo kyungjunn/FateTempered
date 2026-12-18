@@ -12,6 +12,10 @@ public class EnemyAnimator : MonoBehaviour
 
     private EnemyAttack enemyAttack;
     private NetworkAnimator networkAnimator;
+    private bool quantizeMovement;
+    private float smoothedSpeed;
+    private int speedStep;
+    private const int SpeedSteps = 16;
 
     private static readonly int MoveSpeedHash = Animator.StringToHash("MoveSpeed");
     private static readonly int AttackHash = Animator.StringToHash("Attack");
@@ -34,6 +38,13 @@ public class EnemyAnimator : MonoBehaviour
 
         enemyAttack = GetComponent<EnemyAttack>();
         networkAnimator = GetComponentInChildren<NetworkAnimator>();
+        quantizeMovement = TryGetComponent<EnemyAI>(out _) && !(enemyAttack is BossEnemyAttack);
+    }
+
+    private void OnEnable()
+    {
+        smoothedSpeed = 0f;
+        speedStep = -1;
     }
 
     private void Update()
@@ -52,7 +63,19 @@ public class EnemyAnimator : MonoBehaviour
             moveSpeed = Mathf.Clamp01(agent.velocity.magnitude / agent.speed);
         }
 
-        animator.SetFloat(MoveSpeedHash, moveSpeed, moveSpeedDampTime, Time.deltaTime);
+        if (!quantizeMovement || networkAnimator == null || !networkAnimator.IsSpawned)
+        {
+            animator.SetFloat(MoveSpeedHash, moveSpeed, moveSpeedDampTime, Time.deltaTime);
+            return;
+        }
+
+        // NetworkAnimator는 float의 미세한 변화도 전송한다. 이동 연출만 1/16 간격으로 갱신한다.
+        float blend = moveSpeedDampTime > 0f ? 1f - Mathf.Exp(-Time.deltaTime / moveSpeedDampTime) : 1f;
+        smoothedSpeed = Mathf.Lerp(smoothedSpeed, moveSpeed, blend);
+        int step = Mathf.RoundToInt(smoothedSpeed * SpeedSteps);
+        if (step == speedStep) return;
+        speedStep = step;
+        animator.SetFloat(MoveSpeedHash, (float)step / SpeedSteps);
     }
 
     public void PlayAttack()

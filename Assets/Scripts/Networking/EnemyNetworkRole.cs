@@ -15,6 +15,7 @@ public sealed class EnemyNetworkRole : NetworkBehaviour
     private NetworkTickSystem ticks;
     private EnemyHealth health;
     private EnemyAttack attack;
+    private Animator culledAnimator;
     private float basePosition, baseAngle;
     private int interval, remaining, fullFrame;
 
@@ -53,11 +54,27 @@ public sealed class EnemyNetworkRole : NetworkBehaviour
         }
 
         SetSimulation(false);
+        // 게스트의 일반 적만 화면 밖 본 갱신 생략. 서버 공격 이벤트와 루트 모션은 유지한다.
+        if (motion != null)
+        {
+            var animator = GetComponentInChildren<Animator>();
+            if (animator != null && !animator.applyRootMotion &&
+                animator.cullingMode == AnimatorCullingMode.AlwaysAnimate)
+            {
+                culledAnimator = animator;
+                animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+            }
+        }
     }
 
     // 풀 반환 전 틱 구독 해제 · 다음 스폰에 이전 거리 설정 전파 방지
     public override void OnNetworkDespawn()
     {
+        if (culledAnimator != null)
+        {
+            culledAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            culledAnimator = null;
+        }
         if (ticks == null) return;
         ticks.Tick -= UpdateMotionThresholds;
         ticks = null;

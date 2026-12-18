@@ -66,8 +66,14 @@ public class EnemyHealthBar : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (canvas == null)
+        if (canvas == null || !canvas.gameObject.activeSelf)
         {
+            return;
+        }
+
+        if (showOnlyWhenDamaged && Time.time >= hideAtTime)
+        {
+            SetVisible(false);
             return;
         }
 
@@ -82,11 +88,6 @@ public class EnemyHealthBar : MonoBehaviour
         if (cameraTransform != null)
         {
             canvas.transform.rotation = cameraTransform.rotation;
-        }
-
-        if (showOnlyWhenDamaged && canvas.gameObject.activeSelf && Time.time >= hideAtTime)
-        {
-            SetVisible(false);
         }
     }
 

@@ -55,6 +55,7 @@ public sealed partial class LanRoomScenario : MonoBehaviour
         var runner = new GameObject("LanRoomScenario").AddComponent<LanRoomScenario>();
         DontDestroyOnLoad(runner.gameObject);
         runner.host = role == "host";
+        runner.crowdTest = Array.IndexOf(args, "--lan-test-crowd") >= 0;
         runner.runProbes = Array.IndexOf(args, "--lan-test-probes") >= 0;
         runner.augmentUiOnly = Array.IndexOf(args, "--lan-test-augment-ui") >= 0;
         runner.nonLoopback = Array.IndexOf(args, "--lan-test-nonloopback") >= 0;
@@ -271,7 +272,8 @@ public sealed partial class LanRoomScenario : MonoBehaviour
                 yield return VerifyNinjaFlames(host);
                 yield return VerifyCommonSkillCards(host);
             }
-            if (cycle == 1) yield return VerifyNetworkEnemies(host);
+            if (crowdTest) yield return MeasureCrowd();
+            else if (cycle == 1) yield return VerifyNetworkEnemies(host);
             if (cycle == 2)
             {
                 yield return VerifyDownedRevive(host);
@@ -318,6 +320,7 @@ public sealed partial class LanRoomScenario : MonoBehaviour
             yield return Wait(() => MarkExists(host ? "guest-stopped" : "host-stopped", cycle), "both peers ready for restart");
             report.cycles++;
             Record("cycle " + cycle + " complete");
+            if (crowdTest) yield break;
         }
         yield return HostLossAndSolo();
     }

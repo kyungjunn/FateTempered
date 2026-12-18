@@ -42,6 +42,8 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private LayerMask separationLayers = ~0;
 
     private static readonly Collider[] separationHits = new Collider[16];
+    private double separationSample = double.NegativeInfinity;
+    private Vector3 separationPush;
     private Transform slotTarget;
 
     private NavMeshAgent agent;
@@ -137,6 +139,7 @@ public class EnemyAI : MonoBehaviour
 
     private void OnDisable()
     {
+        separationSample = double.NegativeInfinity;
         ReleaseSlot();
     }
 
@@ -195,9 +198,23 @@ public class EnemyAI : MonoBehaviour
     {
         if (!CanUseAgent() || separationSpeed <= 0f) return;
 
+        // 같은 물리 틱의 렌더 프레임에서는 마지막 밀어내기 벡터를 공유한다.
+        double sample = Time.fixedTimeAsDouble;
+        if (sample != separationSample)
+        {
+            separationSample = sample;
+            separationPush = GetSeparationPush();
+        }
+        if (separationPush.sqrMagnitude >= 0.0001f)
+            agent.Move(separationPush * (separationSpeed * Time.deltaTime));
+    }
+
+    private Vector3 GetSeparationPush()
+    {
         float radius = agent.radius;
         float probe = radius * 2f * separationRadiusMultiplier;
-        int count = Physics.OverlapSphereNonAlloc(transform.position, probe, separationHits, separationLayers,
+        Vector3 position = transform.position;
+        int count = Physics.OverlapSphereNonAlloc(position, probe, separationHits, separationLayers,
             QueryTriggerInteraction.Ignore);
         Vector3 push = Vector3.zero;
         for (int i = 0; i < count; i++)
@@ -208,22 +225,23 @@ public class EnemyAI : MonoBehaviour
             EnemyAI other = hit.GetComponentInParent<EnemyAI>();
             if (other == null || other == this || other.enemyHealth.IsDead) continue;
 
-            Vector3 away = transform.position - other.transform.position;
+            Vector3 away = position - other.transform.position;
             away.y = 0f;
             float minDistance = (radius + other.agent.radius) * separationRadiusMultiplier;
-            float distance = away.magnitude;
-            if (distance >= minDistance) continue;
+            float squared = away.sqrMagnitude;
+            if (squared >= minDistance * minDistance) continue;
+            float distance = Mathf.Sqrt(squared);
             if (distance < 0.001f)
             {
                 // 완전히 겹치면 인스턴스 순서로 방향을 정해 둘이 같은 쪽으로 밀리지 않게 한다.
                 away = GetInstanceID() < other.GetInstanceID() ? transform.right : -transform.right;
-                distance = 0f;
+                push += away;
+                continue;
             }
-            push += away.normalized * ((minDistance - distance) / minDistance);
+            push += away * ((minDistance - distance) / (minDistance * distance));
         }
 
-        if (push.sqrMagnitude < 0.0001f) return;
-        agent.Move(Vector3.ClampMagnitude(push, 1f) * (separationSpeed * Time.deltaTime));
+        return Vector3.ClampMagnitude(push, 1f);
     }
 
     // 대기 상태

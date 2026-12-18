@@ -601,7 +601,7 @@ public class SpawnManager : MonoBehaviour
         return sqrDistance <= maxSqrDistance;
     }
 
-    private GameObject SpawnEnemyAt(Transform spawnPoint, GameObject prefab, Vector3? position = null)
+    internal GameObject SpawnEnemyAt(Transform spawnPoint, GameObject prefab, Vector3? position = null)
     {
         if (!CanRunEnemySpawning || spawnPoint == null || prefab == null)
         {

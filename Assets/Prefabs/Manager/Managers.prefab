@@ -93,9 +93,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
   playerPrefab: {fileID: 2495826255417891551, guid: a00b95da9253d3945b8d8a9a716728dc, type: 3}
-  enemyPrefab: {fileID: 7102015375107000001, guid: 51e0b0826579490cb6a7a4586c53f528, type: 3}
+  enemyPrefab: {fileID: 1571042049591659991, guid: 51e0b0826579490cb6a7a4586c53f528, type: 3}
   enemySpawnEntries:
-  - prefab: {fileID: 7102015375107000001, guid: 51e0b0826579490cb6a7a4586c53f528, type: 3}
+  - prefab: {fileID: 1571042049591659991, guid: 51e0b0826579490cb6a7a4586c53f528, type: 3}
     minPlayerLevel: 1
     spawnWeight: 8
     allowInitialSpawn: 1
@@ -135,7 +135,7 @@ MonoBehaviour:
     additionalWeightPerLevel: 1
     maxSpawnWeight: 5
     forceSpawnOnUnlock: 1
-  - prefab: {fileID: 8302015375107000000, guid: ac772f7131e24e84a539a043852e3294, type: 3}
+  - prefab: {fileID: 9221057764814011280, guid: ac772f7131e24e84a539a043852e3294, type: 3}
     minPlayerLevel: 7
     spawnWeight: 0
     allowInitialSpawn: 0

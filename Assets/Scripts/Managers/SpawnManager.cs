@@ -52,6 +52,7 @@ public class SpawnManager : MonoBehaviour
     private readonly List<Transform> enemySpawnPoints = new List<Transform>();
     private readonly Dictionary<GameObject, GameObject> activeEnemyPrefabs = new Dictionary<GameObject, GameObject>();
 
+    private EnemySpawnLayout spawnLayout;
     private GameObject spawnedPlayer;
     private PlayerLevelSystem playerLevelSystem;
     private Coroutine enemySpawnRoutine;
@@ -351,6 +352,7 @@ public class SpawnManager : MonoBehaviour
     {
         if (!CanRunEnemySpawning) return;
         enemySpawnPoints.Clear();
+        spawnLayout = null;
 
         if (NetworkGameSession.IsNetworkSessionActive)
         {
@@ -358,7 +360,10 @@ public class SpawnManager : MonoBehaviour
             foreach (GameObject root in networkMapScene.GetRootGameObjects())
                 foreach (Transform candidate in root.GetComponentsInChildren<Transform>(true))
                     if (candidate.CompareTag("EnemySpawnPoint"))
+                    {
                         enemySpawnPoints.Add(candidate);
+                        if (spawnLayout == null) spawnLayout = candidate.GetComponentInParent<EnemySpawnLayout>();
+                    }
             return;
         }
 
@@ -375,6 +380,7 @@ public class SpawnManager : MonoBehaviour
             if (point != null)
             {
                 enemySpawnPoints.Add(point.transform);
+                if (spawnLayout == null) spawnLayout = point.GetComponentInParent<EnemySpawnLayout>();
             }
         }
     }
@@ -386,6 +392,12 @@ public class SpawnManager : MonoBehaviour
         if (!CanRunOfflineSpawning || prefab == null) return false;
         if (enemySpawnPoints.Count == 0) CacheEnemySpawnPoints();
         if (enemySpawnPoints.Count == 0) return false;
+
+        if (spawnLayout != null)
+        {
+            enemy = SpawnReinforcement(prefab);
+            return enemy != null;
+        }
 
         int start = UnityEngine.Random.Range(0, enemySpawnPoints.Count);
         for (int pass = 0; pass < 2; pass++)
@@ -499,15 +511,17 @@ public class SpawnManager : MonoBehaviour
             return false;
         }
 
-        Transform spawnPoint = PickEnemySpawnPoint();
+        return SpawnReinforcement(PickEnemyPrefab(false)) != null;
+    }
 
-        if (spawnPoint == null)
-        {
-            return false;
-        }
-
-        SpawnEnemyAt(spawnPoint, PickEnemyPrefab(false));
-        return true;
+    private GameObject SpawnReinforcement(GameObject prefab)
+    {
+        if (!CanRunEnemySpawning || prefab == null || enemySpawnPoints.Count == 0) return null;
+        if (spawnLayout == null) return SpawnEnemyAt(PickEnemySpawnPoint(), prefab);
+        if (!spawnLayout.TryFindPosition(enemySpawnPoints, activeEnemies, prefab,
+            minSpawnDistanceFromPlayer, maxSpawnDistanceFromPlayer, spawnPointPickAttempts, out Vector3 point))
+            return null;
+        return SpawnEnemyAt(spawnLayout.transform, prefab, point);
     }
 
     private Transform PickEnemySpawnPoint()
@@ -701,14 +715,7 @@ public class SpawnManager : MonoBehaviour
                 continue;
             }
 
-            Transform spawnPoint = PickEnemySpawnPoint();
-
-            if (spawnPoint == null)
-            {
-                return;
-            }
-
-            GameObject spawnedEnemy = SpawnEnemyAt(spawnPoint, entry.Prefab);
+            GameObject spawnedEnemy = SpawnReinforcement(entry.Prefab);
             if (spawnedEnemy == null || !CanRunEnemySpawning) return;
             entry.MarkUnlockSpawned();
             Debug.Log($"Unlocked enemy spawned: {entry.Prefab.name} at player level {playerLevel}");

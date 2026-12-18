@@ -1,0 +1,118 @@
+=== north ===
+map=Assets/Scenes/Map.unity root=True surface=1 sun=1 cameras=1 player=NinjaPlayer(Clone) start=(54.00, 4.12, 70.00) hp=100 initial=4 key=True
+t=0.00 spawn=SlimeEnemy(Clone) pos=(66.00, 4.06, 74.00) d=12.65
+t=0.00 spawn=SkeletonEnemy(Clone) pos=(46.00, 4.06, 74.00) d=8.94
+t=0.00 spawn=SkeletonEnemy(Clone) pos=(66.00, 4.06, 66.00) d=12.65
+t=0.00 spawn=SlimeEnemy(Clone) pos=(46.00, 4.06, 66.00) d=8.94
+t=0.00 pos=(54.00, 4.12, 70.00) health=100 moved=0.00 chase=0 attacks=0 dealt=0 status=Idle
+t=1.01 pos=(54.00, 5.31, 73.75) health=100 moved=3.75 chase=3 attacks=0 dealt=0 status=Jump
+layout=True openings=4 active=4 registered=1 ok=True v=(46.00, 4.08, 74.00) checks=miss miss miss miss miss miss miss miss 
+t=2.01 pos=(54.35, 4.10, 78.73) health=100 moved=8.74 chase=3 attacks=0 dealt=0 status=Move
+t=3.01 pos=(54.69, 4.10, 83.73) health=100 moved=13.74 chase=3 attacks=0 dealt=0 status=Move
+t=4.01 pos=(55.04, 4.10, 88.71) health=100 moved=18.73 chase=3 attacks=0 dealt=0 status=Move
+t=5.00 pos=(55.39, 4.10, 93.67) health=100 moved=23.72 chase=3 attacks=0 dealt=0 status=Move
+t=5.02 spawn=SlimeEnemy(Clone) pos=(64.54, 4.08, 88.53) d=10.54
+t=5.02 spawn=SkeletonEnemy(Clone) pos=(63.33, 4.08, 100.54) d=10.44
+t=6.00 pos=(55.73, 4.10, 98.66) health=100 moved=28.71 chase=5 attacks=0 dealt=0 status=Move
+layout=True openings=4 active=6 registered=1 ok=True v=(66.07, 4.08, 96.80) checks=PathComplete/True/17.8 PathComplete/True/11.8 PathComplete/True/11.5 PathComplete/True/7.8 PathComplete/True/12.1 PathComplete/True/7.4 PathComplete/True/11.1 PathComplete/True/11.5 
+t=7.00 pos=(56.08, 4.10, 103.65) health=100 moved=33.71 chase=5 attacks=0 dealt=0 status=Move
+t=8.00 pos=(56.43, 4.10, 108.64) health=100 moved=38.71 chase=5 attacks=0 dealt=0 status=Move
+t=9.00 pos=(56.77, 4.10, 113.63) health=100 moved=43.72 chase=5 attacks=0 dealt=0 status=Move
+t=10.00 pos=(57.12, 4.10, 118.61) health=100 moved=48.71 chase=5 attacks=0 dealt=0 status=Move
+t=10.03 spawn=SkeletonEnemy(Clone) pos=(65.28, 4.08, 125.31) d=10.44
+t=10.03 spawn=SkeletonEnemy(Clone) pos=(47.59, 4.08, 114.31) d=10.54
+t=11.00 pos=(57.47, 4.10, 123.60) health=100 moved=53.71 chase=7 attacks=0 dealt=0 status=Move
+layout=True openings=4 active=8 registered=1 ok=True v=(47.15, 4.08, 121.64) checks=PathComplete/True/9.6 PathComplete/True/9.3 PathComplete/True/6.4 PathComplete/True/9.4 PathComplete/True/16.3 PathComplete/True/12.3 PathComplete/True/9.3 PathComplete/True/10.4 
+t=12.00 pos=(57.81, 4.10, 128.59) health=100 moved=58.71 chase=7 attacks=0 dealt=0 status=Move
+t=13.00 pos=(58.16, 4.10, 133.57) health=100 moved=63.71 chase=7 attacks=0 dealt=0 status=Move
+t=14.00 pos=(58.51, 4.10, 138.56) health=100 moved=68.71 chase=7 attacks=0 dealt=0 status=Move
+t=15.00 pos=(58.86, 4.10, 143.55) health=100 moved=73.71 chase=7 attacks=0 dealt=0 status=Move
+t=15.05 spawn=SkeletonEnemy(Clone) pos=(52.25, 4.08, 135.57) d=10.57
+t=15.05 spawn=SkeletonEnemy(Clone) pos=(57.15, 4.08, 133.36) d=10.58
+t=16.00 pos=(59.20, 4.10, 148.54) health=100 moved=78.71 chase=9 attacks=0 dealt=0 status=Move
+layout=True openings=4 active=10 registered=1 ok=True v=(55.78, 4.08, 138.62) checks=miss miss PathComplete/True/0.9 PathComplete/True/0.9 PathComplete/True/5.6 PathComplete/True/3.2 PathComplete/True/0.9 miss 
+t=17.00 pos=(59.51, 4.10, 149.60) health=100 moved=79.87 chase=9 attacks=0 dealt=0 status=Move
+front=NorthSouth bounds=Center: (56.00, 10.00, 151.00), Extents: (88.00, 6.00, 1.00) hit=0.3973389 trigger=False
+near=NorthSouth bounds=Center: (56.00, 10.00, 151.00), Extents: (88.00, 6.00, 1.00) trigger=False
+near=Stone_structure bounds=Center: (56.00, 7.13, 149.40), Extents: (1.38, 3.13, 1.37) trigger=False
+near=Arena floor bounds=Center: (56.00, 3.50, 70.00), Extents: (88.00, 0.50, 80.00) trigger=False
+near=NinjaPlayer(Clone) bounds=Center: (59.50, 5.00, 149.52), Extents: (0.50, 1.00, 0.50) trigger=False
+nav=True closest=(59.51, 4.08, 149.48) distance=0.120482
+front=NorthSouth bounds=Center: (56.00, 10.00, 151.00), Extents: (88.00, 6.00, 1.00) hit=0.3946686 trigger=False
+near=NorthSouth bounds=Center: (56.00, 10.00, 151.00), Extents: (88.00, 6.00, 1.00) trigger=False
+near=Stone_structure bounds=Center: (56.00, 7.13, 149.40), Extents: (1.38, 3.13, 1.37) trigger=False
+near=Arena floor bounds=Center: (56.00, 3.50, 70.00), Extents: (88.00, 0.50, 80.00) trigger=False
+near=NinjaPlayer(Clone) bounds=Center: (59.51, 5.00, 149.52), Extents: (0.50, 1.00, 0.50) trigger=False
+nav=True closest=(59.51, 4.08, 149.48) distance=0.1231272
+t=18.00 pos=(59.69, 4.10, 149.60) health=100 moved=79.89 chase=9 attacks=0 dealt=0 status=Move
+t=19.00 pos=(59.81, 4.10, 149.60) health=97 moved=79.90 chase=9 attacks=1 dealt=0 status=Move
+pass=True mode=north W=True maxDistance=80.04 minY=4.10 peakY=5.32 landed=True initial=4 unique=10 chased=9 enemyAttacks=1 attacked=False received=3 dealt=0 offMesh=0 tooClose=0 reachedNorth=True choices=0 elapsed=20.00
+
+=== fight ===
+map=Assets/Scenes/Map.unity root=True surface=1 sun=1 cameras=1 player=NinjaPlayer(Clone) start=(58.00, 4.12, 70.00) hp=100 initial=4 key=True
+t=0.00 spawn=SkeletonEnemy(Clone) pos=(46.00, 4.06, 74.00) d=12.65
+t=0.00 spawn=SkeletonEnemy(Clone) pos=(66.00, 4.06, 66.00) d=8.94
+t=0.00 spawn=SlimeEnemy(Clone) pos=(66.00, 4.06, 74.00) d=8.94
+t=0.00 spawn=SlimeEnemy(Clone) pos=(46.00, 4.06, 66.00) d=12.65
+t=0.00 pos=(58.00, 4.12, 70.00) health=100 moved=0.00 chase=0 attacks=0 dealt=0 status=Idle
+t=1.01 pos=(58.00, 5.31, 73.26) health=100 moved=3.26 chase=3 attacks=0 dealt=0 status=Jump
+t=2.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=3 attacks=0 dealt=0 status=Idle
+t=3.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=3 attacks=0 dealt=0 status=Idle
+t=4.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=3 attacks=0 dealt=0 status=Idle
+t=5.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=3 attacks=0 dealt=0 status=Idle
+t=5.03 spawn=SkeletonEnemy(Clone) pos=(66.00, 4.08, 74.00) d=8.03
+t=5.03 spawn=SkeletonEnemy(Clone) pos=(66.00, 4.08, 66.00) d=10.80
+t=6.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=5 attacks=0 dealt=0 status=Idle
+t=7.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=5 attacks=0 dealt=0 status=Idle
+t=8.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=5 attacks=0 dealt=0 status=Idle
+t=9.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=5 attacks=0 dealt=0 status=Idle
+t=10.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=5 attacks=0 dealt=0 status=Idle
+t=10.03 spawn=SkeletonEnemy(Clone) pos=(66.00, 4.08, 66.00) d=10.80
+t=10.03 spawn=SlimeEnemy(Clone) pos=(66.00, 4.08, 74.00) d=8.03
+t=11.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=7 attacks=0 dealt=0 status=Idle
+t=12.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=7 attacks=0 dealt=0 status=Idle
+t=13.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=7 attacks=0 dealt=10 status=Attack
+t=14.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=7 attacks=0 dealt=20 status=Attack
+t=15.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=7 attacks=0 dealt=30 status=Attack
+t=15.04 spawn=SkeletonEnemy(Clone) pos=(66.00, 4.08, 66.00) d=10.80
+t=15.04 spawn=SkeletonEnemy(Clone) pos=(66.00, 4.08, 74.00) d=8.03
+t=15.58 spawn=BatEnemy(Clone) pos=(49.00, 4.08, 67.85) d=10.50
+pause at 15.57795 scale=0 options=3 names=Health_Data,AttackSpeed_Data,NinjaEndBurst_Data
+after click paused=False scale=1 hp=100
+t=16.26 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=10 attacks=0 dealt=40 status=Attack
+t=17.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=10 attacks=0 dealt=50 status=Attack
+t=18.01 pos=(58.00, 4.10, 73.26) health=100 moved=3.26 chase=10 attacks=1 dealt=60 status=Attack
+t=19.01 pos=(58.00, 4.10, 73.26) health=97 moved=3.26 chase=10 attacks=1 dealt=60 status=Idle
+t=20.01 pos=(58.00, 4.10, 73.26) health=97 moved=3.26 chase=10 attacks=1 dealt=70 status=Attack
+t=20.05 spawn=SkeletonEnemy(Clone) pos=(66.00, 4.08, 66.00) d=10.80
+t=20.05 spawn=SkeletonEnemy(Clone) pos=(66.00, 4.08, 74.00) d=8.03
+t=21.01 pos=(58.00, 4.10, 73.26) health=97 moved=3.26 chase=12 attacks=1 dealt=80 status=Attack
+pass=True mode=fight W=True maxDistance=3.26 minY=4.10 peakY=5.32 landed=True initial=4 unique=13 chased=12 enemyAttacks=1 attacked=True received=3 dealt=90 offMesh=0 tooClose=0 reachedNorth=False choices=1 elapsed=22.01
+
+=== boss ===
+map=Assets/Scenes/Map.unity root=True surface=1 sun=1 cameras=1 player=NinjaPlayer(Clone) start=(58.00, 4.12, 70.00) hp=100 initial=4 key=True
+targets=2 point2=(54.00, 4.12, 70.00) valid=100/100
+targets=2 point2=(60.00, 4.12, 149.40) valid=100/100
+targets=2 point2=(135.00, 4.12, 70.00) valid=100/100
+targets=2 point2=(56.00, 4.12, 18.00) valid=100/100
+two positions checks=400 valid=400 tooClose=0 min=8.709
+level=2 selected=True paused=False enemyCount=5 types=SkeletonEnemy(Clone),BatEnemy(Clone)
+level=3 selected=True paused=False enemyCount=7 types=GiantEnemy(Clone),SkeletonEnemy(Clone),BatEnemy(Clone),GhostEnemy(Clone)
+level=4 selected=True paused=False enemyCount=7 types=GiantEnemy(Clone),SkeletonEnemy(Clone),BatEnemy(Clone),GhostEnemy(Clone)
+level=5 selected=True paused=False enemyCount=7 types=GiantEnemy(Clone),SkeletonEnemy(Clone),BatEnemy(Clone),GhostEnemy(Clone)
+level=6 selected=True paused=False enemyCount=7 types=GiantEnemy(Clone),SkeletonEnemy(Clone),BatEnemy(Clone),GhostEnemy(Clone)
+level=7 selected=True paused=False enemyCount=8 types=GiantEnemy(Clone),SkeletonEnemy(Clone),BatEnemy(Clone),GhostEnemy(Clone),TreeBossEnemy(Clone)
+boss=TreeBossEnemy(Clone) distance=8.657952 nav=True
+final level=7 paused=False
+
+=== host ===
+entry=Entry
+Creating Host started; loading the shared TeamLobby. 
+Lobby Starting the LAN room responder. 
+start gate open
+LoadingMatch Loading InGame on every participant. 
+LoadingMatch Loading Map on every participant. 
+host=True clients=1 state=Running map=Assets/Scenes/Map.unity spawns=True players=1 foes=4 networked=4
+host state=Running activeEnemies=6 clients=1
+exit=Entry listening=False mapLoaded=False
+

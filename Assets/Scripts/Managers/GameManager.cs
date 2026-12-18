@@ -151,7 +151,8 @@ public class GameManager : MonoBehaviour
                 if (player != null && player.TryGetComponent(out PlayerAugments augments))
                     augments.ReleaseAll();
             });
-            RunSessionCleanup(() => resourceLoader?.ReleaseResources());
+            // 씬 종료 순서에 따라 로더가 먼저 파괴될 수 있어 Unity의 null 검사를 사용한다.
+            if (resourceLoader != null) RunSessionCleanup(resourceLoader.ReleaseResources);
         }
         finally
         {

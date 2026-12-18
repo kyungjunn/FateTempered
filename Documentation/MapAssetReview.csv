@@ -1,0 +1,519 @@
+﻿판정(기획 단계),검토 조건,현재 Map 참조,빌드 씬 참조,신규안 의존성,3개 팩 밖 다른 Assets 참조,원본 Bytes,프로젝트 경로,GUID
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,6735664,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/Terrain/TerrainData_6dc76592-a48a-4163-91df-c29ec1a99c66.asset,c40d5572f8d7d6843bd8d20c21f1c0be
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,6712728,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/Terrain/TerrainData_832163fb-b19c-4118-97c2-cf0a3b224fca.asset,b273ce15435a60644bcd2c174476a708
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,6707728,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/Terrain/TerrainData_88efe361-6f68-4188-bcd0-e9554ca440b9.asset,f2e008cefb3ff674e8c681a3f961fb80
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,6703652,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/Terrain/TerrainData_445999c2-5240-4b5c-9394-4cacb62d7eec.asset,1587ce82db2499e4185b7701bf0d532b
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,6703412,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/Terrain/TerrainData_d3c37e8d-6092-48f4-b81e-93b97326e4d2.asset,dbe8ee5abb1344a4e8a8b80348f13db8
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,6664832,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/Terrain/TerrainData_ff4b5190-b520-4d46-b960-ee1d0967df26.asset,3349f3f4495a62f40895e095545b535e
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,6234872,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/Terrain/TerrainData_c82c1fc5-a7ad-4f88-a7ff-c071a4dae8e5.asset,d9f3564d21751d046890366f3fc55400
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,5935696,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/Terrain/New Terrain.asset,e0829138c40f356458f259edb063d67a
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,5749016,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/Terrain/TerrainData_984456c3-d32f-475f-a118-27bb19f92a65.asset,abd9fc8a29ea3f549bf82c3d3b8c843f
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,328672,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Fruit_Tree_01_apples.fbx,fb0559a36ae9650449b6e3c26d5076a5
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,328544,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Fruit_Tree_01_pears.fbx,ab5654911e4a8494190af9551d81ea81
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,324720,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Fruit_Tree_01_plums.fbx,0ef9f3b550a8ffd40ab0be1ae6034fe1
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,302352,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Fruit_Tree_01_green.fbx,f222748f1796b2e49a56a2fbf7563247
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,279703,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Water_NM_01.png,a78adb8868cccbe4a92d9d81db916e6e
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,232469,Assets/Polytope Studio/Lowpoly_Village/Sources/Shaders/PT_Buildings_Shader_PBR.shader,255b400e6b8ac644588946664da1ff3f
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,228064,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Pine_Tree_03_dead.fbx,021e9eaa88033da4c94bcdeddffe6562
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,213847,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Fruit_Tree_Leaves_01.png,d2f321fff7f05aa49ad106541e997dd3
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,210046,Assets/Polytope Studio/Lowpoly_Environments/Sources/Shaders/PT_Water_Shader.shader,39cf68574afc7f248bd78a99c3800e00
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,196652,Assets/Polytope Studio/Lowpoly_Village/Sources/Textures/PT_texture.tga,16357eda3fc18dd459a8218b92769643
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,189741,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/Fence.prefab,516f5b8c780f050499e83e3e45588ae9
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,178416,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Rocks/PT_Ore_Rock_01_split.fbx,e011a827265c38e44baeae9310a2a9e2
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,158875,Assets/Polytope Studio/Lowpoly_Environments/Sources/Shaders/PT_Vegetation_Plants_Shader.shader,233be0623027421449b81f7423abaf79
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,158753,Assets/Polytope Studio/Lowpoly_Environments/Sources/Shaders/PT_Vegetation_Flowers_Shader.shader,69e2e8c890f00e04e945ccd10e764372
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,154615,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Poppy_01.png,e0eab39b8993b684dbb9800cf1151d33
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,151856,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Fruit_Tree_01_dead.fbx,3ebf65d3a6489594ca09a35d85d43b0a
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,144272,Assets/Polytope Studio/Lowpoly_Village/Sources/Meshes/Modular/Bridge/PT_Wooden_Bridge_02.fbx,06585c4a497d08f4591a54ccfdb05bcf
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,119624,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Grass_01.png,1b92b31acbcdce24ba9dc6d01dbc2e84
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,119045,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Mushrooms_01.png,9a9ed1d4f54a1ce4a9331c6a1a926976
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,104608,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Rocks/PT_Ore_Rock_01.fbx,a9129ae83f8faf646961b70c4b103833
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,102109,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Grass_High_01.png,b458cb1c79cb9894196830046f2621fa
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,72384,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Fruit_Tree_01_logs.fbx,268a14e7ef45f1542a7d335b0a20d200
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,59312,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Rocks/PT_Menhir_Rock_02.fbx,e0fe1b80592a0144babd1bf297ad32ad
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,55840,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Shrubs/PT_Generic_Shrub_01_dead.fbx,0101712be5ca1c7449afe15d548c8817
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,45584,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Flowers/PT_Poppy_02.fbx,5c7de3ea78afce6468d2ebe76dd0bf6d
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,44576,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Plants/PT_Grass_02.fbx,8c71f03fcb0c13644a30696cafc5cda8
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,38160,Assets/Polytope Studio/Lowpoly_Village/Sources/Meshes/Modular/Fence/PT_Modular_Fence_Wood_03.fbx,955f7ab7f12013b42b2aa2e494846f3a
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,36688,Assets/Polytope Studio/Lowpoly_Village/Sources/Meshes/Modular/Fence/PT_Modular_Fence_Wood_01.fbx,ed920bad5318ee347ad3e34dd82e273f
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,35984,Assets/Polytope Studio/Lowpoly_Village/Sources/Meshes/Modular/Fence/PT_Modular_Fence_Wood_02.fbx,b67d2b761d3397348831d776dbb33e03
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,32384,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Pine_Tree_03_stump.fbx,13bd9962aed9bef41bc2dd73a559c317
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,29856,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Mushrooms/PT_Caesars_Mushroom_01.fbx,2ec966d90911a454c9760fa28789a4f8
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,9355,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Fruit_Tree_01_plums.prefab,367ab66e2689a8345a8fb8fd14a4f90c
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,9348,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Fruit_Tree_01_apples.prefab,e05ae677c7b3bc546bd36b488586fb0c
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,9348,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Fruit_Tree_01_pears.prefab,b62637568d07eb141b948ab45ea8c3d4
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,9347,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Fruit_Tree_01_green.prefab,c31bf8ec8e29cd74f9fb9a970fde7a53
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,9159,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Shrubs/PT_Generic_Shrub_01_dead.prefab,8cf2966042f7c2f44ac97cda7cc59eff
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,9149,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Fruit_Tree_01_dead.prefab,c6a512d95615f534cbe31aba1aaa354c
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,9108,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Pine_Tree_03_dead.prefab,c7827efbbf7212f42803476ce3f9d082
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,9099,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Rocks/PT_Menhir_Rock_02.prefab,0f3d14a9a6b2ceb469c15d151552a614
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,9099,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Rocks/PT_Ore_Rock_01_split.prefab,4202bcf0261b7184381139880446dfd6
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,7315,Assets/Polytope Studio/Lowpoly_Village/Prefabs/Modular/Bridge/PT_Wooden_Bridge_02.prefab,46f8d17b9eeef754ebc1008196f84bdd
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,5448,Assets/Polytope Studio/Lowpoly_Village/Sources/Textures/PT_Medieval_Buildings_Texture_01.png,34892be16c52f1948b4b5666052d6bf5
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,5390,Assets/Polytope Studio/Lowpoly_Village/Sources/Textures/PT_Medieval_Buildings_Texture_Mask_01.png,c91055552562c3941a1c318e8d5bc5c5
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,4159,Assets/Polytope Studio/Lowpoly_Village/Sources/Materials/PT_Buildings_mat.mat,d55b08511377b684395dab1b9fba6a16
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,3767,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Fruit_Tree_Foliage_Mat.mat,0a1f44318dd467a45bfef81ad0e8855a
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,3523,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Mushrooms_mat.mat,c522ec7c62be0c145bc320ad11705a67
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,3218,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/PT_High_Grass_Mat.mat,33e92b212d568b844ae30511d6c23987
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,3098,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Poppy_mat.mat,67c85a5a0248e2a4a98e653c8e7eeb9e
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,2932,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Fruit_Tree_Opaque_mat.mat,3922c043c1c52cb47a7b1bfed562a4b6
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,2453,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/PT_River_Rock_Pile_02_v1.prefab,e4f62d5abc5742c4eabbbf96fe54193c
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,2445,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/PT_High_Grass_02_v1.prefab,aa8ea3d66a87ed449832e8709ec90517
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,2445,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Mushrooms/PT_Caesars_Mushroom_01.prefab,5228c984e5be7284d8d83c18096254dd
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,2442,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/PT_Grass_02_v1.prefab,53083e9d6ba91ba4cad309a95b8c8f20
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,2442,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/PT_Grass_02_v2.prefab,3ade7fcf53c8246418eb3c493d6d2178
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,2442,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/PT_Poppy_02_v1.prefab,7917e70f5baa68944aad80732cb08b3d
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,2440,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Fruit_Tree_01_logs.prefab,c0c32672766a81647b04690fc9ed3595
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,2359,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Water_mat.mat,3e36df56c6fa5f64085c14d9d4f6f8d9
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,2114,Assets/Polytope Studio/Lowpoly_Village/Sources/Materials/PT_mat.mat,56532089e45dbc1479865e115cc8c637
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,1267,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/PT_Grass_Mat 1.mat,8ce8268a24bfebc4ca972ae10f12aece
+교체 후 재검토,Map 교체 및 기존 씬 백업 후 의존성 재검사,Y,Y,N,N,1020,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Grass_Mat.mat,09473d06882d1414b84b1fdb7a095516
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,20967897,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Skybox_Texture_01.png,d8b9a114dc91e7d4e9885d54ca9d957f
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,778747,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Generic_Tree_Leaves_01.png,f2ee3ef6a109f0f4b8bfd6f7c1e310f4
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,383206,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Fruit_Tree_Flowers_01.png,724a83e90c1cd7b4b9d1b71dd08962b6
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,211993,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/icon_Instagram.png,a76d56770814df042a1b794d9ecb8972
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,152864,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Fruit_Tree_01_green_cut.fbx,1500a5535a073af4797d5ba960824cb3
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,131282,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/game3.png,5bc3cd71938c078458115fcd4b2ab6f1
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,128149,Assets/Polytope Studio/Lowpoly_Village/Sources/Shaders/PT_Buildings_Glass_PBR.shader,21227b39e56cdf547b03504ab8fc3047
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,127074,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/game4.png,63f20a75401bcd4418b3dbe0f81337bf
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,117536,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Pine_Tree_03_dead_cut.fbx,3b8d3c0077d69eb4db5ee5754518f067
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,109830,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/game2.png,d909ab474b336d64d92b2e7c7418929d
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,109194,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/banner_dark.png,b1d2d07a2fd7be646ab43c446a26a69e
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,107518,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/demo2.png,fa0c858bdcc96034db2d517c25f78cbc
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,105430,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/demo1.png,e807c876d0b15e1408d27b4ce183f39b
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,96749,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/game5.png,2133ab72c9db7a848a24f4062c21aa18
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,87090,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Environment_Free.unity,c732593fe76e5a84197f9cd13963f706
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,83549,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/game1.png,c01efabcc3dd1d24c8086afb3b996ad4
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,81072,Assets/Polytope Studio/Lowpoly_Village/Sources/Meshes/Modular/Fence/PT_Modular_Gate_Wood_01.fbx,be10e17a73c475f41849cedee3245fd3
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,79600,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Fruit_Tree_01_dead_cut.fbx,ddcbcdd7a43212c4d86fe33f77dac074
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,73184,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Pine_Tree_03_logs.fbx,e9a01d2a3de15954eb2cccf4df7f3d5b
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,72592,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Pine_Tree_03_green_cut.fbx,2a5e649cde00dd847885c694eb77f1fb
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,51021,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/game6.png,0ed9a6c5c2e1c8845a27b9272cc81405
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,32896,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Fruit_Tree_01_stump.fbx,f42a2ed0c78e45643bba339ed33235d4
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,9551,Assets/Polytope Studio/Lowpoly_Village/Prefabs/Modular/Fence/PT_Modular_Gate_Wood_01.prefab,5db93e6325024c749aa2663b9998053d
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,9112,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Flowers/PT_Poppy_02.prefab,f593bc20677ebf14abd27a4853408c68
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,9102,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Plants/PT_Grass_02.prefab,6cdd667aa0034cd4dadc8d58a65fb098
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,9090,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Rocks/PT_Ore_Rock_01.prefab,3dd97330b2ebd884e9f796894e026064
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,8578,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/icon_artstation.png,3b363c299ea09004da446d737b8dc988
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,8063,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/icon_Tiktok.png,883dcf0a9b42c1e49bc88ef484e7030a
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,7935,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/icon_twitter.png,443409fd0c41a114ea53fa917605b527
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,6385,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/icon_facebook.png,a4be55d94a4745c489dca6d060068259
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,6102,Assets/Polytope Studio/Welcome_Screen/Editor/Textures/icon_Youtube.png,fb18d91a172a7f646a87b3d1b31e20e5
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,4794,Assets/Polytope Studio/Lowpoly_Village/Sources/Textures/PT_Medieval_Buildings_Texture_01mask2.png,da4b5e2c1255f2e40bad4bd005f99f2c
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,3791,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Generic_Leaf_mat.mat,aac20e0005fef5248bc0774a19a05e87
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,2856,Assets/Polytope Studio/Lowpoly_Village/Prefabs/Modular/Fence/PT_Modular_Fence_Wood_01.prefab,21a364ddeffc797439f2a5721660b0e6
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,2856,Assets/Polytope Studio/Lowpoly_Village/Prefabs/Modular/Fence/PT_Modular_Fence_Wood_03.prefab,2c59246f075efff4eacdd481ad75421a
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,2843,Assets/Polytope Studio/Lowpoly_Village/Prefabs/Modular/Fence/PT_Modular_Fence_Wood_02.prefab,ae358aa425fe140409d8a560f4492730
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,2519,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Pine_Tree_03_green_cut.prefab,1caa73a6296593c46bb83d678ff6609b
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,2514,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Fruit_Tree_01_green_cut.prefab,c0fdfdeafe3a1404a8766f946dd531d0
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,2447,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Pine_Tree_03_dead_cut.prefab,53e1939cdeda3f04caaa240bfd830e5e
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,2445,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Fruit_Tree_01_dead_cut.prefab,66d0615cc71cd48408b75ff3f99c97af
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,2444,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Pine_Tree_03_stump.prefab,c8b350551fbedc84c8025d7d29f3a018
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,2443,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Fruit_Tree_01_stump.prefab,fb070a2d31206d9499ecc8a77be0ebf0
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,2442,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Pine_Tree_03_logs.prefab,244ce2af788c0c346b86cbc0473811b0
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,2299,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Skybox_mat.mat,59573b088aaea0442bf29e0a0e9d1339
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,2161,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Terrain_mat.mat,48c26796e9175d14a9b2eccded92bb92
+기존 팩 검토,데모와 에디터 스크립트 참조 확인 후 결정,N,N,N,N,2057,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/Plane mat.mat,4c216a70af6ef22419431af877580ddb
+별도 검토,컴파일 또는 고지 문서 확인,N,N,N,N,22076,Assets/Polytope Studio/Welcome_Screen/Editor/PT_Welcome_Screen.cs,0a8cb9de01d10dc45b2e1f6d52738d76
+별도 검토,컴파일 또는 고지 문서 확인,N,N,N,N,2403,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/PT_PlayerMovement.cs,8f5721f45a4372242a249d3bb70958a8
+별도 검토,컴파일 또는 고지 문서 확인,N,N,N,N,1965,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/PT_MouseLook.cs,51763bafdae3792488a76927e0169d7a
+보존,Trim.mat의 _DetailAlbedoMap 연결 해제 및 재검사 전 보존,N,N,Y,N,136005871,Assets/Altar_Ruins_FREE/Art/Textures/Trim_Sheet/Trim_Sheet_Displacement.exr,606e4d926a5bb5240abebb11503b8e94
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,34996610,Assets/Altar_Ruins_FREE/Art/Textures/Trim_Sheet/Trim_Sheet_Normal.png,2875856d989c58740ac76c8b83473269
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,32895599,Assets/Altar_Ruins_FREE/Art/Textures/Trim_Sheet/Trim_Sheet_Diffuse.png,dc5df07879c0acc499b4c264a7fdc098
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,18886629,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Ground_Grass_Green_01.png,8c75ba30e5f76df4fb30725e4c9bf38a
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,18769064,Assets/Altar_Ruins_FREE/Art/Textures/Trim_Sheet/Trim_Sheet_AO.png,bc658048a7d0685479675fc3d9ad2116
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,4793914,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Ground_Generic_03.png,e0b09c625cee17a48b22b2cf949cd320
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,930761,Assets/Altar_Ruins_FREE/Art/Textures/Trim_Sheet/Trim_Sheet_Specular.png,7c96459df9ce0e747bcf96692638085e
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,495238,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Generic_Leaves_01.png,55a083d549e055045948e2083099df16
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,432637,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Tree_Trunk_01.png,5733ec0c27e7c9d41a230d27ca7b85d4
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,317484,Assets/FinottiGames/LowPoly Crystals/Models/Crystals/Crystals.fbx,02b77eb9cc2f74a4a8ff94b3629fd9ec
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,251453,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Pine_Tree_01.png,47c82777887e3fc46bc141849b1b3ccb
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,200243,Assets/Polytope Studio/Lowpoly_Environments/Sources/Shaders/PT_Rock_Shader.shader,cd18bd550ff6630468660d0150eed511
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,182331,Assets/Polytope Studio/Lowpoly_Environments/Sources/Shaders/PT_Vegetation_Opaque_Shader.shader,270965b004462ae41bd125bc783c0fa6
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,158276,Assets/Polytope Studio/Lowpoly_Environments/Sources/Shaders/PT_Vegetation_Foliage_Shader.shader,77e1a76a38ecd5a46a270afb12894dd5
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,151312,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Trees/PT_Pine_Tree_03_green.fbx,c2dcabc4d03cc9b4098225e59529d20d
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,N,N,146143,Assets/FinottiGames/LowPoly Crystals/Readme.pdf,c894ce37b4208534c95b8a66261537ab
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,83840,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Shrubs/PT_Generic_Shrub_01_green.fbx,cc43ed905f6a9d24a86d3eb531265e85
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,76687,Assets/FinottiGames/LowPoly Crystals/Shaders/URP/ImphenziaPixPal_URP.shadergraph,ac21f2e33f466e2468f7aee3e175acc5
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,N,N,75347,Assets/FinottiGames/LowPoly Crystals/Shaders/HDRP/ImphenziaPixPal_HDRP.shadergraph,41219e67aa8be594898885cab9915b32
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,N,N,70416,Assets/FinottiGames/LowPoly Crystals/FG_Crystals_Grid_Lite.unity,ae6e84b0f702ca84f8c05869d0f58c24
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,70032,Assets/Altar_Ruins_FREE/Art/Meshes/New/Platform_circle.fbx,661f7a0a427f16b4fab2b867d46c1249
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,67888,Assets/Altar_Ruins_FREE/Art/Meshes/New/Stone_structure.fbx,7d214fb4c9318d648ba5b656883fc827
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,58240,Assets/Altar_Ruins_FREE/Art/Meshes/New/Arch_1.fbx,cfd148bf500aa2444849292cec174da0
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,53904,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Rocks/PT_River_Rock_Pile_02.fbx,e5e1b3c0d2be60b47981235187af0936
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,51632,Assets/Altar_Ruins_FREE/Art/Meshes/New/Arch_5.fbx,40d9568caca7b6a4191b2d61bb59726c
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,48368,Assets/Polytope Studio/Lowpoly_Environments/Sources/Meshes/Rocks/PT_Generic_Rock_01.fbx,f226223b3a11d2d4b980aaa520301583
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,45520,Assets/Altar_Ruins_FREE/Art/Meshes/New/Altar_2.fbx,a19d297fa261349458aa7eb3a93bf64b
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,40688,Assets/Altar_Ruins_FREE/Art/Meshes/New/Gate.fbx,aee38e96c4782504d9ed367518bc8ad6
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,39024,Assets/Altar_Ruins_FREE/Art/Meshes/New/Gate_broken.fbx,445e323dbc4963a40a68a504105c4d95
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,35933,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Runes_02.png,d329461fd2714384088c78ea5f4c2765
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,33696,Assets/Altar_Ruins_FREE/Art/Meshes/New/Broken_column.fbx,af49571495de4ae4dae437fb7a5694b7
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,31824,Assets/Altar_Ruins_FREE/Art/Meshes/New/Column.fbx,0e06d9df5e755664e8d1888183a3de49
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,29328,Assets/Altar_Ruins_FREE/Art/Meshes/New/Wall_round_4.fbx,c9b3ab8a62297454caea171e0c274b6f
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,28064,Assets/Altar_Ruins_FREE/Art/Meshes/New/Wall_round_1.fbx,fdde67c7bdb983c42ad3cc509a62cc3e
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,26048,Assets/Altar_Ruins_FREE/Art/Meshes/New/Stone_post_4.fbx,155d8ff4de2517443af0d4a2e098e551
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,25693,Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Rocks_01.png,a195a893970f3ab4990bd06e18a0b308
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,22816,Assets/Altar_Ruins_FREE/Art/Meshes/New/Wall_broken_1.fbx,c0423410e75ff2b4db74227b05951170
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,21984,Assets/Altar_Ruins_FREE/Art/Meshes/New/Wall_broken_2.fbx,a94cceefb8fd0e3458c25915eb681b34
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,20976,Assets/Altar_Ruins_FREE/Art/Meshes/New/Rubble_7.fbx,a03a6d2a5e17a3f4b8d8c88d8c0e46d5
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,20544,Assets/Altar_Ruins_FREE/Art/Meshes/New/Rubble_5.fbx,2d12fb171f6669e41abaed193e4651c4
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,19840,Assets/Altar_Ruins_FREE/Art/Meshes/New/Rubble_4.fbx,147918f20a4b4784e8ac0bd47f4cf782
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,19744,Assets/Altar_Ruins_FREE/Art/Meshes/New/Stone_slab_1.fbx,180c67175c958b64690d9a791cdf86f7
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,14612,Assets/FinottiGames/LowPoly Crystals/Textures/Base_Map/ImphenziaPixPal_BaseColor.png,cdca10b11e81bbb4595db9116b131950
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,N,N,11137,Assets/FinottiGames/LowPoly Crystals/Materials/HDRP/Base_Map/Mat_ImphenziaPixPal_HDRP.mat,0c95688a8a2386643a73a15786d56da1
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,N,N,10431,Assets/FinottiGames/LowPoly Crystals/Materials/HDRP/Terrain/M_Terrain_HDRP.mat,c46efa91a3bebd441a67c3c5d1ffb638
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,9390,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Shrubs/PT_Generic_Shrub_01_green.prefab,ef8374d642969b14baa54045236c5fb0
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,9343,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Trees/PT_Pine_Tree_03_green.prefab,d250af4848f51154f9a2bf6a85b60ac2
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,9111,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Rocks/PT_River_Rock_Pile_02.prefab,bee651b89d6b3ef48b19cfe8a4c9fa42
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,9096,Assets/Polytope Studio/Lowpoly_Environments/Prefabs/Rocks/PT_Generic_Rock_01.prefab,58cd8dc8c2359174baa15aa31e302c8b
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,6820,Assets/FinottiGames/LowPoly Crystals/Textures/Base_Map/ImphenziaPixPal_Emission.png,f91d8aa683f645c418d9f93a1c474ad3
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,4351,Assets/FinottiGames/LowPoly Crystals/Materials/URP/Base_Map/Mat_ImphenziaPixPal_URP.mat,ff85926a4944dbc4c82904f7a2a707c9
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,N,N,4242,Assets/FinottiGames/LowPoly Crystals/Materials/Skyboxes/Skybox.mat,8360d0430d648134d853dace0ef10161
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,N,N,4069,Assets/FinottiGames/LowPoly Crystals/Materials/Builit - in/Base_Map/Mat_ImphenziaPixPal.mat,444c3363f377062499d939c364fe19e6
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,N,N,3881,Assets/FinottiGames/LowPoly Crystals/Materials/Builit - in/Terrain/M_Terrain.mat,55902d792e4131242af7c7f4ee9b7f27
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,N,N,3855,Assets/FinottiGames/LowPoly Crystals/Materials/URP/Terrain/M_Terrain_URP.mat,daec4725a42901b4685a370990d876ca
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3719,Assets/Altar_Ruins_FREE/Prefabs/Platform_circle.prefab,0ae4894d0ffc9e548a213b900985035e
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3716,Assets/Altar_Ruins_FREE/Prefabs/Broken_column.prefab,8cf645c240c282b41b38a5af46846bfe
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3716,Assets/Altar_Ruins_FREE/Prefabs/Stone_post_4.prefab,f5fcddf7c557ef34b8d4c75b669162db
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3716,Assets/Altar_Ruins_FREE/Prefabs/Wall_broken_1.prefab,1b3ce48c2b359cb4dbaaebc696e0000b
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3715,Assets/Altar_Ruins_FREE/Prefabs/Wall_broken_2.prefab,a6d3a17eec68a114ca1109067bf7944d
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3715,Assets/Altar_Ruins_FREE/Prefabs/Wall_round_4.prefab,58dfcaf28c6dd5a44be9d436675e78f2
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3714,Assets/Altar_Ruins_FREE/Prefabs/Gate_broken.prefab,ef6637b158d121a49a7a64a32b144d65
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3714,Assets/Altar_Ruins_FREE/Prefabs/Stone_structure.prefab,d30e344a1f7e2204183a8a78085861a0
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3714,Assets/Altar_Ruins_FREE/Prefabs/Wall_round_1.prefab,f44bd2ebbc2748e48ac67d9032340953
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3711,Assets/Altar_Ruins_FREE/Prefabs/Altar_2.prefab,505bbaa8e62141a4fa45b71b546d892e
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3711,Assets/Altar_Ruins_FREE/Prefabs/Rubble_7.prefab,e77b06465a58954489959b4e3cb2a9e7
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3710,Assets/Altar_Ruins_FREE/Prefabs/Column.prefab,37380212a864b1945b978800a3b6ebb6
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3710,Assets/Altar_Ruins_FREE/Prefabs/Stone_slab_1.prefab,369a6555e8630db42bcb7f2977a6d669
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3708,Assets/Altar_Ruins_FREE/Prefabs/Arch_5.prefab,587b6250aa17880428b40904ecbd8db7
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3707,Assets/Altar_Ruins_FREE/Prefabs/Rubble_4.prefab,086408abb6d7a744b845bede82867fe9
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3706,Assets/Altar_Ruins_FREE/Prefabs/Arch_1.prefab,f9f0f4a1091a6c94393f6bbb45248a87
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3706,Assets/Altar_Ruins_FREE/Prefabs/Gate.prefab,d85af9727a37242438a334019cfc1760
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,3704,Assets/Altar_Ruins_FREE/Prefabs/Rubble_5.prefab,f2bbde1e97af50043b6528698c78c99a
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,3526,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Rocks_mat.mat,93415edde47040648869ae6638d33ced
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,N,N,3406,Assets/FinottiGames/LowPoly Crystals/Volume_Profile/FG_Crystal.asset,53e88f9b3dd4cbf449fbf4be35bfe43a
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,3339,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Pine_Tree_Leaves_Mat.mat,823cb446423dd7747b7454d5cf133e75
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,3145,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Pine_Tree_Trunk_Mat.mat,f43a7dc4f39c5654a8211b83259e32a9
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,3111,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Generic_Tree_Leaves_mat.mat,066ded06e6a8eb240893ea7b8efb66b4
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,2927,Assets/Polytope Studio/Lowpoly_Environments/Sources/Materials/PT_Generic_Tree_Trunk_mat.mat,e6ce4253a748b0849a04b87f33cc539d
+보존,선정 프리팹과 재귀 의존성,N,N,Y,N,2817,Assets/Altar_Ruins_FREE/Art/Textures/Trim_Sheet/Trim.mat,b2ed19392a578c649ab906b22d2b073e
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2655,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_02_Purple.prefab,15c4cb145b954b840839d83fcf36e23c
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2655,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_03_Purple.prefab,6ed274bc80c306a49aabe0ae981ae4fb
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2655,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_04_Purple.prefab,52bea1e2a391dfa4c9ef22ec61428d37
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2654,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_01_Green.prefab,542bfd268e9c2df4599570f0383ab1c4
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2654,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_05_Purple.prefab,5afc71bde6efd6441a90414d2e938c25
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2653,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_01_Purple.prefab,57b17f5bb3d995347860c35334c6221f
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2653,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_03_Green.prefab,f1502ca1afd1fa04189d5b7891aff7fd
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2653,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_04_Cyan.prefab,cbd53b593e6a4f8459bd7c3265fb0043
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2653,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_04_Green.prefab,cba685546013af742b26eba30bf35b3c
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2653,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_05_Cyan.prefab,5bac2fcace2e4a645af12786511fcba7
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2653,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_05_Green.prefab,31b2019d40fe65545a3d06b80d7a64c5
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2652,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_01_Cyan.prefab,9510212c0d32fb648ba7114fc7945a60
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2652,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_02_Cyan.prefab,c7596af1b13c18c40b00bb6f9c27945d
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2652,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_03_Cyan.prefab,d65dad49b5746a8438ba43235a4cee02
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2652,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_03_Red.prefab,7db7ff93d58a7174b84f598103007ee1
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2652,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_04_Red.prefab,c5a0a0ce73ff82448831fd0b15dbd682
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2651,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_02_Green.prefab,8c703dff9ba0c20449f6ec23aa52bddc
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2649,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_01_Red.prefab,1fc8b07f0630630458f6ab0b1bbb4def
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2649,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_02_Red.prefab,62599582a370fd445bb3d939f23248c4
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,2643,Assets/FinottiGames/LowPoly Crystals/Prefabs/Small_Cluster/LP_Crystal_Cluster_Small_05_Red.prefab,66f5962e952778844aa38f3e482d18cb
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,Y,N,869,Assets/FinottiGames/LowPoly Crystals/Textures/Base_Map/ImphenziaPixPal_Attributes.png,48e25e51e90f83447a26e8a837fde5ab
+보존,크리스탈 공용 리소스 및 고지 포함 전체 보존,N,N,N,N,849,Assets/FinottiGames/LowPoly Crystals/Licence/Third-Party.txt,b8e434486c9f69146872fa9c786e4bb9
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,732,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/Ground_Layer_01.terrainlayer,52ac57c2c14c60b4d88913beb57dce00
+보존,선정 프리팹과 재귀 의존성,Y,Y,Y,N,732,Assets/Polytope Studio/Lowpoly_Demos/Environment_Free/Helpers/Ground_Layer_02.terrainlayer,f7ce30ec9b280b34cacb1a1005349890
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,151558801,Assets/Altar_Ruins_FREE/Art/Textures/Tree/Tree_Displacement.exr,9a7e1b1c4bbd2504d9b6ae8cbe054f82
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,135542454,Assets/Altar_Ruins_FREE/Art/Textures/Ground/Ground_Displacement.exr,7f4c6f44555584143a91165a01798c34
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,45098918,Assets/Altar_Ruins_FREE/Art/Textures/Tree/Tree_Normal.png,a694cf25dd1d8d142ac8bdaabe51dfd5
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,44017444,Assets/Altar_Ruins_FREE/Art/Textures/Ground/Ground_Normal.png,e58976ba6c296ed4d88c6766711ea84c
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,40620415,Assets/Altar_Ruins_FREE/Art/Textures/Old/Ground/Ground_Albedo.png,00f65423ac3a5d143b053dd6aee134f1
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,39542166,Assets/Altar_Ruins_FREE/Art/Textures/Ground/Ground_Diffuse.png,45dec13cefc871140b599fd852da258d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,39132609,Assets/Altar_Ruins_FREE/Art/Textures/Trim_Mossy/Trim_Sheet_Normal.png,19434e3d601941545b31f28c5abe64d8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,37078635,Assets/Altar_Ruins_FREE/Art/Textures/Tree/Tree_Diffuse.png,7e3d44e08929e24418bbe4096a0f3ecf
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,36788777,Assets/Altar_Ruins_FREE/Art/Textures/Trim_Mossy/Trim_Sheet_Diffuse.png,860358bcda026dd449a6d36f0e71e533
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,29777830,Assets/Altar_Ruins_FREE/Art/Textures/Old/Arches/Arches_diffuse.png,2f6a944f79fc9a84da9d0acfd8fe3510
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,28750616,Assets/Altar_Ruins_FREE/Art/Textures/Old/Flag/Flag_normal.png,7e48b62d41c21a841b5476ef4a933559
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,26900801,Assets/Altar_Ruins_FREE/Art/Textures/Old/Flag/Flag_diffuse.png,8ff72fcbb850a4743961f09a3d9c823b
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,22657314,Assets/Altar_Ruins_FREE/Art/Textures/Old/Arches/Arches_normal.png,f1a23409899deda41bc05106b155464a
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,22335813,Assets/Altar_Ruins_FREE/Art/Textures/Old/Ground/Ground_Normal.png,04d9ed0b9ad7e974b9796193a5086e44
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,21231916,Assets/Altar_Ruins_FREE/Art/Textures/Tree/Tree_AO.png,5e6169811adda7b4c8bdd200d98a0c41
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,20251494,Assets/Altar_Ruins_FREE/Art/Textures/Ground/Ground_AO.png,6608618fc0382134aa77c624c9ae8154
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,19787391,Assets/Altar_Ruins_FREE/Art/Textures/Ground/Ground_Gloss.png,5a410c4e7f81aec4cbc6df4a6bf83dc6
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,18573016,Assets/Altar_Ruins_FREE/Art/Textures/Trim_Mossy/Trim_Sheet_Gloss.png,a96100f18af120d42807a1107131635a
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,18566865,Assets/Altar_Ruins_FREE/Art/Textures/Old/Tree/Tree_normal.png,affc7c971d3855b4f862a51d20192cea
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,17653797,Assets/Altar_Ruins_FREE/Art/Textures/Tree/Tree_Gloss.png,3b86350077593194faeef8a64d70c251
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,17601849,Assets/Altar_Ruins_FREE/Art/Textures/Trim_Mossy/Trim_Sheet_AO.png,bcfa25a806dc3ce40bec44dbad91e3e7
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,17381542,Assets/Altar_Ruins_FREE/Art/Textures/Old/Altar/Altar_normal.png,68ff2024e2f6cbe41a1f4a38b1e338c4
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,17247134,Assets/Altar_Ruins_FREE/Art/Textures/Trim_Sheet/Trim_Sheet_Gloss.png,3148012251198ab4fb0b5c4ba63bc0f9
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,17015215,Assets/Altar_Ruins_FREE/Art/Textures/Old/Altar/Altar_diffuse.png,3abd1e20b7072fd4cbad2da22a66b01f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,16907356,Assets/Altar_Ruins_FREE/Art/Textures/Old/Tree/Tree_diffuse.png,141de214f5a19c140b3b79cf80ac1506
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,15550534,Assets/Altar_Ruins_FREE/Art/Textures/Old/Entrance/Entrance_diffuse.png,32d756ae64e0bf140a7ce675ee94fcb0
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,15458768,Assets/Altar_Ruins_FREE/Art/Textures/Old/Entrance/Entrance_normal.png,d11d4a22fce989a4c904bfcfdb95bdfc
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,14953849,Assets/Altar_Ruins_FREE/Art/Textures/Old/Platform/Platform_normal.png,65eafb24dae60ba46aa8e14e0ba6d3df
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,14734811,Assets/Altar_Ruins_FREE/Art/Textures/Old/Platform/Platform_diffuse.png,fdb2644dcbd4bcf4096bd8f2ef927b11
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,6803116,Assets/Altar_Ruins_FREE/Art/Textures/Old/Altar/Altar_ao.png,4bfc5ad74c7475945889d0eec068632e
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,5974262,Assets/Altar_Ruins_FREE/Art/Textures/Old/Entrance/Entrance_ao.png,42794269067bab84488bb8c09d1fe81b
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,5956221,Assets/Altar_Ruins_FREE/Art/Textures/Moon.png,9f2903e04a160eb48a13771ae892be6f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,5915642,Assets/Altar_Ruins_FREE/Art/Textures/Old/Arches/Arches_ao.png,e91c8f0356da93441bc2c7885d8c19cf
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,5729957,Assets/Altar_Ruins_FREE/Art/Textures/Old/Tree/Tree_ao.png,28e1077f2035f5b418597cbcd9b38ae6
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,5456296,Assets/Altar_Ruins_FREE/Art/Textures/Old/Platform/Platform_ao.png,fcff810be95cbce4d9c7429524b9b984
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2388533,Assets/Altar_Ruins_FREE/Art/Textures/Ground/Ground_Specular.png,1698b6531711a39439f060b0ca6ada49
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2081856,Assets/Altar_Ruins_FREE/Old Terrain.asset,beaed5ec106e48d43a1e4cfb0551717f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,1958952,Assets/Altar_Ruins_FREE/New Terrain.asset,09fad266971d86742a3fcab97fba5567
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,1926520,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene/Lightmap-1_comp_light.exr,5a677cbf748db304bbd2fc49fbf58d52
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,1204124,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene_Old/Lightmap-0_comp_light.exr,df027e713e0b29e4eaf6632cb1ae9b10
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,1156842,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene_Old/Lightmap-1_comp_light.exr,108084ad75fb89a48b0f5e8d1fccd5a4
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,1076410,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene/Lightmap-0_comp_light.exr,6589c667262c5c640a0a1717cb552600
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,974032,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene_Old/Lightmap-2_comp_light.exr,2a93cc4f80454ad489f1b30bdc59a81e
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,968242,Assets/Altar_Ruins_FREE/Art/Textures/Trim_Mossy/Trim_Sheet_Specular.png,2ee305a1e4c730d4c86d6515b8a06b0a
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,570858,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene/Lightmap-1_comp_dir.png,dd4a8d9bcbfd3af47bb167f89038372c
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,482670,Assets/Altar_Ruins_FREE/Art/Textures/Old/Flag/Flag_Oppacity.png,679e15beba68857499f8acfb6af69859
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,364085,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene/ReflectionProbe-0.exr,c6662f453ae0e5142960eafeecfe7b2a
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,363039,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene_Old/ReflectionProbe-0.exr,676a85bd93e345746a9adb44bd5e68d0
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,343763,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene_Old/Lightmap-0_comp_dir.png,c1efe74952d9a924dba6bcb4b25b34c9
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,309723,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene_Old/Lightmap-1_comp_dir.png,c5b2534f172286f4e82060d16b8c86e4
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,303613,Assets/Altar_Ruins_FREE/Art/Textures/Tree/Tree_Specular.png,d63e21134fcc1c84da7c4fa27aa489f9
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,237793,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene.unity,6d3319254791ae841bbd846289ce2358
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,225138,Assets/Altar_Ruins_FREE/Art/Textures/Old/Entrance/Entrance_specular.png,566d4a9a8a1d0744babe619b2a482bf8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,218263,Assets/Altar_Ruins_FREE/Art/Textures/Old/Tree/Tree_specular.png,404197137f6ed104c9be58ae57bea086
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,192768,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene/Lightmap-0_comp_dir.png,1560c8dc4d42d824cad45c55b7601ebf
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,185633,Assets/Altar_Ruins_FREE/Art/Textures/Old/Altar/Altar_specular.png,609e758083481b447897db15545a1192
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,178346,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene/ReflectionProbe-1.exr,8f50e9d80854e4e4285d9d8eb1f8b719
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,175317,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene_Old/ReflectionProbe-1.exr,7abb6718321b6f64b952a908763b535f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,164686,Assets/Altar_Ruins_FREE/Art/Textures/Old/Platform/Platform_specular.png,4fcd49d8878dedf44810660bb4e18c3d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,149349,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene_Old/Lightmap-2_comp_dir.png,0d039a5cf56c9a549836f0de97d290dc
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,125120,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Entrance.FBX,8db1fb7b397944246b6bd754d350630f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,118203,Assets/Altar_Ruins_FREE/Prefabs/Particles/Stars.prefab,41c4f1404a111cb41a7c6398429b3065
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,117424,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Arches.FBX,9f84499f74366414baceddf7077cabb4
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,85007,Assets/Altar_Ruins_FREE/Art/Textures/Old/Flag/Flag_specular.png,023cd8596c6e35842b6cb0a77cc7dfa8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,72432,Assets/Altar_Ruins_FREE/Art/Meshes/New/Tree.fbx,96457e33c02a661439600288104baf27
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,70336,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Tree.fbx,9599c311e4a208b438d3aa3c3d33ad18
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,69424,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Altar.FBX,7dbde9d6ee2441d44bf7b651f75feacb
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,63504,Assets/Altar_Ruins_FREE/Art/Meshes/New/Arch_3.fbx,0e1b68bf5dd2fca4080f061554c7180b
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,62736,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Tree.FBX,b78b28b9179582944a6b019fe96e8d04
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,61472,Assets/Altar_Ruins_FREE/Art/Meshes/New/Arch_2.fbx,558028fc8107ff74baaf667d21120bc5
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,59712,Assets/Altar_Ruins_FREE/Art/Meshes/New/Arch_4.fbx,435e0b6e494eb2b42a443ce3b1d01138
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,59545,Assets/Altar_Ruins_FREE/Art/Textures/Old/Arches/Arches_specular.png,bb96858ce5def7a4a87a1d6368918f19
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,53552,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Platform.FBX,5ddcb158a4f88544bba1a452e40872c8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,50080,Assets/Altar_Ruins_FREE/Art/Meshes/New/Stone_post_5.fbx,d0ec4ecc2a7341b4daac311911b50c09
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,46712,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene_Old.unity,2a067c8b5ea7a4d49bfcaef8d0d396b3
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,43600,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Platform_circle.FBX,1895f2802868c3044a04293edadbc1c7
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,43056,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Platform_circle.fbx,3f7f4cb7c3f073e448b8b7c61e7bc130
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,42608,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Stone_post_5.fbx,fa670acb278250a409e45552ce85e21a
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,41968,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Wall_broken_2.FBX,3b62473a1f24d314391b1fb8acdd76d2
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,41856,Assets/Altar_Ruins_FREE/Art/Meshes/New/Stone_post_2.fbx,aaee9f73e32811144a4f200bde1f015f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,41072,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Stone_post_5.FBX,8899fd54599a8404d977c450ab8be0c8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,39488,Assets/Altar_Ruins_FREE/Art/Meshes/New/Stone_post_1.fbx,7f8e8f0b6753fef48862e1cf4c8c5581
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,38928,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Stone_slab_1.fbx,ad1d1e85d9ee4e24c802ecde6ad3a8e0
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,38448,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Stone_structure.FBX,ce7ecfccdbe1ce34f880ff45ea16e231
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,38368,Assets/Altar_Ruins_FREE/Art/Meshes/New/Object001.fbx,31b3c6c224ce8a74189910ac8b2a1018
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,38160,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Stone_structure.fbx,b114fedb364e004448edc30e658e8580
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,37776,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Flag_beam.fbx,bf6b54d4e790be84fa95d6c340f8eca5
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,37664,Assets/Altar_Ruins_FREE/Art/Meshes/New/Stone_post_3.fbx,8702c9f708a0ac449b7aaaa23ec326f4
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,36192,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Arch_4.FBX,f5b93b8ca5700774bb48013467343b6a
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,35696,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Arch_2.FBX,bd93400fcae713a4c9c1d6e18a8f70c8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,35472,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Arch_3.FBX,fa6a8289b5892a449b3386acf5c71610
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,35472,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Arch_5.FBX,ed4f12f0c34e8d840a03722fb3ec37a8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,35456,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Arch_1.FBX,907217e528e335845ba60ee480bc1323
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,33104,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Arch_1.fbx,a99ae8baccadbde45be06855201afc93
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,32976,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Arch_2.fbx,54a46ccec45c03b48bdb447913816fb8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,32832,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Arch_4.fbx,f03849230d34c634c8ef0bdb1883b19f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,32384,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Arch_3.fbx,999e54e25cea75e488adebf269e5774d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,31840,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Stone_post_2.FBX,1057734292f38084eab1cb6101206650
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,31824,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Stone_post_3.FBX,7925e504158272e48a98f4c25e56c05d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,31728,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Stone_post_1.FBX,9c48cecab5212a34eac6fe1f809f8fd1
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,31440,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Gate_broken.FBX,d6624c0626f5f7843b281df9dc9af96e
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,30800,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Arch_5.fbx,8d1ba16175a686a4f9b41830d5d7fbca
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,30768,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Gate.FBX,7922b992d549e4e45b5161014db13a80
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,30592,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Stone_post_2.fbx,a28169f2b06a5fb418cebed9951f4b1e
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,30560,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Stone_post_3.fbx,7d62b97a1d9fdf54f9c9b767935bb879
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,29552,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Gate.fbx,b4cdbda4dbb0c754dba32b0766e1bfd1
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,29168,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Gate_broken.fbx,34904084b1f4494489da7b4fd6cace6f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,28160,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Altar_2.FBX,eef1f31f2ef428d41b6eeeba96bc8b00
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,27341,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene/Lightmap-2_comp_light.exr,d7adf11e346d6034599140e07312bb19
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,27072,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Altar_2.fbx,467ef3b948d173b4c924179086b90251
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,26928,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Wall_round_5.FBX,4e4a5f7ee7359f642879023b0e960c38
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,26816,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Stone_post_1.fbx,ebb96790667cc56458f2f75b72f5e698
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,26440,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene/LightingData.asset,44725d02dbecc1843b1c0bd3e69b8c2c
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,24960,Assets/Altar_Ruins_FREE/Art/Meshes/New/Column_broken_small.fbx,8be879235eb207e4db2e6d115025dfc1
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,24960,Assets/Altar_Ruins_FREE/PostProcessing_Old_Scene.asset,6f6c47d1ec063774683aec565254d221
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,24949,Assets/Altar_Ruins_FREE/PostProcessing.asset,9135606b1b25e65499901659a28718b6
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,24832,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Column_broken_small.FBX,1d178ec20fa22ba498718a392a0a372f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,24688,Assets/Altar_Ruins_FREE/Art/Meshes/New/Wall_round_5.fbx,6548be4ccee74c8489893e6617d54de1
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,24144,Assets/Altar_Ruins_FREE/Art/Meshes/New/Wall_round_3.fbx,b4b7dfb3c1acfda419edec414c3a4df6
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,24016,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Wall_small.FBX,d9e7c64e9d2987c4580bc4c95506449a
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,23824,Assets/Altar_Ruins_FREE/Art/Meshes/New/Wall_round_2.fbx,3cfab484cdb7eff4a87856b971835270
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,23408,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Broken_column.FBX,38309703477e7874da0087f2ded74b63
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,23104,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Column_broken_small.fbx,951296d2d19c8ea40a0054e2fbb4a19d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,22384,Assets/Altar_Ruins_FREE/Art/Meshes/New/Wall_small.fbx,feb8020f731528b4f934bed10b81f21c
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,22368,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Wall_small.fbx,3861c68c28d12184694bc9ae4afc9e27
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,22336,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Wall_round_4.FBX,2659e0325b8955b429a74ce7865775a0
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,22304,Assets/Altar_Ruins_FREE/Art/Meshes/New/Flag_beam.fbx,5929a275f0f641345bb1c685cbffa441
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,22080,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Wall_round_2.FBX,b4977490950a7ff43b12f201dbbb2c18
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,22048,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Wall_round_1.FBX,c73e7fdaebbf5c54db03f93886f5e93f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,22032,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Wall_round_3.FBX,6a3cff301357cf545a5906036b7ffe61
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,22016,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Flag_beam.FBX,77857c5eca9a2ad49a80a3a37bd3c02f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,22016,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Stone_post_4.FBX,f5b069585c18e254cbc231515405aed6
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,21568,Assets/Altar_Ruins_FREE/Art/Meshes/New/Rubble_3.fbx,069343d2419ae4141ab70c67244df938
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,21536,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Broken_column.fbx,61144b330e3707341ae55f6f9eb01f17
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,21408,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Wall_round_4.fbx,ad6c00f699a5cec45b4ec4058d66f4c7
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,21376,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Wall_broken_2.fbx,42c8f34cc1e6bc14f9cd726fe3cae015
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,21280,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Rubble_3.FBX,76e75fbba62009f49946661bb4d66a2d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,21088,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Wall_round_1.fbx,bb65c0e858d365e448df148c10258f89
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,21008,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Wall_broken_1.FBX,46d89c2b3c2563e48b28ae6e89bbad5f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,20944,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Wall_round_2.fbx,599448ca580ea424e8273aebf9b01218
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,20832,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Wall_round_3.fbx,b123671e3a171824bab4f1e609d5fd7d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,20784,Assets/Altar_Ruins_FREE/Art/Meshes/New/Brick.fbx,917e0e67574f0b94fb3c502c92f3b423
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,20752,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Rubble_7.FBX,56f0fb4a06a7dbd4a832d19ea666ce0d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,20656,Assets/Altar_Ruins_FREE/Art/Meshes/New/Rubble_6.fbx,35d6d82d68b7d4943811b02cca8a6e6d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,20656,Assets/Altar_Ruins_FREE/Art/Meshes/New/Rubble_8.fbx,4a18c79650e6fc14aba019391e48ded4
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,20592,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Stone_post_4.fbx,be4199850150d7e4b8fab74731ba2a7a
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,20048,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Rubble_8.FBX,f24735a1a6b849147891991447ef4e0f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,20000,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Wall_broken_1.fbx,8bdb255ce0779d4458e741e54830f6be
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,20000,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Rubble_5.FBX,feef12dac217ed643b744897cd83acde
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,20000,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Rubble_6.FBX,f26221c3ee1645d4390ea3d341e1f718
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,19888,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Rubble_3.fbx,6e2bd9d706f613f4caf4d6ec20ffb070
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,19776,Assets/Altar_Ruins_FREE/Art/Meshes/New/Stone_slab_2.fbx,e93a147631ae8cc47b2232cace4dd32d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,19760,Assets/Altar_Ruins_FREE/Art/Meshes/New/Rubble_1.fbx,aa333e3d092bb9546a246877df1f8d18
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,19760,Assets/Altar_Ruins_FREE/Art/Meshes/New/Rubble_2.fbx,595d595295f70024fae5ae2404891441
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,19712,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Brick.FBX,2e6a0908067a6314eb3c9e6da6a0b81e
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,19392,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Wall_round_5.fbx,3140a63d5edaa0443a99a7a971cee530
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,19384,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene_Old/LightingData.asset,034b275758fd12642a8c26f7e670dff9
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,19344,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Stone_slab_1.FBX,c83a6a6e23488e94ebd8b877b70d6483
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,19264,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Rubble_4.FBX,c30a51a112d2bab4091716b4a9cef59c
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,19216,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Rubble_1.FBX,81b4d769610a9af488023a4988c49794
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,19152,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Stone_slab_2.FBX,ebb9ef4b18059e44699fd9580ec944bd
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,19136,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Rubble_2.FBX,ce8adab6ad56f304397114543b661d83
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,18912,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Rubble_5.fbx,c7c59a8006bf8a44a8ddb51a81fbb961
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,18912,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Rubble_7.fbx,58cbc7ad5e0670940a46e95f5e5a3c29
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,18832,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Rubble_8.fbx,9dbe6dbbb489ee3439ad7b38b424fc6d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,18784,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Rubble_6.fbx,f07f2c7614a9e1c429f9f03911599f5b
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,18672,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Flag.FBX,577a660cb753989468f24720c2acf3bb
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,18512,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Brick.fbx,8c502eba93d38a34aa77a7e112bb2e44
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,18160,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Rubble_4.fbx,bbd6466f1a33663469d513a506856ca6
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,18032,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Rubble_1.fbx,69514c6e8ae07674688a9af0f8fb64d4
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,17952,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Stone_slab_2.fbx,b230d850de10fa140abc3409f511a061
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,17936,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Meshes_with_the_bottom_faces/Rubble_2.fbx,52545e17066a04c4886e95af632d472b
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,12432,Assets/Altar_Ruins_FREE/Art/Meshes/New/Moon.fbx,1ef27f96ade11c24c99f229e50aec259
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,9904,Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene/Lightmap-2_comp_dir.png,5d172b1240da72e4ab1987417c37c3c8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3853,Assets/Altar_Ruins_FREE/Art/Meshes/Old/Materials/01 - Default.mat,6bde549740f6f4e82a932c5e6afd9542
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3721,Assets/Altar_Ruins_FREE/Prefabs/Column_broken_small.prefab,a1dc1b63572edbe4a9a7a15522bdaee9
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3716,Assets/Altar_Ruins_FREE/Prefabs/Stone_post_3.prefab,015c4e52d639e1947ae275246753db38
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3716,Assets/Altar_Ruins_FREE/Prefabs/Stone_post_5.prefab,53ccfc3469eca7d438009ba43c525c7d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3716,Assets/Altar_Ruins_FREE/Prefabs/Wall_round_5.prefab,4d4866b0048b4b144ae0e5fcaec8f5cb
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3715,Assets/Altar_Ruins_FREE/Prefabs/Stone_post_1.prefab,797c560f5c2747a47afd82f235370c16
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3715,Assets/Altar_Ruins_FREE/Prefabs/Stone_post_2.prefab,71538854011d987429170be58a02c9ca
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3715,Assets/Altar_Ruins_FREE/Prefabs/Wall_round_3.prefab,e9dbfcb17462e744689ddc613d59c5d8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3714,Assets/Altar_Ruins_FREE/Prefabs/Wall_round_2.prefab,5898d141033926c41b23dc8206b0b8b0
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3714,Assets/Altar_Ruins_FREE/Prefabs/Wall_small.prefab,a537d20bdfc5f514db93c9aa1f415e3b
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3711,Assets/Altar_Ruins_FREE/Prefabs/Rubble_2.prefab,5b46408a3c9fa59429b1cb308d1a5a03
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3711,Assets/Altar_Ruins_FREE/Prefabs/Rubble_6.prefab,bcbee43a7e7747146b81da2df852ea09
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3711,Assets/Altar_Ruins_FREE/Prefabs/Rubble_8.prefab,96eb4962b8f11324ea16b081db786be8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3710,Assets/Altar_Ruins_FREE/Prefabs/Arch_2.prefab,0f68d36d60295994eb5fe301649fb632
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3709,Assets/Altar_Ruins_FREE/Prefabs/Arch_3.prefab,b64f07f537166a3409406db4dcb55fa1
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3709,Assets/Altar_Ruins_FREE/Prefabs/Rubble_3.prefab,5566e9b6deb1d044b8dc84f9f2517b8d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3709,Assets/Altar_Ruins_FREE/Prefabs/Stone_slab_2.prefab,e8bb06314282bce409f8204423bd58d7
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3708,Assets/Altar_Ruins_FREE/Prefabs/Arch_4.prefab,71a6756e2d8d6684e80bace3e4b251e9
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3707,Assets/Altar_Ruins_FREE/Prefabs/Object001.prefab,c9087aadb1abb9e4d809e0d58e885945
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3707,Assets/Altar_Ruins_FREE/Prefabs/Tree.prefab,232a83719cab75349a86f6a56630e317
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3706,Assets/Altar_Ruins_FREE/Prefabs/Brick.prefab,e9a8ce794eb6a86469cd3d070ac8a527
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3705,Assets/Altar_Ruins_FREE/Prefabs/Rubble_1.prefab,112f91b29ac9c0c429308c01cef621fc
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3698,Assets/Altar_Ruins_FREE/Prefabs/Flag_beam.prefab,32a465259778a02448dc68afbb882077
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3079,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Column_broken_small.prefab,be9db2c181753ba4ebdc68eb3856fbf8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3075,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Stone_slab_2.prefab,790bcba4826d5804a9c0578f881fb050
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3073,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Stone_slab_1.prefab,1de0001bbc2f56240baccc9703c36f01
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3070,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Rubble_1.prefab,585d390be49338847a62d6aa6548a55c
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3070,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Rubble_2.prefab,6df6a316749277b4282284caad3626a0
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3070,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Rubble_4.prefab,4d48badc0fb3c434b80369725b12755e
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3068,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Rubble_3.prefab,3a1befa230470354d8fb26ebd5984160
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3065,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Rubble_6.prefab,d4a304978777aa042a03163a08bfb756
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3056,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Flag_beam.prefab,17e721911d258e74c839a9220e6d0ce8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3050,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Brick.prefab,a66b058d8b62035419a2eba5a09a04fa
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,3024,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Wall_broken_1.prefab,982291b122c21f443a68161113c4592e
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2847,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Platform_circle.prefab,bc321ad45e8ab2d4a87092b16cdb0282
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2845,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Wall_broken_2.prefab,f50a01e7a923881418fa5ac328af4d2f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2844,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Stone_post_4.prefab,fa7cde4850fe78e4b8ac78d6275dd4d0
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2844,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Wall_round_5.prefab,b26f2bf767a5d794eb27a908a951f152
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2843,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Broken_column.prefab,decfcf115bbfd2744a2035949472fc6e
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2842,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Stone_post_2.prefab,a68037fa839987f42bae52a3598e6954
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2842,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Stone_post_3.prefab,4afbed6237063a04f8731ca0a1e48a40
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2842,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Stone_post_5.prefab,4b87692171a81d14b85e399ece59783a
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2842,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Wall_small.prefab,7abf89d9d889c20489e282deb39859de
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2841,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Gate_broken.prefab,9b012d5822fa9d041a2c91281f37319f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2840,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Stone_post_1.prefab,7b265cd95cb11fc439f4aba4d91cd369
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2840,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Wall_round_1.prefab,cea1078e25ee1b141a261f3ea17c4c1f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2840,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Wall_round_2.prefab,b72491ed54614904494ba6d3ed899c94
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2840,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Wall_round_4.prefab,2ef560a6f8971ef49b69cab5c87f4e30
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2838,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Arch_1.prefab,8057af293d194834eb47ec47ab7830ca
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2838,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Arch_2.prefab,1195c4a034adeb3478318748efbb09b8
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2838,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Arch_5.prefab,e168cbab889f4d94ea1cdd77124732d5
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2838,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Rubble_5.prefab,9b973488963f5b1498bdb88b2c1e3796
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2838,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Stone_structure.prefab,67216e6bd71382e488cbf28798d27e87
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2837,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Altar_2.prefab,3f2625c51eaf89a4ea1f863dea15b46c
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2837,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Wall_round_3.prefab,2faa70630e4daf94ba432f7bd5ede398
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2836,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Arch_3.prefab,289cf12bbd8b98e439846963032addc6
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2834,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Arch_4.prefab,0b64834cb3edfae4e9b8cf8e4d160629
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2834,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Rubble_8.prefab,0a10ba81fe2754942ba9c33c7120fe4f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2834,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Tree.prefab,0fffa020152f4b6488a9c7d5352cbbfb
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2832,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Gate.prefab,e514bfe26e7e799438b51e948bb1f1f9
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2831,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Rubble_7.prefab,20c5a5a3b0cf1074491f6699553d4f8b
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2781,Assets/Altar_Ruins_FREE/Prefabs/Old/Entrance.prefab,8a8f247ee091780489e02553ab51fa60
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2781,Assets/Altar_Ruins_FREE/Prefabs/Old/Platform.prefab,4cb462533378a9348beaffd8ecf940c1
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2779,Assets/Altar_Ruins_FREE/Prefabs/Old/Arches.prefab,ef2beca9f8c75304b94167c309fbc0ce
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2778,Assets/Altar_Ruins_FREE/Prefabs/Old/Altar.prefab,9d88db146c7d67042aca7bd99321f3db
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2777,Assets/Altar_Ruins_FREE/Prefabs/Old/Flag.prefab,188dd74d9bb29cc4dba7be8694cca269
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2697,Assets/Altar_Ruins_FREE/Art/Textures/Trim_Mossy/New Material.mat,2780cefbf9b912648b62a6dadd3da5bb
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2689,Assets/Altar_Ruins_FREE/Prefabs/Moon.prefab,5df599604fb700240878d14f7821a07b
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2613,Assets/Altar_Ruins_FREE/Art/Textures/Old/Material/Flag.mat,fae832d39fd566f40a6880867f48a932
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2611,Assets/Altar_Ruins_FREE/Art/Textures/Tree/Tree.mat,8cdd8d8aa6bfa1e4e83c97821064c608
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2468,Assets/Altar_Ruins_FREE/Art/Textures/Old/Material/Entrance.mat,356bd1b86940c1d4eb8ac1415176b93b
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2468,Assets/Altar_Ruins_FREE/Art/Textures/Old/Material/Platform.mat,40b90bbd5c4d7ed45bbc63a4a411a965
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2466,Assets/Altar_Ruins_FREE/Art/Textures/Old/Material/Arches.mat,d4e3e7bf34d6ec149bb1b0d5814e1089
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2465,Assets/Altar_Ruins_FREE/Art/Textures/Old/Material/Altar.mat,ebe758fce26cf52479685fd929d99bf3
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2465,Assets/Altar_Ruins_FREE/Art/Textures/Old/Material/Tree.mat,ab2bdee95233eb94fb28cbe90c439798
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2406,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Column_broken_small.prefab,5dafdda8fda64fe4aa983eacc87c495d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2402,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Platform_circle.prefab,1360513ef3e9d9447ade29d04dffa6e3
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2402,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Stone_structure.prefab,bb145e98bc64e154d9b9319e2c54a3aa
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2400,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Broken_column.prefab,305ee2928e730a14287c68989f8d4dba
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2400,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Wall_broken_2.prefab,5efc3615ccf0edf4c8e7c1edad7be561
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2399,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Stone_post_1.prefab,3e464e7c60025bc459275454686c31ae
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2399,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Stone_post_2.prefab,5768752cf9961da4a8601fa0db250269
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2399,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Stone_post_3.prefab,a98b6e5da699dfa4393dde38b6b8924f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2399,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Stone_post_4.prefab,e7106e85f91f9d44fa6dd6a1db7e8d38
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2399,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Stone_post_5.prefab,c80b9ca3d3029e943b1be70145575b25
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2399,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Stone_slab_1.prefab,419bd28524c0ebd49b79feb522a2d7e4
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2399,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Stone_slab_2.prefab,39215da36c9d06344a763dcaa120c4c7
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2399,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Wall_round_1.prefab,fef3c26101f51114eb2b725edeb66a2f
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2399,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Wall_round_2.prefab,cf1f672e00f56c64293365635f982fda
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2399,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Wall_round_3.prefab,b9ea4fd43eaef9348a45eab7d3598300
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2399,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Wall_round_4.prefab,8ba5642bc78a70d41a3a2c3a5db74265
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2399,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Wall_round_5.prefab,024523c4b69f8b3498023d43732fe6db
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2398,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Gate_broken.prefab,9370c629147055b46bc5e1f357cef10a
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2397,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Wall_small.prefab,8f2225fd2686f724496f1eca0f84b757
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2396,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Flag_beam.prefab,c54a279f5603aa84690e3c89f7fd917c
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2395,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Rubble_1.prefab,26101adf6c1764145866c1583f0d1fcb
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2395,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Rubble_2.prefab,117b5c0d21e9e1e4ca25ebe32db7fc6d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2395,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Rubble_3.prefab,a7f60ba32f22e5c4bb886037a6f4c922
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2395,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Rubble_4.prefab,309368fb7e816124fadb3932fc6326a3
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2395,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Rubble_5.prefab,fbafb9372cc37bb4586c53a6bc5beebf
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2395,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Rubble_6.prefab,573a02371f42eed4da29bfa74a849fa2
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2395,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Rubble_7.prefab,c47e2bb7f2ecf2244bd83b094f1a1803
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2395,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Rubble_8.prefab,092e0bd9f4f910046b5e7500d898e7b1
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2394,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Altar_2.prefab,0919d76adc92a77468d6e481eb5154a5
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2393,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Arch_1.prefab,ad218511d549da34d816e105c85574d1
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2393,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Arch_2.prefab,8a79b1f54a6c59c4698ccb1f59d4cd54
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2393,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Arch_3.prefab,bda7cda21bde2164bb37fca7085bbb80
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2393,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Arch_4.prefab,a46973b27c938a547954316ad596585d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2393,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Arch_5.prefab,b9dbbaa3ef7a3bf478f63b7215cbc5fb
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2392,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Brick.prefab,b03af8b82d988814cb2167a63fda2071
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2391,Assets/Altar_Ruins_FREE/Prefabs/Old/Separated/Gate.prefab,d8242e6fb7e2497438e2f7c52c85612c
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2371,Assets/Altar_Ruins_FREE/Prefabs/Old/Meshes_with_the_bottom_faces/Wall_broken_1.prefab,c5e25697cd70b5a48a80a376e3e07f2d
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2350,Assets/Altar_Ruins_FREE/Art/Textures/Moon.mat,49309d3438cd9074ea65fb4fc5042592
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2334,Assets/Altar_Ruins_FREE/Sky.mat,bc6c1d5e5c5a674468468764b69b1ace
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2326,Assets/Altar_Ruins_FREE/Prefabs/Old/Tree.prefab,0a4195094104ee049bc81606a4613e87
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,2186,Assets/Altar_Ruins_FREE/Art/Textures/Old/Material/Plane001Mat.mat,a621cd357ef757e4590414daaae32692
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,1882,Assets/Altar_Ruins_FREE/New Lighting Settings_Old_Scene.lighting,408263c119ec4f345a1437b56a5b9f05
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,1872,Assets/Altar_Ruins_FREE/New Lighting Settings.lighting,afcadd90d90cc0843a4029ca701079d6
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,985,Assets/Altar_Ruins_FREE/Art/Textures/Old/Ground/Shadow.png,7cf9a71271f2dc248a4dec25391ef1a9
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,869,Assets/Altar_Ruins_FREE/Art/Textures/Tree/NewLayer.terrainlayer,70e450b406ae20d47ad0e11926fdaf89
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,822,Assets/Altar_Ruins_FREE/_TerrainAutoUpgrade/layer_Ground_AlbedoGround_Normal3d3aba195e4d26ee.terrainlayer,e3a870fdf29fc3640a1a8ffb7b239bb5
+유적 정리 후보,데모와 미채택 프리팹 묶음으로 검토,N,N,N,N,747,Assets/Altar_Ruins_FREE/_TerrainAutoUpgrade/layer_Shadow3d3aba195e4d26ee.terrainlayer,d4bdc257233ad2c4282b490127b1cff8

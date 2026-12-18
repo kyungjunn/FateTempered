@@ -1,0 +1,93 @@
+Unity 6000.3.10f1 platform=OSXEditor tick=30
+local,prefab,round,width,unique,rentMs,NA,releaseMs,NA
+net,phase,seconds,guestRxBytes,guestEvents,hostRxBytes,hostEvents,guestSpawned
+local,SlimeEnemy,0,8,8,15.0157,NA,0.5897,NA
+local,SlimeEnemy,1,8,8,1.1382,NA,0.4125,NA
+local,SlimeEnemy,2,8,8,0.9272,NA,0.2287,NA
+local,SlimeEnemy,3,8,8,1.1292,NA,0.2180,NA
+local,SlimeEnemy,4,8,8,0.8547,NA,0.1971,NA
+local,SlimeEnemy,5,8,8,0.8325,NA,0.3221,NA
+local,SlimeEnemy,6,8,8,0.7730,NA,0.4672,NA
+local,SlimeEnemy,7,8,8,0.7604,NA,0.4963,NA
+local,SlimeEnemy,8,8,8,1.0501,NA,0.2026,NA
+local,BatSonicWave,0,16,16,2.3188,NA,0.1435,NA
+local,BatSonicWave,1,16,16,0.0967,NA,0.0451,NA
+local,BatSonicWave,2,16,16,0.1391,NA,0.0415,NA
+local,BatSonicWave,3,16,16,0.0879,NA,0.0355,NA
+local,BatSonicWave,4,16,16,0.0659,NA,0.0424,NA
+local,BatSonicWave,5,16,16,0.0847,NA,0.0320,NA
+local,BatSonicWave,6,16,16,0.0741,NA,0.0351,NA
+local,BatSonicWave,7,16,16,0.0971,NA,0.0500,NA
+local,BatSonicWave,8,16,16,0.0792,NA,0.0431,NA
+local,Basic Hit 2,0,16,16,5.4921,NA,0.1822,NA
+local,Basic Hit 2,1,16,16,0.3082,NA,0.0862,NA
+local,Basic Hit 2,2,16,16,0.1437,NA,0.1297,NA
+local,Basic Hit 2,3,16,16,0.1434,NA,0.0722,NA
+local,Basic Hit 2,4,16,16,0.1567,NA,0.0632,NA
+local,Basic Hit 2,5,16,16,0.2049,NA,0.0580,NA
+local,Basic Hit 2,6,16,16,0.2067,NA,0.1389,NA
+local,Basic Hit 2,7,16,16,0.1630,NA,0.0718,NA
+local,Basic Hit 2,8,16,16,0.1415,NA,0.0795,NA
+PASS offline respawn SlimeEnemy
+PASS offline respawn BatEnemy
+PASS offline respawn GhostEnemy
+PASS offline respawn SkeletonEnemy
+PASS offline respawn GiantEnemy
+PASS burst reuse AoE effects/AoE slash orange
+PASS burst reuse Sparks/Sparks explode white
+PASS burst reuse Slash effects/Charge slash blue
+loopback
+connected
+net,idle,1.014,24,1,0,0,0
+net,SlimeEnemy-spawn0,0.585,1656,4,0,0,8
+unique SlimeEnemy host=8 guest=8
+net,SlimeEnemy-move0,2.151,8304,64,0,0,8
+check SlimeEnemy positionDelta=0.200
+hp host=24/28 guest=24/28
+net,SlimeEnemy-return0,0.417,48,1,0,0,0
+net,SlimeEnemy-spawn1,0.565,1448,4,0,0,8
+unique SlimeEnemy host=8 guest=8
+net,SlimeEnemy-move1,2.144,8840,63,0,0,8
+check SlimeEnemy positionDelta=0.193
+hp host=24/28 guest=24/28
+net,SlimeEnemy-return1,0.419,80,2,0,0,0
+net,BatSonicWave-spawn0,0.565,1088,2,0,0,8
+unique BatSonicWave host=8 guest=8
+net,BatSonicWave-move0,2.128,7696,60,0,0,8
+check BatSonicWave positionDelta=0.226
+net,BatSonicWave-return0,0.416,80,2,0,0,0
+net,BatSonicWave-spawn1,0.567,1088,2,0,0,8
+unique BatSonicWave host=8 guest=8
+net,BatSonicWave-move1,2.150,7696,60,0,0,8
+check BatSonicWave positionDelta=0.250
+net,BatSonicWave-return1,0.415,80,2,0,0,0
+net,NinjaKunaiProjectile-spawn0,0.568,1248,2,0,0,8
+unique NinjaKunaiProjectile host=8 guest=8
+net,NinjaKunaiProjectile-move0,2.150,7696,60,0,0,8
+check NinjaKunaiProjectile positionDelta=0.227
+net,NinjaKunaiProjectile-return0,0.415,80,2,0,0,0
+net,NinjaKunaiProjectile-spawn1,0.550,1248,2,0,0,8
+unique NinjaKunaiProjectile host=8 guest=8
+net,NinjaKunaiProjectile-move1,2.132,7720,61,0,0,8
+check NinjaKunaiProjectile positionDelta=0.235
+net,NinjaKunaiProjectile-return1,0.417,56,1,0,0,0
+net,owner-idle,1.017,24,1,0,0,1
+net,snapshot0-play,1.016,23704,17,0,0,1
+remote effects 8
+net,snapshot0-stop,0.318,1592,2,0,0,1
+remote effects after return 0
+net,burst0-play,1.016,416,2,0,0,1
+remote effects 8
+net,burst0-stop,0.315,120,1,0,0,1
+remote effects after return 0
+net,snapshot1-play,1.017,26792,18,0,0,1
+remote effects 8
+net,snapshot1-stop,0.317,144,2,0,0,1
+remote effects after return 0
+net,burst1-play,1.015,416,2,0,0,1
+remote effects 8
+net,burst1-stop,0.301,120,1,0,0,1
+remote effects after return 0
+PASS timed burst
+PASS lethal, wave expiry, respawn, HP, collider, authority
+DONE

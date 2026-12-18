@@ -1,0 +1,64 @@
+local,SlimeEnemy,0,8,8,12.8139,0,0.2725,0
+local,SlimeEnemy,1,8,16,1.9654,0,0.0916,0
+local,SlimeEnemy,2,8,24,2.0823,0,0.0693,0
+local,SlimeEnemy,3,8,32,2.0412,0,0.0855,0
+local,SlimeEnemy,4,8,40,2.2058,0,0.1224,0
+local,SlimeEnemy,5,8,48,2.0442,0,0.0899,0
+local,SlimeEnemy,6,8,56,2.0890,0,0.0948,0
+local,SlimeEnemy,7,8,64,2.7527,0,0.1887,0
+local,SlimeEnemy,8,8,72,3.1243,0,0.0960,0
+local,BatSonicWave,0,16,16,3.3741,0,0.0272,0
+local,BatSonicWave,1,16,32,0.9410,0,0.0385,0
+local,BatSonicWave,2,16,48,0.9762,0,0.0820,0
+local,BatSonicWave,3,16,64,0.8997,0,0.0786,0
+local,BatSonicWave,4,16,80,1.8321,0,0.0615,0
+local,BatSonicWave,5,16,96,0.9210,0,0.0330,0
+local,BatSonicWave,6,16,112,1.0692,0,0.0324,0
+local,BatSonicWave,7,16,128,0.9441,0,0.0314,0
+local,BatSonicWave,8,16,144,1.0170,0,0.0338,0
+local,Basic Hit 2,0,16,16,4.5746,0,0.0175,0
+local,Basic Hit 2,1,16,32,3.8532,0,0.0193,0
+local,Basic Hit 2,2,16,48,2.9273,0,0.0183,0
+local,Basic Hit 2,3,16,64,2.9616,0,0.0380,0
+local,Basic Hit 2,4,16,80,2.8226,0,0.0212,0
+local,Basic Hit 2,5,16,96,2.9255,0,0.0452,0
+local,Basic Hit 2,6,16,112,2.8954,0,0.0165,0
+local,Basic Hit 2,7,16,128,3.0677,0,0.0182,0
+local,Basic Hit 2,8,16,144,2.9436,0,0.0199,0
+loopback
+connected
+net,idle,1.001,24,1,0,0,0
+net,SlimeEnemy-spawn0,0.577,1656,4,0,0,8
+net,SlimeEnemy-move0,2.168,8304,64,0,0,8
+check SlimeEnemy positionDelta=0.185
+hp host=24/28 guest=24/28
+net,SlimeEnemy-return0,0.415,48,1,0,0,0
+net,SlimeEnemy-spawn1,0.569,1680,4,0,0,8
+net,SlimeEnemy-move1,2.150,8800,64,0,0,8
+check SlimeEnemy positionDelta=0.179
+hp host=24/28 guest=24/28
+net,SlimeEnemy-return1,0.414,80,2,0,0,0
+net,BatSonicWave-spawn0,0.551,1088,2,0,0,8
+net,BatSonicWave-move0,2.166,7696,60,0,0,8
+check BatSonicWave positionDelta=0.184
+net,BatSonicWave-return0,0.417,80,2,0,0,0
+net,BatSonicWave-spawn1,0.565,1088,2,0,0,8
+net,BatSonicWave-move1,2.150,7696,60,0,0,8
+check BatSonicWave positionDelta=0.188
+net,BatSonicWave-return1,0.416,80,2,0,0,0
+net,NinjaKunaiProjectile-spawn0,0.569,1248,2,0,0,8
+net,NinjaKunaiProjectile-move0,2.148,7696,60,0,0,8
+check NinjaKunaiProjectile positionDelta=0.177
+net,NinjaKunaiProjectile-return0,0.417,64,1,0,0,0
+net,NinjaKunaiProjectile-spawn1,0.566,1248,2,0,0,8
+net,NinjaKunaiProjectile-move1,2.134,7720,61,0,0,8
+check NinjaKunaiProjectile positionDelta=0.217
+net,NinjaKunaiProjectile-return1,0.416,56,1,0,0,0
+net,owner-idle,1.000,1600,40,0,0,1
+net,impact8-0,1.014,26408,44,0,0,1
+remote effects 8
+remote effects after return 0
+net,impact8-1,1.016,28024,45,0,0,1
+remote effects 8
+remote effects after return 0
+DONE

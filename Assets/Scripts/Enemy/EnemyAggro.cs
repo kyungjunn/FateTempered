@@ -17,6 +17,15 @@ public sealed class EnemyAggro : MonoBehaviour
     public IReadOnlyList<PlayerDamageDealer> Contributors => contributors;
     public PlayerDamageDealer LastAttacker => lastAttacker;
 
+    internal void ResetForReuse()
+    {
+        contributors.Clear();
+        lastAttacker = null;
+        currentTarget = null;
+        lastHitTime = float.NegativeInfinity;
+        targetLockedUntil = 0f;
+    }
+
     public void RecordHit(PlayerDamageDealer source)
     {
         if (source == null) return;

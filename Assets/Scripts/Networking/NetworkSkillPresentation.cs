@@ -78,6 +78,7 @@ public sealed class NetworkSkillPresentation : NetworkBehaviour
         public ParticleSystem[] Particles;
         public Volume[] Volumes;
         public Material Material;
+        public SkillBurstPool.Entry Burst;
     }
 
     // 서버 관찰 목록·클라이언트 복제 목록·제거 작업 버퍼
@@ -86,6 +87,7 @@ public sealed class NetworkSkillPresentation : NetworkBehaviour
     private readonly List<int> removed = new List<int>();
     // 비활성 생성 공간·효과 ID·다음 관찰 시각
     private GameObject staging;
+    private readonly HashSet<int> bursts = new();
     private int nextId;
     private float nextSnapshot;
     // 현재 클라이언트 복제 객체 수
@@ -97,6 +99,7 @@ public sealed class NetworkSkillPresentation : NetworkBehaviour
         foreach (Replica replica in replicas.Values) DestroyReplica(replica);
         replicas.Clear();
         observed.Clear();
+        bursts.Clear();
         if (staging != null) Destroy(staging);
         staging = null;
     }
@@ -116,6 +119,38 @@ public sealed class NetworkSkillPresentation : NetworkBehaviour
             throw new InvalidOperationException("NetworkSkillPresentation effect prefab is missing from the catalog: " +
                 (prefab != null ? prefab.name : "null"));
         presentation.Add(instance, null, index, continuous, followsOwner);
+    }
+
+    // 고정형 단발 효과는 시작과 반환만 신뢰성 있는 RPC로 전송한다.
+    internal static void TrackBurst(GameObject owner, GameObject prefab, SkillBurstPool.Entry item, float scale)
+    {
+        var sender = Find(owner);
+        if (sender == null || !sender.IsSpawned || !sender.IsServer) return;
+        int index = Array.IndexOf(sender.effectPrefabs, prefab);
+        if (index < 0 || sender.observed.Count + sender.bursts.Count >= MaxEffects)
+            throw new InvalidOperationException("Invalid burst catalog or effect limit: " + prefab.name);
+        item.Sender = sender;
+        item.EffectId = ++sender.nextId;
+        sender.bursts.Add(item.EffectId);
+        var pose = item.Object.transform;
+        sender.PlayBurstRpc(item.EffectId, index, pose.position, pose.rotation, scale);
+    }
+
+    internal void EndBurst(int id)
+    {
+        if (bursts.Remove(id) && IsSpawned && IsServer) RemoveSnapshotRpc(id);
+    }
+
+    [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
+    private void PlayBurstRpc(int id, int prefab, Vector3 position, Quaternion rotation, float scale)
+    {
+        if (IsServer) return;
+        if (prefab < 0 || prefab >= effectPrefabs.Length || effectPrefabs[prefab] == null ||
+            replicas.Count >= MaxEffects || replicas.ContainsKey(id))
+            throw new InvalidOperationException("Invalid skill burst replica.");
+        var item = SkillBurstPool.For(gameObject).Play(effectPrefabs[prefab], position, rotation,
+            scale, 0f, replicate: false, remote: true);
+        replicas.Add(id, new Replica { Object = item.Object, Burst = item });
     }
 
     // 서버 선 렌더러 관찰 등록
@@ -140,7 +175,7 @@ public sealed class NetworkSkillPresentation : NetworkBehaviour
     {
         foreach (Observed entry in observed.Values)
             if (entry.Object == instance && entry.Line == line && entry.Trail == trail) return;
-        if (observed.Count >= MaxEffects)
+        if (observed.Count + bursts.Count >= MaxEffects)
             throw new InvalidOperationException("NetworkSkillPresentation exceeded 512 simultaneous effects on " + name);
         var entryToAdd = new Observed
         {
@@ -505,7 +540,8 @@ public sealed class NetworkSkillPresentation : NetworkBehaviour
     // 복제 객체와 전용 재질 해제
     private static void DestroyReplica(Replica replica)
     {
-        if (replica.Object != null) Destroy(replica.Object);
+        if (replica.Burst != null) replica.Burst.Release();
+        else if (replica.Object != null) Destroy(replica.Object);
         if (replica.Material != null) Destroy(replica.Material);
     }
 

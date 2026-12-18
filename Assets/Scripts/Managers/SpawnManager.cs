@@ -608,13 +608,15 @@ public class SpawnManager : MonoBehaviour
             return null;
         }
 
+        // 사망 객체가 같은 프레임에 다시 대여되기 전에 기존 생존 목록에서 제거한다.
+        RemoveInactiveEnemies();
         Vector3 spawnPosition = position ?? spawnPoint.position;
         if (NetworkGameSession.IsNetworkSessionActive)
         {
             return SpawnNetworkEnemy(prefab, spawnPosition, spawnPoint.rotation);
         }
 
-        GameObject enemy = Instantiate(prefab, spawnPosition, spawnPoint.rotation);
+        GameObject enemy = CombatSpawnPool.For(gameObject).Rent(prefab, spawnPosition, spawnPoint.rotation);
         activeEnemies.Add(enemy);
         activeEnemyPrefabs[enemy] = prefab;
         return enemy;
@@ -626,7 +628,7 @@ public class SpawnManager : MonoBehaviour
         GameObject enemy = null;
         try
         {
-            enemy = Instantiate(prefab, position, rotation);
+            enemy = CombatSpawnPool.For(NetworkManager.Singleton.gameObject).Rent(prefab, position, rotation);
             SceneManager.MoveGameObjectToScene(enemy, networkMapScene);
             if (IsCoop && enemy.TryGetComponent(out EnemyHealth health))
                 health.ApplyHealthMultiplier(coopEnemyHealthMultiplier);
@@ -889,7 +891,7 @@ public class SpawnManager : MonoBehaviour
         {
             GameObject enemy = activeEnemies[i];
 
-            if (enemy == null)
+            if (enemy == null || !enemy.activeInHierarchy)
             {
                 RemoveTrackedEnemyAt(i, enemy);
                 continue;

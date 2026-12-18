@@ -64,21 +64,8 @@ public class SwordCombatFeedback : MonoBehaviour
 
     private void SpawnImpactVfx(Vector3 contactPoint)
     {
-        GameObject vfx = Instantiate(
-            hitVfxPrefab, contactPoint, hitVfxPrefab.transform.rotation);
-        vfx.transform.localScale *= hitVfxScale;
-
-        ParticleSystem[] particles = vfx.GetComponentsInChildren<ParticleSystem>(true);
-        foreach (ParticleSystem particle in particles)
-        {
-            var main = particle.main;
-            main.loop = false;
-            particle.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
-        }
-        foreach (ParticleSystem particle in particles)
-            particle.Play(false);
-
-        Destroy(vfx, hitVfxLifetime);
+        SkillBurstPool.For(gameObject).Play(hitVfxPrefab, contactPoint, hitVfxPrefab.transform.rotation,
+            hitVfxScale, hitVfxLifetime, replicate: false);
     }
 
     private void PlayHitStop()

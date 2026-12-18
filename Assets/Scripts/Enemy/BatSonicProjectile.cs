@@ -37,6 +37,15 @@ public sealed class BatSonicProjectile : MonoBehaviour
         renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
     }
 
+    internal void ResetForReuse()
+    {
+        owner = null;
+        direction = default;
+        damage = 0;
+        launched = finished = false;
+        networkObject = null;
+    }
+
     // 서버·오프라인 원본 발사 초기화, 클라이언트 복제본 호출 제외
     public void Launch(Transform source, Vector3 travelDirection, int attackDamage)
     {
@@ -56,7 +65,7 @@ public sealed class BatSonicProjectile : MonoBehaviour
         Finish();
     }
 
-    // 네트워크 투사체는 서버가 Despawn, 오프라인은 Destroy. 클라이언트 복제본은 Launch되지 않는다.
+    // 네트워크 투사체는 서버가 Despawn, 오프라인은 풀로 반환. 클라이언트 복제본은 Launch되지 않는다.
     private void Finish()
     {
         if (finished) return;
@@ -68,7 +77,7 @@ public sealed class BatSonicProjectile : MonoBehaviour
                 networkObject.Despawn(true);
             return;
         }
-        Destroy(gameObject);
+        CombatSpawnPool.Release(gameObject);
     }
 
     private void FixedUpdate()

@@ -677,6 +677,7 @@ public sealed class NetworkGameSession : MonoBehaviour
         }
 
         PlayerProjectilePool.Register(manager);
+        CombatSpawnPool.Register(manager);
         if (start == PendingStart.Client && state != NetworkGameSessionState.Stopping)
         {
             localSynchronizationPending = true;

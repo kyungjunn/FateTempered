@@ -117,6 +117,13 @@ public class EnemyAttack : MonoBehaviour
         ClearPendingAttack();
     }
 
+    internal void ResetForReuse()
+    {
+        ClearPendingAttack();
+        fallbackHitRoutine = null;
+        nextAttackTime = 0f;
+    }
+
     private void ClearPendingAttack()
     {
         pendingDamageApplied = true;

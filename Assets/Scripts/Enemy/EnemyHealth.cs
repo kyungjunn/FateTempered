@@ -57,6 +57,14 @@ public class EnemyHealth : LivingEntity
         CurrentHealth = MaxHealth;
     }
 
+    internal void ResetForReuse()
+    {
+        expAwarded = deathHandled = false;
+        healthMultiplier = 1f;
+        aggro.ResetForReuse();
+        ResetHealthForReuse();
+    }
+
     // 플레이어 공격 등 외부 피해를 받을 때 호출
     protected override void OnDamageApplied(int actualDamage, bool lethal)
     {
@@ -138,8 +146,13 @@ public class EnemyHealth : LivingEntity
             return;
         }
 
-        Destroy(gameObject, destroyDelay);
+        if (TryGetComponent<CombatPoolMember>(out _))
+            Invoke(nameof(ReturnOffline), destroyDelay);
+        else
+            Destroy(gameObject, destroyDelay);
     }
+
+    private void ReturnOffline() => CombatSpawnPool.Release(gameObject);
 
     // 서버 전용 복제 객체 제거
     private void DespawnNetworkObject()

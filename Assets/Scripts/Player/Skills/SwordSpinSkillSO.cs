@@ -269,21 +269,8 @@ public sealed class SwordSpinSkillSO : PlayerSkillSO
         if (prefab == null)
             return;
 
-        GameObject instance = Instantiate(
-            prefab, position, rotation * prefab.transform.rotation);
-        instance.transform.localScale *= scale;
-
-        // 원본 프리팹은 수정하지 않고 생성된 이펙트만 1회 재생.
-        foreach (ParticleSystem particle in instance.GetComponentsInChildren<ParticleSystem>(true))
-        {
-            ParticleSystem.MainModule main = particle.main;
-            main.loop = false;
-            particle.Clear(false);
-            particle.Play(false);
-        }
-
-        NetworkSkillPresentation.Track(owner.gameObject, instance, prefab, false, false);
-        Destroy(instance, vfxLifetime);
+        SkillBurstPool.For(owner.gameObject).Play(prefab, position, rotation * prefab.transform.rotation,
+            scale, vfxLifetime);
     }
 
     private LineRenderer CreateRing(

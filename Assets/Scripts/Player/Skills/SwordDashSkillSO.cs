@@ -412,25 +412,7 @@ public sealed class SwordDashSkillSO : PlayerSkillSO
         if (hitVfxPrefab == null)
             return;
 
-        GameObject effect = Instantiate(hitVfxPrefab, position, Quaternion.identity);
-        effect.transform.localScale *= hitVfxScale;
-
-        // 임팩트 프리팹의 모든 자식 파티클까지 한번만 재생하고 자동 제거.
-        float maxLifetime = 0.2f;
-        foreach (ParticleSystem ps in effect.GetComponentsInChildren<ParticleSystem>(true))
-        {
-            if (!ps.gameObject.activeInHierarchy)
-                continue;
-
-            ParticleSystem.MainModule main = ps.main;
-            main.loop = false;
-            maxLifetime = Mathf.Max(maxLifetime,
-                main.duration + main.startLifetime.constantMax + main.startDelay.constantMax);
-            ps.Clear(true);
-            ps.Play(true);
-        }
-        NetworkSkillPresentation.Track(owner.gameObject, effect, hitVfxPrefab, false, false);
-        Destroy(effect, Mathf.Clamp(maxLifetime + 0.5f, 0.75f, 5f));
+        SkillBurstPool.For(owner.gameObject).Play(hitVfxPrefab, position, Quaternion.identity, hitVfxScale, 0f);
     }
 
     private void OnValidate()

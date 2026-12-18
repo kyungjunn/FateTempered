@@ -23,7 +23,10 @@ public sealed class BatRangedAttack : EnemyAttack
         if (direction.sqrMagnitude < 0.001f) direction = transform.forward;
         direction.Normalize();
 
-        GameObject instance = Instantiate(projectilePrefab, spawnPosition, Quaternion.LookRotation(direction));
+        NetworkObject owner = GetComponent<NetworkObject>();
+        var poolOwner = owner != null && owner.IsSpawned ? owner.NetworkManager.gameObject :
+            SpawnManager.Instance != null ? SpawnManager.Instance.gameObject : gameObject;
+        GameObject instance = CombatSpawnPool.For(poolOwner).Rent(projectilePrefab, spawnPosition, Quaternion.LookRotation(direction));
         if (!instance.TryGetComponent(out BatSonicProjectile projectile))
         {
             Debug.LogWarning("박쥐 음파 프리팹에 BatSonicProjectile이 없습니다.", this);
@@ -32,7 +35,6 @@ public sealed class BatRangedAttack : EnemyAttack
         }
 
         // 네트워크 적은 서버가 투사체도 Spawn한다. 같은 씬에 두어 Map 언로드 시 함께 정리.
-        NetworkObject owner = GetComponent<NetworkObject>();
         if (owner != null && owner.IsSpawned)
         {
             if (!instance.TryGetComponent(out NetworkObject projectileObject))

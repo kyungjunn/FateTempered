@@ -780,6 +780,10 @@ public sealed class WizardCombat : MonoBehaviour
         }
     }
 
+    // 중력장 코루틴이 이전 적의 에이전트를 계속 참조하는 동안에는 재대여하지 않는다.
+    internal static bool HasAgentControl(NavMeshAgent agent) =>
+        controlledAgents.ContainsKey(agent) || activeSlowControls.ContainsKey(agent);
+
     private void AcquirePull(NavMeshAgent agent, EnemyHealth enemy, HashSet<NavMeshAgent> pulledAgents)
     {
         if (!pulledAgents.Add(agent))

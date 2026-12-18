@@ -241,22 +241,8 @@ public sealed class SwordUltimateSlashSO : PlayerSkillSO
         if (prefab == null)
             return;
 
-        GameObject instance = Instantiate(
-            prefab, position, rotation * prefab.transform.rotation);
-        instance.transform.localScale *= scale;
-
-        // 원본 에셋은 건드리지 않고, 생성된 이펙트만 반복 재생을 끈다.
-        foreach (ParticleSystem particle in
-                 instance.GetComponentsInChildren<ParticleSystem>(true))
-        {
-            ParticleSystem.MainModule main = particle.main;
-            main.loop = false;
-            particle.Clear(false);
-            particle.Play(false);
-        }
-
-        NetworkSkillPresentation.Track(owner.gameObject, instance, prefab, false, false);
-        Destroy(instance, vfxLifetime);
+        SkillBurstPool.For(owner.gameObject).Play(prefab, position, rotation * prefab.transform.rotation,
+            scale, vfxLifetime);
     }
 
     private void OnValidate()

@@ -61,6 +61,11 @@ public sealed class NinjaFlameMark : MonoBehaviour
         if (Time.time >= expires) Clear();
     }
 
+    internal void ClearForPool()
+    {
+        if (enabled) Clear();
+    }
+
     private void Clear()
     {
         enabled = false;

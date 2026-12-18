@@ -68,6 +68,18 @@ public class EnemyAI : MonoBehaviour
         ApplyStatsToAgent();
     }
 
+    internal void ResetForReuse(Vector3 origin)
+    {
+        ReleaseSlot();
+        slotTarget = null;
+        target = null;
+        currentState = EnemyState.Idle;
+        nextRetargetTime = nextRepathTime = nextPatrolTime = 0f;
+        patrolAnchorPosition = origin;
+        waitingForNextPatrolPoint = false;
+        ApplyStatsToAgent();
+    }
+
     private void Update()
     {
         if (Time.timeScale <= 0f) return;

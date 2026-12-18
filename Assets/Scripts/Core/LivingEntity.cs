@@ -10,6 +10,14 @@ public abstract class LivingEntity : MonoBehaviour, IDamageable
     public bool IsDead { get; protected set; }
     public event Action<int, int> OnHealthChanged;
 
+    // 복제본의 이전 최대 체력이 새 대여의 로컬 체력을 덮어쓰지 않게 한다.
+    protected void ResetHealthForReuse()
+    {
+        replicatedMaxHealth = null;
+        IsDead = false;
+        CurrentHealth = LocalMaxHealth;
+    }
+
     public void TakeDamage(int damage) => ApplyDamage(damage);
 
     // 피해 확정 순서 · 방어 보정 → 잔여 체력 차감 → 사망 판정

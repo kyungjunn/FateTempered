@@ -1,0 +1,9 @@
+entry=Entry
+Creating Host started; loading the shared TeamLobby.
+Lobby Starting the LAN room responder.
+start gate open
+LoadingMatch Loading InGame on every participant.
+LoadingMatch Loading Map on every participant.
+host=True clients=1 state=Running map=Assets/Scenes/Map.unity spawns=True players=1 foes=4 networked=4
+host state=Running activeEnemies=6 clients=1
+exit=Entry listening=False mapLoaded=False
